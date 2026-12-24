@@ -210,6 +210,11 @@
   cursor: default;
   background: none;
 }
+#sv-player .sv-lyrics[aria-pressed=true] .sv-icon rect {
+  fill: var(--sv-accent);
+  stroke: var(--sv-accent);
+}
+#sv-player .sv-lyrics[aria-pressed=true] .sv-icon path { stroke: #080d18; }
 #sv-player .sv-clock {
   display: flex;
   gap: .6em;
@@ -371,6 +376,12 @@
   #sv-player[data-player="romeo"] #title { top: 61%; }
   #sv-player[data-player="alive"] .artists { top: 63%; }
   #sv-player [data-sv-stage] .sv-launch { height: 32px; padding-inline: 1em; }
+}
+@media (aspect-ratio >= 16/9) {
+  /* Reserve room for queue, captions and fullscreen beside a centered play button. */
+  #sv-player [data-sv-stage]:has(.sv-queue + .sv-lyrics) #start.sv-launch {
+    left: min(50%, 100% - 180px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #sv-player [data-sv-stage] > :is(#caption, #lyric, #line),

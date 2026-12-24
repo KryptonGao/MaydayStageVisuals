@@ -1,5 +1,5 @@
 // Keep the original inputs and event handlers so each renderer owns its timeline.
-// The shared transport exposes only playback, sound and fullscreen controls.
+// Only players with a subtitle track expose a captions toggle.
 (() => {
   'use strict';
   const name = document.currentScript.dataset.player;
@@ -29,6 +29,7 @@
   const play = $(config.play || '#play');
   const mute = $(config.mute || '#mute');
   const full = $(config.full || '#full');
+  const captions = bar.querySelector('button:is(#lyrics, #subs, #cc, #captions)');
   const volume = $(config.volume || '#volume') || make('input', '');
   const now = $(config.now);
   const end = $(config.end || '#duration');
@@ -44,6 +45,7 @@
     speaker: '<path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke-width="1.2"/>',
     sound: '<path d="M15.5 8.4a5 5 0 0 1 0 7.2m3-10.2a9 9 0 0 1 0 13.2"/>',
     silent: '<path d="m16 9 6 6m0-6-6 6"/>',
+    captions: '<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M6 10.5h3m3 0h6M6 14.5h6m3 0h3"/>',
     full: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
     exit: '<path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>'
   };
@@ -141,6 +143,7 @@
   }
   volume.classList.add('sv-volume');
   row.append(play, mute, volume, clock, make('div','sv-space'), full);
+  if (captions) full.before(captions);
   bindings.append(...bar.children);
   bar.replaceChildren(rail, row);
   if (name === 'oaoa') {
@@ -186,6 +189,51 @@
   coverFull.onclick = () => full.click();
   corner.append(coverFull);
   stage.append(corner);
+
+  // Both views follow the original button, including changes made by shortcuts.
+  const coverCaptions = captions && make('button','');
+  const inQueue = window !== parent && location.hash === '#queue';
+  const captionsKey = 'mayday-stage.captions.v1';
+  let preferredCaptions;
+  function restoreCaptions(enabled) {
+    if (!captions || typeof enabled !== 'boolean') return;
+    preferredCaptions = enabled;
+    if (captions.getAttribute('aria-pressed') !== String(enabled)) {
+      captions.click();
+      if (name === 'time') $('#status').hidden = true;
+    }
+  }
+  if (captions) {
+    coverFull.before(coverCaptions);
+    coverCaptions.onclick = () => captions.click();
+    const key = name === 'lennon' ? 'C' : 'L';
+    for (const button of [captions,coverCaptions]) {
+      button.classList.add('sv-lyrics');
+      button.setAttribute('aria-keyshortcuts',key);
+      icon(button,icons.captions);
+      button.addEventListener('keydown',event => {
+        if (event.key === ' ' || event.key === 'Enter') event.stopPropagation();
+      });
+    }
+    function updateCaptions() {
+      const enabled = captions.getAttribute('aria-pressed') === 'true';
+      coverCaptions.setAttribute('aria-pressed',String(enabled));
+      for (const button of [captions,coverCaptions]) {
+        button.setAttribute('aria-label','字幕');
+        button.title = (enabled ? '关闭' : '开启') + '字幕（' + key + '）';
+      }
+      // Save only changes made after the initial preference was applied.
+      if (preferredCaptions === undefined || enabled === preferredCaptions) return;
+      preferredCaptions = enabled;
+      if (inQueue) send('captions',{enabled});
+      else {
+        try { localStorage.setItem(captionsKey, String(enabled)); }
+        catch { /* The button still works without storage. */ }
+      }
+    }
+    new MutationObserver(updateCaptions).observe(captions,{attributeFilter:['aria-pressed']});
+    updateCaptions();
+  }
 
   // Only one of the cover and transport is shown. Let each control its own link
   // so the transport's fade, hit testing and keyboard access stay in sync.
@@ -236,8 +284,18 @@
   sound();
   fullscreen();
 
-  // Standalone files keep their original navigation and playback behavior.
-  if (window === parent || location.hash !== '#queue') return;
+  // Wait for the standalone renderer's deferred click handlers before restoring.
+  if (!inQueue) {
+    if (captions) document.addEventListener('DOMContentLoaded',() => {
+      const override = name === 'alive' ? new URLSearchParams(location.search).get('lyrics') : null;
+      if (override !== null) return restoreCaptions(override !== '0');
+      let enabled = true;
+      try { enabled = localStorage.getItem(captionsKey) !== 'false'; }
+      catch { /* Use the first-open default. */ }
+      restoreCaptions(enabled);
+    },{once:true});
+    return;
+  }
   const local = location.protocol === 'file:';
   const send = (type, data) => parent.postMessage({type:'sv:' + type, ...data}, local ? '*' : location.origin);
 
@@ -256,7 +314,7 @@
   const previous = queueButton('previous','上一首','Shift+P',skip);
   const next = queueButton('next','下一首','Shift+N',skip);
   const queueIcon = '<path d="M3 5h18M3 12h10M3 19h10"/><path d="M16 10.5v10l7-5Z" fill="currentColor" stroke="none"/>';
-  const queues = [full,coverFull].map(button => {
+  const queues = [captions || full,coverCaptions || coverFull].map(button => {
     const queue = queueButton('queue','播放队列','Q',queueIcon);
     queue.setAttribute('aria-haspopup','dialog');
     button.before(queue);
@@ -316,7 +374,8 @@
     });
   }
   window.addEventListener('message',event => {
-    if (event.source !== parent || event.origin !== window.origin) return;
+    if (event.source !== parent) return;
+    if (event.origin !== window.origin && !(local && event.origin === 'null')) return;
     const data = event.data;
     if (data?.type === 'sv:toggle') return play.click();
     if (data?.type !== 'sv:init' && data?.type !== 'sv:state') return;
@@ -330,6 +389,7 @@
     if (data.type === 'sv:init') {
       audio.muted = data.muted;
       audio.volume = data.volume;
+      restoreCaptions(data.captions);
       if (data.autoplay && audio.paused) launch.click();
       status();
     }

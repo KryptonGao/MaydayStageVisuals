@@ -9,10 +9,11 @@
   const toast = $('#queue-toast');
   const modes = {order: '顺序播放', repeat: '列表循环', 'repeat-one': '单曲循环'};
   const storageKey = 'mayday-stage.queue.v1';
+  const captionsKey = 'mayday-stage.captions.v1';
   const homeTitle = document.title;
   let queue = [], mode = 'order', current = null, frame;
   let paused = true, ended = false, ready = false, autoplay = false;
-  let volume = 1, muted = false;
+  let volume = 1, muted = false, captions = true;
   let toastTimer;
 
   function label(button, text) {
@@ -67,6 +68,7 @@
 
   // Store relative catalogue keys only. Ignore removed works and corrupt data.
   try {
+    captions = localStorage.getItem(captionsKey) !== 'false';
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(saved?.items)) {
       queue = tracks.filter(t => saved.items.includes(t.id))
@@ -335,21 +337,24 @@
   $('#next-track').onclick = () => skip(1);
 
   // Also works with file: URLs, where the child DOM isn't directly accessible.
+  const local = location.protocol === 'file:';
   function send(type, data) {
-    frame.contentWindow.postMessage({type:'sv:' + type, ...data}, location.protocol === 'file:' ? '*' : location.origin);
+    frame.contentWindow.postMessage({type:'sv:' + type, ...data}, local ? '*' : location.origin);
   }
   function sendState(init = false) {
     if (!ready) return;
     send(init ? 'init' : 'state', {
       previous: adjacent(-1)?.title || '', next: adjacent(1)?.title || '',
-      count: queue.length, fullscreen: !!full(), volume, muted, autoplay
+      count: queue.length, fullscreen: !!full(), volume, muted, captions, autoplay
     });
   }
   for (const event of ['fullscreenchange','webkitfullscreenchange']) {
     document.addEventListener(event, () => sendState());
   }
   window.addEventListener('message', event => {
-    if (!frame || event.source !== frame.contentWindow || event.origin !== window.origin) return;
+    if (!frame || event.source !== frame.contentWindow) return;
+    // Local messages may have a null origin even when window.origin is file://.
+    if (event.origin !== window.origin && !(local && event.origin === 'null')) return;
     const data = event.data;
     switch (data?.type) {
       case 'sv:ready':
@@ -363,6 +368,12 @@
         ({paused,volume,muted} = data);
         if (!paused) ended = false;
         playback();
+        break;
+      case 'sv:captions':
+        if (typeof data.enabled !== 'boolean') break;
+        captions = data.enabled;
+        try { localStorage.setItem(captionsKey, String(captions)); }
+        catch { /* Keep the preference for this queue when storage is disabled. */ }
         break;
       case 'sv:ended':
         paused = ended = true;
