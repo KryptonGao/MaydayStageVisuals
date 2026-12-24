@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>忘词 · 五月天</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232690ff' d='M3 10L10 3H22L29 10L16 29Z'/%3E%3Cpath fill='%232839a8' d='M3 10H29L16 29Z'/%3E%3Cpath fill='%2385dfff' d='M10 10L16 3L22 10L16 29Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./stage.css">
+</head>
+<body>
+<main id="player" aria-label="五月天《忘词》舞台视讯">
+  <div id="stage">
+    <canvas id="light" aria-hidden="true"></canvas>
+    <canvas id="ink" aria-hidden="true"></canvas>
+  </div>
+  <audio id="music" preload="auto" src="../忘词.mp3"></audio>
+  <div id="controls" role="group" aria-label="播放控制">
+    <button id="play" aria-label="播放" title="播放（空格）">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path class="play" d="M5.75 4.4a1.2 1.2 0 0 1 1.82-1.03l12.67 7.6a1.2 1.2 0 0 1 0 2.06L7.57 20.64a1.2 1.2 0 0 1-1.82-1.03z"/>
+        <path class="pause" d="M5 4Q5 3 6 3H9Q10 3 10 4V20Q10 21 9 21H6Q5 21 5 20ZM14 4Q14 3 15 3H18Q19 3 19 4V20Q19 21 18 21H15Q14 21 14 20Z"/>
+        <path class="replay" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.8 11.5A8.4 8.4 0 1 0 7 5.4L4 8m0-5v5h5"/>
+      </svg>
+    </button>
+    <output id="current">0:00</output>
+    <div class="timeline"><input id="seek" type="range" aria-label="播放进度" value="0" min="0" max="252.107" step="any"><span id="tip"></span></div>
+    <output id="total">4:12</output>
+    <div id="sound">
+      <button id="mute" aria-label="静音" title="静音（M）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9H7L12 4.9V19.1L7 15H3Z" fill="currentColor" stroke-width="1.4"/>
+          <path class="wave" d="M15.8 8.6Q19 12 15.8 15.4M18.65 5.4Q25 12 18.65 18.6"/>
+          <path class="muted" d="M16 9L22 15M16 15L22 9"/>
+        </svg>
+      </button>
+      <input id="volume" aria-label="音量" type="range" min="0" max="1" step=".01" value="1">
+    </div>
+    <button id="full" aria-label="全屏" title="全屏（F）">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="expand" d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/>
+        <path class="shrink" d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/>
+      </svg>
+    </button>
+  </div>
+  <div id="error" role="alert" hidden>无法读取《忘词.mp3》，请将音频放在网页所在的文件夹。</div>
+</main>
+<script src="./levels.js"></script>
+<script src="./crystal.js"></script>
+<script src="./ink.js"></script>
+<script src="./verse.js"></script>
+<script src="./chorus.js"></script>
+<script src="./score.js"></script>
+<script src="./player.js"></script>
+</body>
+</html>

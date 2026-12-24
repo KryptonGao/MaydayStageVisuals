@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>五月天 · 九号球 / 恒星的恒心 / 时光机</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.95a1 1 0 0 1 1.53-.85l12 7.05a1 1 0 0 1 0 1.7l-12 7.05A1 1 0 0 1 6 19.05Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.4 5v14m9-14v14" stroke-width="4.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 10a8.1 8.1 0 1 1 .8 6M4 4v6h6"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+  <symbol id="i-small" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M3 15h5v5m8 0v-5h5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 .1q2.3 2.9 0 5.8m3-9q4.7 6.1 0 12.2"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m-5 0 5-5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5.5h16M4 12h9M4 18.5h9"/><path fill="currentColor" stroke="none" d="m16 10 6 4.5-6 4.5Z"/></symbol>
+  <symbol id="i-cover" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+</svg>
+<main id="theatre" class="intro" aria-label="五月天舞台视讯">
+  <section id="viewport">
+    <canvas id="stage" width="1280" height="720" aria-label="九号球、恒星的恒心、时光机，16 比 9 舞台动画"></canvas>
+    <div id="poster">
+      <div class="titles">
+        <div class="kicker"><b>MAYDAY</b><i></i>舞台视讯</div>
+        <h1>九号球<br>恒星的恒心<br>时光机</h1>
+        <button id="start" aria-label="播放组曲" disabled>
+          <span class="play-disc"><svg><use href="#i-play"/></svg></span>
+          <strong>播放组曲</strong>
+          <span class="duration">03:19</span>
+        </button>
+      </div>
+      <div class="posterTools">
+        <button id="posterCover" title="切换片尾封面"><svg><use href="#i-cover"/></svg><span>片尾 · 现场夜景</span></button>
+        <i></i><button class="fullscreen" aria-label="全屏" title="全屏 (F)"><svg><use href="#i-full"/></svg></button>
+      </div>
+    </div>
+    <p id="lyric" hidden></p>
+    <output id="status" hidden></output>
+    <div id="hud" inert>
+      <div id="progress">
+        <div id="track"><div id="elapsed"></div><div id="markers"></div></div>
+        <input type="range" min="0" max="199.63" step=".01" value="0" id="position" aria-label="播放进度">
+        <output id="hover" hidden></output>
+      </div>
+      <div class="bar">
+        <button id="toggle" aria-label="播放" title="播放 (空格)"><svg><use href="#i-play"/></svg></button>
+        <button id="mute" title="静音 (M)" aria-label="静音"><svg><use href="#i-volume"/></svg></button>
+        <input type="range" min="0" max="1" value="1" step=".01" id="volume" aria-label="音量">
+        <div class="time"><span id="now">00:00</span><span class="total"> / 03:19</span></div>
+        <span class="spacer"></span>
+        <button id="openChapters" aria-expanded="false" aria-controls="chapters" title="选曲" aria-label="选曲"><svg><use href="#i-list"/></svg><span></span></button>
+        <button id="subs" aria-label="歌词" aria-pressed="false" title="歌词 (L)"><span>词</span></button>
+        <button id="cover" aria-label="切换片尾封面" aria-pressed="false" title="切换片尾封面 (C)"><svg><use href="#i-cover"/></svg></button>
+        <button class="fullscreen" aria-label="全屏" title="全屏 (F)"><svg><use href="#i-full"/></svg></button>
+      </div>
+      <nav id="chapters" aria-label="选曲" hidden></nav>
+    </div>
+    <p id="problem" role="alert" hidden></p>
+  </section>
+  <audio id="music" preload="auto" src="./assets/medley.mp3"></audio>
+</main>
+<script src="./vendor/three.min.js"></script>
+<script src="./assets/textures.js"></script>
+<script src="./js/renderer.js"></script>
+<script src="./js/billiards.js"></script>
+<script src="./js/light.js"></script>
+<script src="./js/city.js"></script>
+<script src="./js/score.js"></script>
+<script src="./js/lyrics.js"></script>
+<script src="./js/player.js"></script>
+</body>
+</html>

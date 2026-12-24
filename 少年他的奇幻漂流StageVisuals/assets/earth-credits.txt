@@ -1,0 +1,15 @@
+地球与云层纹理 / Texture credits
+
+Earth Day Map and Earth Clouds by Solar System Scope (INOVE)
+https://www.solarsystemscope.com/textures/
+Based on NASA imagery including Blue Marble.
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Original files
+https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg
+https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg
+
+The maps were resized and recompressed for local playback. The WebGL scene
+projects them onto separate rotating spherical layers with stylized lighting,
+atmospheric scattering, shadows and color grading.

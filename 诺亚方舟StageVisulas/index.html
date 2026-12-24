@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030204">
+  <title>诺亚方舟 · 五月天</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23130502'/%3E%3Cpath fill='%23fac595' d='M2 14Q16 21 30 14L25 24H7ZM9 9H23L26 14H6Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="player.css">
+  <script defer src="score.js"></script>
+  <script defer src="timeline.js"></script>
+  <script defer src="ocean.js"></script>
+  <script defer src="magma.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="particles.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+<main id="player" class="cover paused" aria-label="五月天《诺亚方舟》舞台视讯">
+  <div id="screen">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="poster">
+      <div class="title">
+        <div class="artist"><i></i>MAYDAY<i></i></div>
+        <h1>诺亚方舟</h1>
+        <div class="en" lang="en">NOAH’S ARK</div>
+      </div>
+      <button id="start" title="播放 (空格)" aria-label="播放诺亚方舟">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.1Q6 2.3 7.65 3.22L21.12 11Q22.8 12 21.12 13L7.65 20.78Q6 21.7 6 19.9Z"/></svg>
+      </button>
+    </div>
+    <div id="caption" lang="zh-CN" aria-hidden="true"></div>
+    <div id="controls" role="group" aria-label="播放控制">
+      <div class="scrub">
+        <input id="progress" class="slider" type="range" min="0" max="344.55" step="0.01" value="0" aria-label="播放进度">
+        <time id="preview"></time>
+      </div>
+      <div class="buttons">
+        <button id="toggle" title="播放 (空格)" aria-label="播放">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path class="playIcon" d="M5 3.8Q5 2.3 6.65 3.18L20 11Q21.7 12 20 13L6.65 20.82Q5 21.7 5 20.2Z"/>
+            <path class="pauseIcon" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+          </svg>
+        </button>
+        <div class="sound">
+          <button id="mute" aria-label="静音" title="静音 (M)">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 9h4l5.9-5v16L6 15H2Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65">
+                <path class="soundIcon" d="M15.5 8.4a5.1 5.1 0 010 7.2M18 5.4a9.1 9.1 0 010 13.2"/>
+                <path class="muteIcon" d="M16 9l6 6m-6 0l6-6"/>
+              </g>
+            </svg>
+          </button>
+          <input id="volume" class="slider" type="range" aria-label="音量" min="0" max="1" step=".01" value="1">
+        </div>
+        <div class="clock"><time id="elapsed">00:00</time><span>/</span><time id="duration">05:44</time></div>
+        <div class="gap"></div>
+        <button id="lyrics" title="显示歌词 (L)" aria-label="歌词" aria-pressed="false"><span>词</span></button>
+      </div>
+    </div>
+    <button id="full" title="全屏 (F)" aria-label="全屏">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" fill="none" stroke-linejoin="round">
+        <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+        <path class="shrink" d="M9 3v6H3m12-6v6h6m0 6h-6v6M3 15h6v6"/>
+      </svg>
+    </button>
+    <p id="notice" role="alert" hidden></p>
+  </div>
+  <audio id="audio" preload="auto" src="诺亚方舟.mp3"></audio>
+</main>
+</body>
+</html>

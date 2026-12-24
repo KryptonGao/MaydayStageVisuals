@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>罗密欧与茱丽叶 · 五月天</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M1 16H9L13 7L17 25L21 16H31' stroke='%23ff183d' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./stage.css">
+</head>
+<body>
+<main id="theater" class="poster">
+  <div id="stage">
+    <canvas id="visual" aria-label="罗密欧与茱丽叶 · 16:9 舞台视讯"></canvas>
+    <div id="title">
+      <h1>罗密欧与茱丽叶</h1>
+      <div class="artist"><span>五月天</span><i></i><span lang="en">MAYDAY</span></div>
+    </div>
+    <div id="line"></div>
+    <div id="message" role="alert" hidden></div>
+  </div>
+  <div id="bar" role="group" aria-label="播放控制">
+    <button id="play" title="播放（空格）" aria-label="播放">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="start" d="M6.4 4.9Q6.4 3.15 8.1 4.08L20.3 11.05Q21.8 12 20.3 12.94L8.1 19.92Q6.4 20.84 6.4 19.1Z" fill="currentColor" stroke="none"/>
+        <g class="pause" stroke="none" fill="currentColor"><rect x="5.5" y="4" width="4.6" height="16" rx="1.15"/><rect x="13.9" y="4" width="4.6" height="16" rx="1.15"/></g>
+      </svg>
+    </button>
+    <output id="now">0:00</output>
+    <div class="seekBox">
+      <input id="seek" aria-label="播放进度" type="range" min="0" max="200.76" step=".01" value="0">
+      <span id="hoverTime"></span>
+    </div>
+    <span id="total">3:20</span>
+    <div id="sound">
+      <button id="mute" aria-label="静音" title="静音（M）">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8.8H6.45L11.5 4.65V19.35L6.45 15.2H3Z" fill="currentColor" stroke-width="1.45"/>
+          <path class="waves" d="M15 8.38C17.1 10.2 17.1 13.8 15 15.62M18 5.2C22.2 8.9 22.2 15.1 18 18.8"/>
+          <path class="silent" d="M16 9.35L21.4 14.65 M21.4 9.35L16 14.65"/>
+        </svg>
+      </button>
+      <div id="level"><input id="volume" aria-label="音量" type="range" min="0" max="1" step=".01" value="1"></div>
+    </div>
+    <button id="flash" title="减弱闪烁（R）" aria-label="减弱闪烁" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13.9 2.6L4.7 13.5H11L10 21.4L19.3 10.5H13Z"/>
+        <path class="slash" d="M3 3L21 21"/>
+      </svg>
+    </button>
+    <button id="lyrics" title="显示歌词（L）" aria-label="显示歌词" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2.4" y="4.6" width="19.2" height="14.8" rx="3.2"/>
+        <path d="M6.3 10.25H8.2M11.3 10.25H17.8M6.3 14.1H12.3M15.6 14.1H17.8" stroke-width="1.8"/>
+      </svg>
+    </button>
+    <button id="full" title="全屏（F）" aria-label="全屏">
+      <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2">
+        <path class="expand" d="M3.45 9V4H8.45M15.55 4H20.55V9M20.55 15V20H15.55M8.45 20H3.45V15"/>
+        <path class="shrink" d="M8.45 4V9H3.45M20.55 9H15.55V4M15.55 20V15H20.55M3.45 15H8.45V20"/>
+      </svg>
+    </button>
+  </div>
+  <audio id="song" preload="auto" src="./罗密欧与茱丽叶.mp3"></audio>
+</main>
+<script src="./sync.js"></script>
+<script src="./renderer.js"></script>
+<script src="./panels.js"></script>
+<script src="./show.js"></script>
+<script src="./player.js"></script>
+</body>
+</html>

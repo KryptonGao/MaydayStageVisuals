@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>五月天组曲 · 逐帧导出</title>
+<canvas width="1920" height="1080" id="screen"></canvas>
+<script src="../timing.js"></script>
+<script src="../balls.js"></script>
+<script src="../direction.js"></script>
+<script src="../props.js"></script>
+<script src="../scenes.js"></script>
+<script src="captions.js"></script>
+<script>
+const screenCanvas = document.querySelector('#screen');
+const ctx = screenCanvas.getContext('2d', {alpha:false, willReadFrequently:true});
+const plates = {};
+async function init() {
+  const pending = ['den','paradise','road','forest'].map(name => {
+    const image = plates[name] = new Image();
+    image.src = '../'+name+'.png';
+    return image.decode();
+  });
+  Balls.init();
+  await Promise.all([...pending, Captions.init()]);
+  return {duration:MEDLEY.duration, cues:Captions.cues};
+}
+function draw(frame, withText=true) {
+  const t = frame/60;
+  Stage.frame(ctx,t,plates);
+  if(withText) Captions.paint(ctx,frame);
+}
+function still(t,withText=true) {
+  draw(Math.round(t*60),withText);
+  return screenCanvas.toDataURL('image/png').split(',')[1];
+}
+async function sendFrames({url,first,count,stride}) {
+  const socket = new WebSocket(url);
+  let ack = 0;
+  const pause = () => new Promise(resolve=>setTimeout(resolve, 2));
+  socket.onmessage = e=>{ack=Number(e.data)};
+  await new Promise((ok,fail)=>{socket.onopen=ok; socket.onerror=fail});
+  for (let i=0;i<count;i++) {
+    while (i-ack >= 5) {
+      if (socket.readyState!==1) throw Error('Encoder disconnected');
+      await pause();
+    }
+    draw(i*stride+first);
+    socket.send(ctx.getImageData(0,0,1920,1080).data.buffer);
+  }
+  while (ack<count) {
+    if (socket.readyState!==1) throw Error('Incomplete encoding');
+    await pause();
+  }
+  socket.close();
+}
+if(location.hash.length>1){
+  const opt=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  if(/^ws:\/\/127\.0\.0\.1:\d+\/[a-zA-Z0-9_-]+$/.test(opt.url))
+    init().then(()=>sendFrames(opt)).catch(err=>console.error(String(err)));
+}
+</script>
+</html>

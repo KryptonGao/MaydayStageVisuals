@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>少年他的奇幻漂流 · 五月天</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23010718' cx='16' cy='16' r='16'/%3E%3Cpath fill='%2348cbff' d='M2 20Q16 7 30 20A15 15 0 0 1 2 20'/%3E%3Ccircle cx='19' cy='8' r='1.5' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="player.css">
+</head>
+<body class="waiting poster">
+<main id="screen" aria-label="少年他的奇幻漂流 · 五月天">
+  <canvas id="film" width="1280" height="720" aria-label="舞台视讯"></canvas>
+  <div id="caption"></div>
+  <div class="mast">
+    <div class="artist">五月天<span></span>MAYDAY</div>
+    <h1>少年他的<br>奇幻漂流</h1>
+  </div>
+  <div class="controls" aria-label="播放控制">
+    <button id="play" title="播放（空格）" aria-label="播放" disabled>
+      <svg class="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.3q0-1.1 1.1-.48l12.1 7.47q.95.7 0 1.42L8.1 20.18q-1.1.62-1.1-.48Z"/></svg>
+      <svg class="pause" viewBox="0 0 24 24"><path stroke-width="3.6" stroke-linecap="butt" d="M8.25 5v14m7.5-14v14"/></svg>
+      <svg class="again" viewBox="0 0 24 24"><path d="M4.7 10a7.7 7.7 0 1 1 .96 7M4.7 4.8V10h5.2"/></svg>
+    </button>
+    <div class="clock"><time id="elapsed">0:00</time><span>/</span><time id="length">4:35</time></div>
+    <div id="rail">
+      <div class="track"><div class="fill"></div><div id="ticks"></div></div>
+      <input type="range" id="scrub" min="0" max="275.577" value="0" step="0.01" aria-label="播放进度">
+      <div id="hint"></div>
+    </div>
+    <div class="sound">
+      <button id="mute" aria-label="静音" title="静音（M）">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4.5v15L7 15H3Z"/>
+          <path class="loud" d="M15.5 8.6a5 5 0 0 1 0 6.8m3-10a9.1 9.1 0 0 1 0 13.2"/>
+          <path class="silent" d="m16 9 5.5 6M16 15l5.5-6"/>
+        </svg>
+      </button>
+      <input type="range" id="volume" min="0" max="1" step=".01" value="1" aria-label="音量">
+    </div>
+    <button id="cc" aria-label="歌词" title="歌词（L）" aria-pressed="false"><span>词</span></button>
+    <button id="full" title="全屏（F）" aria-label="全屏">
+      <svg class="enter" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      <svg class="exit" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5"/></svg>
+    </button>
+  </div>
+  <div id="status" role="status"></div>
+  <audio id="music" preload="auto" src="少年他的奇幻漂流.mp3"></audio>
+</main>
+<script src="sky.js"></script>
+<script src="earth.js"></script>
+<script src="surf.js"></script>
+<script src="bolts.js"></script>
+<script src="spiral.js"></script>
+<script src="ocean.js"></script>
+<script src="renderer.js"></script>
+<script src="lyrics.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

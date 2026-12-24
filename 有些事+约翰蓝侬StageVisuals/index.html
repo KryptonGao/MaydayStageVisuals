@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>五月天・有些事现在不做 一辈子都不会做了 ＋ 约翰蓝侬</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;background:#000;color:white;overscroll-behavior:none}
+body{display:grid;place-items:center;font-family:"PingFang SC","Microsoft Yahei",sans-serif;user-select:none;overflow:hidden}
+#view{position:relative;aspect-ratio:16/9;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);overflow:hidden;background:#030309;container-type:inline-size;touch-action:manipulation}
+canvas,.front{position:absolute;inset:0;display:block;width:100%;height:100%}
+.front{padding:0 0 0 7.05%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#fffdfa}
+#view:not(.cover) .front,.cover #transport,.cover #lyric{display:none}
+#view:not(.cover){background:#000}
+.mast{display:flex;align-items:center;gap:1.15cqw;margin:0 0 3cqw .32cqw}
+.logo{width:11.5cqw;fill:currentColor;transform:skew(-9deg)}
+.five{display:flex;gap:.32cqw}
+.five i{width:.71cqw;height:.71cqw;border-radius:50%;background:var(--c)}
+h1{font-weight:900;margin:0 0 3.65cqw 0;font-size:5.03cqw;line-height:1.115;letter-spacing:-.142cqw;transform:skewX(-7deg);-webkit-text-stroke:.105cqw currentColor;paint-order:stroke fill;text-shadow:0 .13cqw .8cqw #160a4720}
+h1 span{display:flex;align-items:center;gap:1.16cqw;margin-top:.56cqw}
+h1 b{display:inline-block;position:relative;width:3.51cqw;height:3.51cqw;margin:0 .03cqw 0 .31cqw}
+h1 b:before,h1 b:after{content:"";position:absolute;background:#ffcf28;inset:1.19cqw 0}
+h1 b:after{transform:rotate(90deg)}
+button{appearance:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;outline:0;border:0;color:inherit;padding:0;background:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+button svg{width:1.65em;height:1.65em;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:currentColor}
+.start{margin-left:.14cqw;display:flex;align-items:center;gap:1.48cqw}
+#go{background:#fff;color:#0d0d19;font-size:1.36cqw;line-height:1;font-weight:650;height:4.49cqw;min-width:13.25cqw;border-radius:4cqw;gap:.75cqw;transition:transform .18s,background .18s}
+#go svg{width:1.36cqw;height:1.5cqw;fill:currentColor;stroke:none}
+#go:hover{background:#ffdb3f;transform:scale(1.045)}
+#go:disabled{opacity:.6;cursor:wait}
+#duration{font:500 1.28cqw/1 Arial,sans-serif;letter-spacing:.045em;color:#e0e0ee;font-variant-numeric:tabular-nums}
+#transport{position:absolute;bottom:0;left:0;width:100%;display:flex;flex-direction:column;padding:4.2cqw 2.15cqw .88cqw;background:linear-gradient(transparent,rgba(0,0,0,.78));transition:opacity .24s}
+.row{display:flex;align-items:center;gap:.6cqw;padding-right:4.04cqw}
+.icon{width:3.2cqw;height:3.2cqw;font-size:1.21cqw;opacity:.94;transition:color .16s}
+.icon:hover,.icon[aria-pressed=true]{color:#ffda46}
+#fs{position:absolute;bottom:.88cqw;right:2.1cqw;transition:opacity .24s}
+.cover #fs{bottom:2.05cqw;right:2.58cqw}
+.row time{white-space:nowrap;flex:1;min-width:0;font:500 1.13cqw/1 Arial,sans-serif;letter-spacing:.028em;font-variant-numeric:tabular-nums;margin-left:.7cqw}
+#total{opacity:.7}
+input{background:transparent;appearance:none;cursor:pointer;outline:none;margin:0;height:1.87cqw;flex-shrink:0;padding:0;--pct:0%;--fill:#fff;--rail:linear-gradient(to right,var(--fill) 0 var(--pct),#fff5 var(--pct) 100%)}
+input:hover{--fill:#ffcf2c}
+input::-webkit-slider-runnable-track{height:.24cqw;background:var(--rail);border-radius:5px}
+input::-webkit-slider-thumb{appearance:none;width:.92cqw;height:.92cqw;background:var(--fill);border-radius:100%;margin-top:-.34cqw}
+input::-moz-range-track{height:.24cqw;background:var(--rail);border-radius:5px}
+input::-moz-range-thumb{width:.92cqw;height:.92cqw;background:var(--fill);border-radius:100%;border:none}
+#seek{width:100%;touch-action:none}
+#volume{width:6.2cqw;--pct:100%;touch-action:none}
+#lyric{position:absolute;left:2%;right:2%;bottom:5.2%;text-align:center;pointer-events:none;font-size:2.42cqw;line-height:1.4;font-weight:650;letter-spacing:.055em;white-space:pre-wrap;paint-order:stroke fill;-webkit-text-stroke:.22cqw #080811a8;text-shadow:0 .09cqw .25cqw #050009,0 .2cqw 1cqw #000;transition:bottom .22s}
+#view:not(.idle) #lyric{bottom:14.5%}
+#view.idle{cursor:none}
+.idle #transport,.idle #fs{opacity:0;pointer-events:none}
+#notice{position:absolute;bottom:15%;left:10%;right:10%;text-align:center;color:white;font-size:1.6cqw;text-shadow:0 1px 5px #000}
+#notice:empty{display:none}
+svg.defs{position:absolute;width:0;height:0}
+@media (pointer:coarse){#view:not(.idle) #lyric{bottom:20%}#transport{padding-bottom:1.4cqw}.icon{width:5cqw;height:5cqw;font-size:1.75cqw}#fs{bottom:1.4cqw}.row{padding-right:6cqw}.row time{font-size:1.64cqw}#volume{display:none}#seek{height:3.6cqw}#go{font-size:1.72cqw;height:5.6cqw;min-width:15.2cqw}#duration{font-size:1.6cqw}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.6Q6 2 7.6 3L21 11.1Q22.2 12 21 12.9L7.6 21Q6 22 6 20.4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7.7 4v16m8.6 0V4" stroke-width="4.3" stroke-linecap="butt"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3.5 4.5V10h5.4M3.5 10a8.8 8.8 0 1 1 1.8 8.2"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M18.8 5.3Q25 12 18.8 18.7"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9.5L21 14.5M21 9.5L16 14.5"/></symbol>
+<symbol id="cc" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M6.6 11.6H10m3.5 0h3.9m-10.8 4h10.8"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4V9H4m16 0H15V4M15 20v-5h5M4 15h5v5"/></symbol>
+</svg>
+<main id="view" class="cover" aria-label="五月天舞台视讯">
+  <canvas id="stage" width="1920" height="1080" aria-label="五球舞台动画"></canvas>
+  <div id="lyric"></div>
+  <div class="front">
+    <div class="mast">
+      <svg viewBox="0 0 249 36" class="logo" role="img" aria-label="MAYDAY 五月天">
+        <path fill-rule="evenodd" d="M0 35V1H13L22 18L31 1H44V35H33V17L24 34H20L11 17V35Z M45 35L60 1H74L89 35H77L74 29H59L56 35Z M62 21H71L66.5 10Z M79 1H93L102 14L111 1H124L108 23V35H96V23Z M126 1H147Q168 1 168 18Q168 35 147 35H126Z M138 10V26H147Q156 26 156 18Q156 10 147 10Z M166 35L181 1H195L210 35H198L195 29H180L177 35Z M183 21H192L187.5 10Z M200 1H214L223 14L232 1H246L229 23V35H217V23Z"/>
+      </svg>
+      <div class="five" aria-hidden="true"><i style="--c:#ff3953"></i><i style="--c:#ffc831"></i><i style="--c:#1ce692"></i><i style="--c:#1abfff"></i><i style="--c:#ff45b1"></i></div>
+    </div>
+    <h1>有些事现在不做<br>一辈子都不会做了<span><b aria-label="加"></b>约翰蓝侬</span></h1>
+    <div class="start"><button type="button" id="go" disabled><svg><use href="#play"/></svg><span id="startLabel">播放组曲</span></button><span id="duration"></span></div>
+  </div>
+  <div id="transport">
+    <input type="range" id="seek" aria-label="进度" min="0" step="0.01" value="0">
+    <div class="row">
+      <button type="button" id="toggle" class="icon" title="播放或暂停（空格）" aria-label="播放或暂停"><svg><use href="#play"/></svg></button>
+      <button type="button" id="again" class="icon" title="从头播放（Home）" aria-label="从头播放"><svg><use href="#restart"/></svg></button>
+      <button type="button" id="speaker" class="icon" title="静音（M）" aria-label="静音"><svg><use href="#sound"/></svg></button>
+      <input type="range" id="volume" min="0" max="1" step=".01" value="1" aria-label="音量">
+      <time><span id="elapsed">0:00</span>　<span id="total"></span></time>
+      <button type="button" id="captions" class="icon" title="歌词（C）" aria-label="歌词" aria-pressed="false"><svg><use href="#cc"/></svg></button>
+    </div>
+  </div>
+  <button type="button" id="fs" class="icon" title="全屏（F）" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+  <div id="notice" role="status"></div>
+</main>
+<audio preload="auto" id="audio" src="assets/medley.mp3"></audio>
+<script src="assets/timing.js"></script>
+<script src="assets/balls.js"></script>
+<script src="assets/direction.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/scenes.js"></script>
+<script src="assets/player.js"></script>
+</body>
+</html>

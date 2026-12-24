@@ -1,0 +1,38 @@
+@font-face{font-family:"Alive Lyrics";src:url("fonts/SourceHanSansSC-Bold.otf") format("opentype");font-weight:700}
+*{box-sizing:border-box}
+html,body,#player{width:100%;height:100%;margin:0;background:#000;color:white;overflow:hidden}
+body{font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;user-select:none;-webkit-user-select:none}
+#player,#screen,#poster,button{display:grid;place-items:center}
+#player{position:relative;touch-action:manipulation}
+#screen{position:relative;width:min(100vw,177.777778vh);aspect-ratio:16/9;container-type:inline-size}
+canvas{width:100%;height:100%;display:block}
+button{border:0;padding:0;cursor:pointer;color:white;background:transparent;outline-offset:5px;transition:opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+svg{width:22px;height:22px;fill:currentColor}
+#poster{position:absolute;inset:0;display:none;cursor:pointer}
+.ready #poster{display:grid}
+.artists{position:absolute;top:67%;font-size:clamp(10px,1.1cqw,22px);font-weight:500;letter-spacing:.3em;text-indent:.3em;color:#ffefee;text-shadow:0 0 15px #ff435d80}
+.artists span{display:inline-block;font-size:.95em;opacity:.75;margin:0 1.25em;color:#ff7e83}
+#start{position:absolute;top:77%;width:clamp(40px,4.9cqw,104px);aspect-ratio:1;border-radius:100%;border:1px solid #fffbf1b0;background:#19050855;box-shadow:0 0 30px #ff284018,inset 0 0 18px #ff003130;transition:.2s}
+#start svg{width:35%;height:35%}
+#start:hover,#start:focus-visible{background:#f2ebeb;color:#220000;box-shadow:0 0 36px #ff393f77;transform:scale(1.06)}
+#controls{position:absolute;bottom:0;left:0;width:100%;padding:3rem max(20px,2.2vw) max(14px,env(safe-area-inset-bottom));opacity:0;pointer-events:none;background:linear-gradient(transparent,#000b);transition:opacity .27s}
+#player.playing:not(.show){cursor:none}
+#player:not(.ready).show #controls,#player:not(.playing,.ready) #controls,#player:not(.ready) #controls:focus-within{opacity:1;pointer-events:auto}
+#player.ready #controls{display:none}
+#bar{display:flex;align-items:center;gap:14px}
+#bar button{width:32px;height:38px;opacity:.92}
+#bar button:hover{transform:scale(1.12);opacity:1}
+#lyrics{margin-left:auto}
+#lyrics span{border:1.5px solid currentColor;border-radius:4px;width:24px;height:21px;display:grid;place-items:center;font:700 15px/1 "Alive Lyrics",sans-serif}
+#lyrics[aria-pressed=true] span{background:white;border-color:white;color:#111}
+#full svg{width:25px;height:25px}
+input{display:block;--level:0%;margin:0;width:100%;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,#ff3a49 var(--level),#fff5 var(--level)) center/100% 3px no-repeat;cursor:pointer;height:22px}
+#vol{width:76px;--level:100%;background-image:linear-gradient(to right,white var(--level),#fff5 var(--level))}
+input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;border-radius:100%;background:white;width:11px;height:11px}
+input::-moz-range-thumb{border:none;border-radius:100%;background:white;width:11px;height:11px}
+time{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.015em}
+time i{margin:0 .6em;font-style:normal;color:#fff8}
+#duration{color:#fffc}
+#player.playing .play,#player:not(.playing) .pause,.muted .waves,#player:not(.muted) .cross{display:none}
+#message{position:absolute;max-width:90%;background:#220409ef;color:#fff;border:1px solid #88303a;padding:18px 28px;line-height:1.7}
+@media(max-width:650px){#vol{display:none}.artists{top:65%}#bar{gap:6px}#start{top:76%}}

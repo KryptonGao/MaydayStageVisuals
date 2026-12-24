@@ -1,0 +1,4 @@
+[0:v]settb=1/60,setpts=N,setsar=1[base];
+[1:v]format=yuva420p,split=2[left][right];
+[base][left]overlay=x=0:y=0:alpha=straight[l];
+[l][right]overlay=x=1788:y=0:alpha=straight[v]

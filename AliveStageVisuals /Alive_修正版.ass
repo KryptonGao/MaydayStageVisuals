@@ -1,0 +1,179 @@
+﻿[Script Info]
+Title: Alive / 王嘉尔 × 五月天 阿信
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: TV.709
+Kerning: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Han,@Source Han Sans SC,66.608,&H00FFFFFF,&H00FFFFFF,&H59000000,&H7F000000,-1,0,0,0,100,100,2,270,1,1.35,1,4,0,0,0,1
+Style: Latin,Source Han Sans SC,63.712,&H00FFFFFF,&H00FFFFFF,&H59000000,&H7F000000,-1,0,0,0,100,100,0,270,1,1.35,1,4,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.11,0:00:06.34,Latin,L,0,0,0,,{\pos(76,46)\fad(180,0)}Alive again a party & a game
+Dialogue: 0,0:00:03.11,0:00:06.34,Latin,R,0,0,0,,{\pos(1864,46)\fad(180,0)}Alive again a party & a game
+Dialogue: 0,0:00:06.34,0:00:09.68,Latin,L,0,0,0,,{\pos(76,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:00:06.34,0:00:09.68,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:00:09.68,0:00:12.98,Latin,L,0,0,0,,{\pos(76,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:00:09.68,0:00:12.98,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:00:12.98,0:00:16.93,Latin,L,0,0,0,,{\pos(76,46)\fad(0,260)}Alive again a passion passion game
+Dialogue: 0,0:00:12.98,0:00:16.93,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,260)}Alive again a passion passion game
+Dialogue: 0,0:00:18.07,0:00:19.82,Han,L,0,0,0,,{\pos(70,45)\fad(180,65)}多久没有一首歌
+Dialogue: 0,0:00:18.07,0:00:19.82,Han,R,0,0,0,,{\pos(1858,45)\fad(180,65)}多久没有一首歌
+Dialogue: 0,0:00:19.82,0:00:22.05,Han,L,0,0,0,,{\pos(70,44)\fad(95,65)}让你有种悸动或冲动
+Dialogue: 0,0:00:19.82,0:00:22.05,Han,R,0,0,0,,{\pos(1858,44)\fad(95,65)}让你有种悸动或冲动
+Dialogue: 0,0:00:22.05,0:00:23.57,Han,L,0,0,0,,{\pos(71,44)\fad(95,65)}让自己能够放肆自我
+Dialogue: 0,0:00:22.05,0:00:23.57,Han,R,0,0,0,,{\pos(1859,44)\fad(95,65)}让自己能够放肆自我
+Dialogue: 0,0:00:23.57,0:00:25.53,Han,L,0,0,0,,{\pos(71,43)\fad(95,65)}尽情失态到失控
+Dialogue: 0,0:00:23.57,0:00:25.53,Han,R,0,0,0,,{\pos(1859,43)\fad(95,65)}尽情失态到失控
+Dialogue: 0,0:00:25.53,0:00:27.00,Han,L,0,0,0,,{\pos(70,45)\fad(95,65)}生活说现实太沉重
+Dialogue: 0,0:00:25.53,0:00:27.00,Han,R,0,0,0,,{\pos(1858,45)\fad(95,65)}生活说现实太沉重
+Dialogue: 0,0:00:27.00,0:00:28.25,Han,L,0,0,0,,{\pos(70,43)\fad(95,65)}要我学会低头
+Dialogue: 0,0:00:27.00,0:00:28.25,Han,R,0,0,0,,{\pos(1858,43)\fad(95,65)}要我学会低头
+Dialogue: 0,0:00:28.25,0:00:29.71,Han,L,0,0,0,,{\pos(70,41)\fad(95,65)}可我胸口那火光
+Dialogue: 0,0:00:28.25,0:00:29.71,Han,R,0,0,0,,{\pos(1858,41)\fad(95,65)}可我胸口那火光
+Dialogue: 0,0:00:29.71,0:00:31.66,Han,L,0,0,0,,{\pos(71,45)\fad(95,65)}怎么灭都还想疯
+Dialogue: 0,0:00:29.71,0:00:31.66,Han,R,0,0,0,,{\pos(1859,45)\fad(95,65)}怎么灭都还想疯
+Dialogue: 0,0:00:31.66,0:00:33.06,Latin,L,0,0,0,,{\pos(75,45)\fad(95,65)}They say the world's too cold
+Dialogue: 0,0:00:31.66,0:00:33.06,Latin,R,0,0,0,,{\pos(1863,45)\fad(95,65)}They say the world's too cold
+Dialogue: 0,0:00:33.06,0:00:34.99,Latin,L,0,0,0,,{\pos(74,42)\fad(95,65)}But I burn to stay warm
+Dialogue: 0,0:00:33.06,0:00:34.99,Latin,R,0,0,0,,{\pos(1862,42)\fad(95,65)}But I burn to stay warm
+Dialogue: 0,0:00:34.99,0:00:36.62,Han,L,0,0,0,,{\pos(70,45)\fad(95,65)}就算双手还在颤抖
+Dialogue: 0,0:00:34.99,0:00:36.62,Han,R,0,0,0,,{\pos(1858,45)\fad(95,65)}就算双手还在颤抖
+Dialogue: 0,0:00:36.62,0:00:38.39,Latin,L,0,0,0,,{\pos(75,42)\fad(95,65)}I won't let it go
+Dialogue: 0,0:00:36.62,0:00:38.39,Latin,R,0,0,0,,{\pos(1863,42)\fad(95,65)}I won't let it go
+Dialogue: 0,0:00:38.39,0:00:40.03,Latin,L,0,0,0,,{\pos(74,42)\fad(95,65)}Every scar every lost
+Dialogue: 0,0:00:38.39,0:00:40.03,Latin,R,0,0,0,,{\pos(1862,42)\fad(95,65)}Every scar every lost
+Dialogue: 0,0:00:40.03,0:00:43.25,Han,L,0,0,0,,{\pos(70,44)\fad(95,65)}都必须歌颂 提醒我还能冲
+Dialogue: 0,0:00:40.03,0:00:43.25,Han,R,0,0,0,,{\pos(1858,44)\fad(95,65)}都必须歌颂 提醒我还能冲
+Dialogue: 0,0:00:43.25,0:00:47.89,Han,L,0,0,0,,{\pos(71,44)\fad(95,260)}还能为 自己怒吼
+Dialogue: 0,0:00:43.25,0:00:47.89,Han,R,0,0,0,,{\pos(1859,44)\fad(95,260)}还能为 自己怒吼
+Dialogue: 0,0:00:48.35,0:00:51.71,Latin,L,0,0,0,,{\pos(70,42)\fad(180,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:00:48.35,0:00:51.71,Latin,R,0,0,0,,{\pos(1858,42)\fad(180,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:00:51.71,0:00:55.10,Latin,L,0,0,0,,{\pos(70,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:00:51.71,0:00:55.10,Latin,R,0,0,0,,{\pos(1858,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:00:55.10,0:00:58.33,Han,L,0,0,0,,{\pos(70,43)\fad(95,65)}要活出一场痛快
+Dialogue: 0,0:00:55.10,0:00:58.33,Han,R,0,0,0,,{\pos(1858,43)\fad(95,65)}要活出一场痛快
+Dialogue: 0,0:00:58.33,0:01:01.85,Latin,L,0,0,0,,{\pos(74,42)\fad(95,65)}No matter fall or fly
+Dialogue: 0,0:00:58.33,0:01:01.85,Latin,R,0,0,0,,{\pos(1862,42)\fad(95,65)}No matter fall or fly
+Dialogue: 0,0:01:01.85,0:01:05.35,Latin,L,0,0,0,,{\pos(70,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:01.85,0:01:05.35,Latin,R,0,0,0,,{\pos(1858,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:05.35,0:01:08.63,Latin,L,0,0,0,,{\pos(70,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:05.35,0:01:08.63,Latin,R,0,0,0,,{\pos(1858,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:08.63,0:01:12.10,Han,L,0,0,0,,{\pos(71,45)\fad(95,65)}生命是一场狂欢
+Dialogue: 0,0:01:08.63,0:01:12.10,Han,R,0,0,0,,{\pos(1859,45)\fad(95,65)}生命是一场狂欢
+Dialogue: 0,0:01:12.10,0:01:15.21,Latin,L,0,0,0,,{\pos(76,46)\fad(95,65)}You can laugh or cry
+Dialogue: 0,0:01:12.10,0:01:15.21,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,65)}You can laugh or cry
+Dialogue: 0,0:01:15.21,0:01:19.21,Latin,L,0,0,0,,{\pos(70,42)\fad(95,65)}I'm Still Alive
+Dialogue: 0,0:01:15.21,0:01:19.21,Latin,R,0,0,0,,{\pos(1858,42)\fad(95,65)}I'm Still Alive
+Dialogue: 0,0:01:19.21,0:01:20.88,Han,L,0,0,0,,{\pos(71,44)\fad(95,65)}你的今天是谁曾渴望
+Dialogue: 0,0:01:19.21,0:01:20.88,Han,R,0,0,0,,{\pos(1859,44)\fad(95,65)}你的今天是谁曾渴望
+Dialogue: 0,0:01:20.88,0:01:22.61,Han,L,0,0,0,,{\pos(70,43)\fad(95,65)}最珍贵的明天
+Dialogue: 0,0:01:20.88,0:01:22.61,Han,R,0,0,0,,{\pos(1858,43)\fad(95,65)}最珍贵的明天
+Dialogue: 0,0:01:22.61,0:01:23.96,Han,L,0,0,0,,{\pos(71,44)\fad(95,65)}也将会是明天的自己
+Dialogue: 0,0:01:22.61,0:01:23.96,Han,R,0,0,0,,{\pos(1859,44)\fad(95,65)}也将会是明天的自己
+Dialogue: 0,0:01:23.96,0:01:25.74,Han,L,0,0,0,,{\pos(71,43)\fad(95,65)}回不去的昨天
+Dialogue: 0,0:01:23.96,0:01:25.74,Han,R,0,0,0,,{\pos(1859,43)\fad(95,65)}回不去的昨天
+Dialogue: 0,0:01:25.74,0:01:27.35,Han,L,0,0,0,,{\pos(70,45)\fad(95,65)}来日并不总是方长
+Dialogue: 0,0:01:25.74,0:01:27.35,Han,R,0,0,0,,{\pos(1858,45)\fad(95,65)}来日并不总是方长
+Dialogue: 0,0:01:27.35,0:01:29.11,Han,L,0,0,0,,{\pos(70,44)\fad(95,65)}但世事总是无常
+Dialogue: 0,0:01:27.35,0:01:29.11,Han,R,0,0,0,,{\pos(1858,44)\fad(95,65)}但世事总是无常
+Dialogue: 0,0:01:29.11,0:01:30.52,Han,L,0,0,0,,{\pos(71,41)\fad(95,65)}只要灵魂还发烫
+Dialogue: 0,0:01:29.11,0:01:30.52,Han,R,0,0,0,,{\pos(1859,41)\fad(95,65)}只要灵魂还发烫
+Dialogue: 0,0:01:30.52,0:01:32.38,Han,L,0,0,0,,{\pos(70,45)\fad(95,65)}就活成自己的模样
+Dialogue: 0,0:01:30.52,0:01:32.38,Han,R,0,0,0,,{\pos(1858,45)\fad(95,65)}就活成自己的模样
+Dialogue: 0,0:01:32.38,0:01:33.99,Latin,L,0,0,0,,{\pos(74,44)\fad(95,65)}Stop waiting for the sign
+Dialogue: 0,0:01:32.38,0:01:33.99,Latin,R,0,0,0,,{\pos(1862,44)\fad(95,65)}Stop waiting for the sign
+Dialogue: 0,0:01:33.99,0:01:35.85,Latin,L,0,0,0,,{\pos(75,42)\fad(95,65)}I'm crossing every line
+Dialogue: 0,0:01:33.99,0:01:35.85,Latin,R,0,0,0,,{\pos(1863,42)\fad(95,65)}I'm crossing every line
+Dialogue: 0,0:01:35.85,0:01:37.51,Han,L,0,0,0,,{\pos(70,45)\fad(95,65)}这一次彻底摊牌
+Dialogue: 0,0:01:35.85,0:01:37.51,Han,R,0,0,0,,{\pos(1858,45)\fad(95,65)}这一次彻底摊牌
+Dialogue: 0,0:01:37.51,0:01:39.27,Latin,L,0,0,0,,{\pos(69,42)\fad(95,65)}No fear inside
+Dialogue: 0,0:01:37.51,0:01:39.27,Latin,R,0,0,0,,{\pos(1857,42)\fad(95,65)}No fear inside
+Dialogue: 0,0:01:39.27,0:01:40.89,Latin,L,0,0,0,,{\pos(74,42)\fad(95,65)}Every doubt in my mind
+Dialogue: 0,0:01:39.27,0:01:40.89,Latin,R,0,0,0,,{\pos(1862,42)\fad(95,65)}Every doubt in my mind
+Dialogue: 0,0:01:40.89,0:01:44.16,Han,L,0,0,0,,{\pos(70,44)\fad(95,65)}都只是试炼 我不再妥协
+Dialogue: 0,0:01:40.89,0:01:44.16,Han,R,0,0,0,,{\pos(1858,44)\fad(95,65)}都只是试炼 我不再妥协
+Dialogue: 0,0:01:44.16,0:01:48.79,Han,L,0,0,0,,{\pos(70,44)\fad(95,260)}我不再 为谁而活
+Dialogue: 0,0:01:44.16,0:01:48.79,Han,R,0,0,0,,{\pos(1858,44)\fad(95,260)}我不再 为谁而活
+Dialogue: 0,0:01:49.18,0:01:52.49,Latin,L,0,0,0,,{\pos(70,42)\fad(180,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:49.18,0:01:52.49,Latin,R,0,0,0,,{\pos(1858,42)\fad(180,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:52.49,0:01:55.88,Latin,L,0,0,0,,{\pos(70,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:52.49,0:01:55.88,Latin,R,0,0,0,,{\pos(1858,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:01:55.88,0:01:59.17,Han,L,0,0,0,,{\pos(70,43)\fad(95,65)}要活出一场痛快
+Dialogue: 0,0:01:55.88,0:01:59.17,Han,R,0,0,0,,{\pos(1858,43)\fad(95,65)}要活出一场痛快
+Dialogue: 0,0:01:59.17,0:02:02.77,Latin,L,0,0,0,,{\pos(74,42)\fad(95,65)}No matter fall or fly
+Dialogue: 0,0:01:59.17,0:02:02.77,Latin,R,0,0,0,,{\pos(1862,42)\fad(95,65)}No matter fall or fly
+Dialogue: 0,0:02:02.77,0:02:06.05,Latin,L,0,0,0,,{\pos(70,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:02:02.77,0:02:06.05,Latin,R,0,0,0,,{\pos(1858,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:02:06.05,0:02:09.45,Latin,L,0,0,0,,{\pos(70,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:02:06.05,0:02:09.45,Latin,R,0,0,0,,{\pos(1858,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:02:09.45,0:02:12.95,Han,L,0,0,0,,{\pos(71,45)\fad(95,65)}生命是一场狂欢
+Dialogue: 0,0:02:09.45,0:02:12.95,Han,R,0,0,0,,{\pos(1859,45)\fad(95,65)}生命是一场狂欢
+Dialogue: 0,0:02:12.95,0:02:16.04,Latin,L,0,0,0,,{\pos(76,46)\fad(95,65)}You can laugh or cry
+Dialogue: 0,0:02:12.95,0:02:16.04,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,65)}You can laugh or cry
+Dialogue: 0,0:02:16.04,0:02:16.89,Latin,L,0,0,0,,{\pos(70,42)\fad(95,65)}I'm Still Alive
+Dialogue: 0,0:02:16.04,0:02:16.89,Latin,R,0,0,0,,{\pos(1858,42)\fad(95,65)}I'm Still Alive
+Dialogue: 0,0:02:16.89,0:02:20.18,Latin,L,0,0,0,,{\pos(76,46)\fad(95,0)}Alive again a party & a game
+Dialogue: 0,0:02:16.89,0:02:20.18,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,0)}Alive again a party & a game
+Dialogue: 0,0:02:20.18,0:02:23.14,Latin,L,0,0,0,,{\pos(76,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:02:20.18,0:02:23.14,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:02:23.14,0:02:26.55,Latin,L,0,0,0,,{\pos(76,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:02:23.14,0:02:26.55,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:02:26.55,0:02:29.89,Latin,L,0,0,0,,{\pos(76,46)\fad(0,65)}Alive again a passion passion game
+Dialogue: 0,0:02:26.55,0:02:29.89,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,65)}Alive again a passion passion game
+Dialogue: 0,0:02:29.89,0:02:33.11,Han,L,0,0,0,,{\pos(71,41)\fad(95,65)}不是每一片天都平静
+Dialogue: 0,0:02:29.89,0:02:33.11,Han,R,0,0,0,,{\pos(1859,41)\fad(95,65)}不是每一片天都平静
+Dialogue: 0,0:02:33.11,0:02:36.48,Han,L,0,0,0,,{\pos(71,44)\fad(95,65)}但我知道我还想飞
+Dialogue: 0,0:02:33.11,0:02:36.48,Han,R,0,0,0,,{\pos(1859,44)\fad(95,65)}但我知道我还想飞
+Dialogue: 0,0:02:36.48,0:02:39.24,Han,L,0,0,0,,{\pos(70,45)\fad(95,65)}当世界要我变得平凡
+Dialogue: 0,0:02:36.48,0:02:39.24,Han,R,0,0,0,,{\pos(1858,45)\fad(95,65)}当世界要我变得平凡
+Dialogue: 0,0:02:39.24,0:02:43.24,Latin,L,0,0,0,,{\pos(74,42)\fad(95,65)}I refuse to fade away
+Dialogue: 0,0:02:39.24,0:02:43.24,Latin,R,0,0,0,,{\pos(1862,42)\fad(95,65)}I refuse to fade away
+Dialogue: 0,0:02:43.24,0:02:46.68,Han,L,0,0,0,,{\pos(70,44)\fad(95,65)}让所有质疑的声音
+Dialogue: 0,0:02:43.24,0:02:46.68,Han,R,0,0,0,,{\pos(1858,44)\fad(95,65)}让所有质疑的声音
+Dialogue: 0,0:02:46.68,0:02:50.20,Han,L,0,0,0,,{\pos(70,44)\fad(95,65)}都成为我的和声
+Dialogue: 0,0:02:46.68,0:02:50.20,Han,R,0,0,0,,{\pos(1858,44)\fad(95,65)}都成为我的和声
+Dialogue: 0,0:02:50.20,0:02:53.11,Han,L,0,0,0,,{\pos(70,45)\fad(95,65)}就算奋战到最后一秒
+Dialogue: 0,0:02:50.20,0:02:53.11,Han,R,0,0,0,,{\pos(1858,45)\fad(95,65)}就算奋战到最后一秒
+Dialogue: 0,0:02:53.11,0:02:56.79,Han,L,0,0,0,,{\pos(70,44)\fad(95,65)}我也要发光发热
+Dialogue: 0,0:02:53.11,0:02:56.79,Han,R,0,0,0,,{\pos(1858,44)\fad(95,65)}我也要发光发热
+Dialogue: 0,0:02:56.79,0:03:00.14,Latin,L,0,0,0,,{\pos(70,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:02:56.79,0:03:00.14,Latin,R,0,0,0,,{\pos(1858,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:03:00.14,0:03:03.52,Latin,L,0,0,0,,{\pos(70,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:03:00.14,0:03:03.52,Latin,R,0,0,0,,{\pos(1858,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:03:03.52,0:03:06.77,Han,L,0,0,0,,{\pos(70,43)\fad(95,65)}要活出一场痛快
+Dialogue: 0,0:03:03.52,0:03:06.77,Han,R,0,0,0,,{\pos(1858,43)\fad(95,65)}要活出一场痛快
+Dialogue: 0,0:03:06.77,0:03:10.36,Latin,L,0,0,0,,{\pos(74,42)\fad(95,65)}No matter fall or fly
+Dialogue: 0,0:03:06.77,0:03:10.36,Latin,R,0,0,0,,{\pos(1862,42)\fad(95,65)}No matter fall or fly
+Dialogue: 0,0:03:10.36,0:03:13.68,Latin,L,0,0,0,,{\pos(70,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:03:10.36,0:03:13.68,Latin,R,0,0,0,,{\pos(1858,42)\fad(95,65)}I'm Still Alive Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:03:13.68,0:03:17.05,Latin,L,0,0,0,,{\pos(70,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:03:13.68,0:03:17.05,Latin,R,0,0,0,,{\pos(1858,45)\fscx97.96\fad(95,65)}We've Got No Time Oh Oh Oh Oh Oh Oh
+Dialogue: 0,0:03:17.05,0:03:20.53,Han,L,0,0,0,,{\pos(71,45)\fad(95,65)}生命是一场狂欢
+Dialogue: 0,0:03:17.05,0:03:20.53,Han,R,0,0,0,,{\pos(1859,45)\fad(95,65)}生命是一场狂欢
+Dialogue: 0,0:03:20.53,0:03:23.58,Latin,L,0,0,0,,{\pos(76,46)\fad(95,65)}You can laugh or cry
+Dialogue: 0,0:03:20.53,0:03:23.58,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,65)}You can laugh or cry
+Dialogue: 0,0:03:23.58,0:03:25.86,Latin,L,0,0,0,,{\pos(70,42)\fad(95,65)}I'm Still Alive
+Dialogue: 0,0:03:23.58,0:03:25.86,Latin,R,0,0,0,,{\pos(1858,42)\fad(95,65)}I'm Still Alive
+Dialogue: 0,0:03:25.86,0:03:29.11,Latin,L,0,0,0,,{\pos(76,46)\fad(95,0)}Alive again a party & a game
+Dialogue: 0,0:03:25.86,0:03:29.11,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,0)}Alive again a party & a game
+Dialogue: 0,0:03:29.11,0:03:32.54,Latin,L,0,0,0,,{\pos(76,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:03:29.11,0:03:32.54,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:03:32.54,0:03:35.86,Latin,L,0,0,0,,{\pos(76,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:03:32.54,0:03:35.86,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:03:35.86,0:03:39.29,Latin,L,0,0,0,,{\pos(76,46)\fad(0,65)}Alive again a passion passion game
+Dialogue: 0,0:03:35.86,0:03:39.29,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,65)}Alive again a passion passion game
+Dialogue: 0,0:03:39.29,0:03:42.64,Latin,L,0,0,0,,{\pos(76,46)\fad(95,0)}Alive again a party & a game
+Dialogue: 0,0:03:39.29,0:03:42.64,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,0)}Alive again a party & a game
+Dialogue: 0,0:03:42.64,0:03:46.08,Latin,L,0,0,0,,{\pos(76,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:03:42.64,0:03:46.08,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,65)}Alive again a party & a game
+Dialogue: 0,0:03:46.08,0:03:49.46,Latin,L,0,0,0,,{\pos(76,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:03:46.08,0:03:49.46,Latin,R,0,0,0,,{\pos(1864,46)\fad(95,0)}Alive again a passion passion game
+Dialogue: 0,0:03:49.46,0:03:53.29,Latin,L,0,0,0,,{\pos(76,46)\fad(0,260)}Alive again a passion passion game
+Dialogue: 0,0:03:49.46,0:03:53.29,Latin,R,0,0,0,,{\pos(1864,46)\fad(0,260)}Alive again a passion passion game

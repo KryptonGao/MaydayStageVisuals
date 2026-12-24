@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03030b">
+<title>五月天 5525 · 开场 + OAOA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4a1.6 1.6 0 0 1 2.4-1.35l13 8a1.6 1.6 0 0 1 0 2.7l-13 8A1.6 1.6 0 0 1 5.5 20Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" stroke-linecap="round" d="M7 5v14M17 5v14"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.2" d="M2 9h4l6-5v16l-6-5H2Z"/><path d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.2" d="M2 9h4l6-5v16l-6-5H2Z"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.2" d="M4 5v14l11-7Z"/><path d="M19 5v14"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2.4 8M4 4v6h6"/></symbol>
+</svg>
+<main id="player" class="start loading" aria-label="五月天 5525 开场与 OAOA 舞美视讯">
+  <div class="stage">
+    <canvas id="screen"></canvas>
+    <video id="intro" preload="auto" playsinline muted disablepictureinpicture src="media/opening.mp4"></video>
+    <audio id="live" preload="auto" src="media/live.m4a"></audio>
+    <section id="cover" aria-label="五月天 5525 OAOA">
+      <div class="headline">
+        <div class="eyebrow"><span></span>MAYDAY <svg viewBox="0 0 46 40" aria-hidden="true"><path d="M6 37 3 9 23 29 43 9 40 37M10 37 23 3 36 37Z"/></svg> 5525<span></span></div>
+        <h1>
+          <svg viewBox="0 0 616 116" role="img" aria-label="OAOA">
+            <defs>
+              <linearGradient id="ice" x1="0" x2=".18" y1="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f5f8ff"/><stop offset=".81" stop-color="#c6ceff"/><stop offset="1" stop-color="#f1f4ff"/>
+              </linearGradient>
+              <path id="letter-o" fill-rule="evenodd" d="M76 1H91C127 1 147 24 143 59C139 91 114 115 75 115H60C24 115 4 92 8 57C12 25 37 1 76 1ZM76 29C58 29 45 41 43 58C41 75 51 87 67 87H76C93 87 106 75 108 58C110 41 101 29 85 29Z"/>
+              <path id="letter-a" d="M124 113 206 3H245L291 113H252L225 39 193 84H230L238 106H178L173 113Z"/>
+            </defs>
+            <g fill="url(#ice)"><use href="#letter-o"/><use href="#letter-a"/><use href="#letter-o" x="298"/><use href="#letter-a" x="298"/></g>
+          </svg>
+        </h1>
+      </div>
+      <div id="launch">
+        <div class="actions">
+          <button id="fromStart" disabled><svg><use href="#play"/></svg><span>播放开场</span></button>
+          <button id="fromSong" disabled><svg><use href="#next"/></svg>直达 OAOA</button>
+        </div>
+        <div class="caption">五月天 5525<span></span>舞台视讯<span></span>06:36</div>
+      </div>
+    </section>
+    <div id="feedback"><svg><use href="#play"/></svg></div>
+    <div id="bottom">
+      <div class="slider">
+        <div class="track"><div class="played"></div><div id="marks"></div></div>
+        <input id="scrub" type="range" min="0" max="396" step=".01" value="0" aria-label="播放进度">
+        <output id="hint"></output>
+      </div>
+      <div class="controls">
+        <button id="toggle" aria-label="播放"><svg><use href="#play"/></svg></button>
+        <button id="nextChapter" aria-label="下一段" title="下一段"><svg><use href="#next"/></svg></button>
+        <button id="sound" title="静音 (M)" aria-label="静音"><svg><use href="#vol"/></svg></button>
+        <input id="volume" type="range" min="0" max="1" step=".02" value="1" aria-label="音量">
+        <time><span id="elapsed">00:00</span><span class="divide">/</span>06:36</time>
+        <div class="space"></div>
+        <button id="chapter" aria-expanded="false" aria-controls="chapters" title="章节 (C)"><span id="chapterName">开场 VCR</span><svg><use href="#list"/></svg></button>
+        <button id="fullscreen" aria-label="全屏" title="全屏 (F)"><svg><use href="#full"/></svg></button>
+      </div>
+    </div>
+    <div id="chapters" hidden></div>
+    <div id="error" role="alert" hidden></div>
+  </div>
+</main>
+<script src="show.js"></script>
+</body>
+</html>

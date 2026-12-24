@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "ws": "8.23.2",
+    "playwright-core": "1.66.1"
+  }
+}
