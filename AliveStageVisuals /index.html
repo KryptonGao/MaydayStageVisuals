@@ -6,11 +6,13 @@
 <meta name="theme-color" content="#000000">
 <title>ALIVE · 王嘉尔 × 五月天 阿信</title>
 <link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="../player/controls.css">
 </head>
 <body>
 <main id="player" class="ready" aria-label="Alive 舞台视讯">
   <div id="screen">
     <canvas id="stage" width="1920" height="1080" aria-label="Alive"></canvas>
+    <div id="caption"></div>
     <section id="poster">
       <div class="artists">王嘉尔<span>×</span>五月天 阿信</div>
       <button id="start" aria-label="播放 Alive" title="播放 (空格)">
@@ -53,5 +55,6 @@
 <script src="lyrics.js"></script>
 <script src="stage.js"></script>
 <script src="player.js"></script>
+<script src="../player/controls.js" data-player="alive"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 import {build} from 'esbuild'
 import fs from 'node:fs'
+import {embedControls} from '../../player/sync.mjs'
 const read=f=>fs.readFileSync(f,'utf8')
 const inline=(f,mime)=>'data:'+mime+';base64,'+fs.readFileSync(f).toString('base64')
 const js=(await build({
@@ -9,7 +10,7 @@ const js=(await build({
 const out='五月天 5525 · 开场 + OAOA.html'
 fs.writeFileSync('show.js',js)
 if (!process.argv.includes('--dev')) {
-  let html=read('index.html')
+  let html=embedControls(read('index.html'),'oaoa')
     .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
     .replace('media/opening.mp4',()=>inline('media/opening.mp4','video/mp4'))
     .replace('media/live.m4a',()=>inline('media/live.m4a','audio/mp4'))

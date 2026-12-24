@@ -6,6 +6,11 @@ import re
 src = Path(__file__).resolve().parent
 root = src.parent
 html = (src / 'index.html').read_text(encoding='utf-8')
+ui = root.parent / 'player'
+html = html.replace('<link rel="stylesheet" href="../../player/controls.css">',
+                    '<style data-player="forget">\n' + (ui / 'controls.css').read_text(encoding='utf-8') + '</style>')
+html = html.replace('<script src="../../player/controls.js" data-player="forget"></script>',
+                    '<script data-player="forget">\n' + (ui / 'controls.js').read_text(encoding='utf-8') + '</script>')
 css = (src / 'stage.css').read_text(encoding='utf-8')
 html = html.replace('<link rel="stylesheet" href="./stage.css">', f'<style>\n{css}</style>')
 def script(match):

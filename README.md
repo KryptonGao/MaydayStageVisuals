@@ -1,0 +1,68 @@
+# 五月天舞台视觉 · Mayday Stage Visuals
+
+收录 6 首单曲、2 套组曲、5525 演唱会开场和电影预告，共 10 部作品。播放器以本地音轨为时钟，用 WebGL 和 Canvas 实时绘制舞台画面。拖动进度条，可以直接查看某一拍的灯光、镜头和字幕。
+
+## 开始观看
+
+将仓库完整下载到本地，双击根目录的 [index.html](./index.html)，选择作品后点击播放器中的播放按钮。无需安装依赖或构建项目。建议使用支持 WebGL 2 且已开启硬件加速的桌面版 Chrome。
+
+- 首页可以按类别筛选，在网格和列表之间切换。按 `/` 聚焦搜索框，输入歌名或歌手名。
+- 点击播放器左上角的「返回首页」回到作品集。要保留刚才的筛选条件和视图，可用浏览器的返回键。
+- 如果浏览器限制本地文件访问，在仓库根目录运行下面的命令，再访问 [本地首页](http://127.0.0.1:8000/)。按 `Ctrl+C` 停止服务。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+## 作品目录
+
+作品名链接到本地播放器，时长按播放器显示的整秒列出。在 GitHub 上点击 HTML 链接会打开源文件。
+
+| 预览 | 作品 | 时长 | 舞台画面 | 制作资料 |
+| --- | --- | ---: | --- | --- |
+| <img src="gallery/covers/oaoa.webp" width="132" alt=""> | [5525 开场 + OAOA](./OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html) | 06:36 | 从机库滑向跑道，起飞后掠过城市上空 | [分镜](./OAOASatgeVisulas/README.md) · [导出](./OAOASatgeVisulas/tools/export/README.md) |
+| <img src="gallery/covers/romeo.webp" width="132" alt=""> | [罗密欧与茱丽叶](./罗密欧与茱丽叶StageVisuals/index.html) | 03:20 | 荆棘旋涡、红白波形和开合的灯幕 | [导出](./罗密欧与茱丽叶StageVisuals/tools/export/README.md) |
+| <img src="gallery/covers/boy.webp" width="132" alt=""> | [少年他的奇幻漂流](./少年他的奇幻漂流StageVisuals/index.html) | 04:35 | 风暴、海浪与远处的地球 | [渲染](./少年他的奇幻漂流StageVisuals/renderer.js) · [导出](./少年他的奇幻漂流StageVisuals/tools/export/render.mjs) |
+| <img src="gallery/covers/ark.webp" width="132" alt=""> | [诺亚方舟](./诺亚方舟StageVisulas/index.html) | 05:44 | 海上的方舟、星系与熔岩 | [时间轴](./诺亚方舟StageVisulas/timeline.js) · [导出](./诺亚方舟StageVisulas/tools/export/README.md) |
+| <img src="gallery/covers/cangjie.webp" width="132" alt=""> | [仓颉](./仓颉StageVisuals/index.html) | 05:01 | 笔画逐笔写上石碑，多种文字在星空中升降 | [书写动画](./仓颉StageVisuals/calligraphy.js) |
+| <img src="gallery/covers/alive.webp" width="132" alt=""> | [ALIVE](./AliveStageVisuals%20/index.html) · 王嘉尔 × 五月天 阿信 | 03:58 | 穿过红蓝光场、粒子与立体字 | [节拍编排](./AliveStageVisuals%20/score.js) |
+| <img src="gallery/covers/time-machine.webp" width="132" alt=""> | [九号球 / 恒星的恒心 / 时光机](./九号球恒星的恒心时光机StageVisulas/index.html) | 03:19 | 台球亮起，流星穿过城市，镜头回到排练室 | [分镜](./九号球恒星的恒心时光机StageVisulas/README.md) · [导出](./九号球恒星的恒心时光机StageVisulas/tools/export/README.md) |
+| <img src="gallery/covers/lennon.webp" width="132" alt=""> | [有些事现在不做 一辈子都不会做了 + 约翰蓝侬](./有些事%2B约翰蓝侬StageVisuals/index.html) | 02:51 | 五颗彩球从练团室一路滚到街头与森林 | [制作说明](./有些事%2B约翰蓝侬StageVisuals/制作说明.md) · [导出](./有些事%2B约翰蓝侬StageVisuals/assets/export/README.md) |
+| <img src="gallery/covers/forgotten.webp" width="132" alt=""> | [忘词](./忘词StageVisulas/index.html) | 04:12 | 手写字随人声浮现，水晶折射蓝光 | [源码入口](./忘词StageVisulas/stage/index.html) |
+| <img src="gallery/covers/5525.webp" width="132" alt=""> | [5525 · 昨日重现](./5525MovieAD/index.html) | 03:00 | 从体育场球幕、巡演票根到影院大银幕 | [制作说明](./5525MovieAD/README.md) · [分镜图](./5525MovieAD/制作资料/全片分镜.jpg) |
+
+## 播放控制
+
+封面的白色播放按钮标有作品时长，右下角可以切换全屏。播放时，左上角的返回按钮和底部控制栏会一起隐藏，移动鼠标即可唤出。底栏左侧控制播放、暂停和声音，右侧切换全屏。拖动进度条可定位到指定时间。窄屏下返回按钮只显示箭头，音量滑杆收起，仍可点击扬声器切换静音。
+
+| 按键 | 功能 |
+| --- | --- |
+| 空格 | 播放或暂停 |
+| `←` / `→` | 后退或前进 5 秒 |
+| `F` | 切换全屏 |
+| `M` | 静音或恢复声音 |
+
+支持歌词的作品使用底部居中的横排字幕，控制栏出现时字幕会自动上移。《ALIVE》默认显示歌词，其他作品默认关闭。按 `L` 切换歌词，《有些事》组曲使用 `C`。
+
+《开场 + OAOA》按 `3` 直达前奏。《九号球》组曲用 `1` 至 `4` 跳到三首歌和尾声。
+
+部分画面包含快速扫光和闪烁。《罗密欧与茱丽叶》可按 `R` 减弱闪烁。
+
+## 离线拷贝与项目维护
+
+拷贝分文件版时，请保留整个作品目录，并把根目录的 [player/](./player/) 放在作品目录旁边，以便加载统一的播放器界面。以下四个文件已内嵌播放资源和控件，可以单独复制到另一台电脑。
+
+- [5525 开场 + OAOA](./OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html)
+- [九号球 / 恒星的恒心 / 时光机](./九号球恒星的恒心时光机StageVisulas/五月天组曲-16x9.html)
+- [有些事 + 约翰蓝侬](./有些事%2B约翰蓝侬StageVisuals/五月天组曲_16x9.html)
+- [忘词](./忘词StageVisulas/index.html)
+
+首页的作品链接在 [index.html](./index.html) 中，样式、筛选逻辑和封面缩略图放在 [gallery/](./gallery/)。新增作品时，复制作品列表中的一个 `<li>`，更新链接、封面、名称、时长和 `data-type`，并同步更新上表。
+
+播放器样式在 [controls.css](./player/controls.css)，各作品的控件对应关系在 [controls.js](./player/controls.js)。修改后，在仓库根目录运行 `node player/sync.mjs` 可将界面同步到现有四个单文件版，无需重新打包音视频。各作品的打包脚本也会自动嵌入这两个文件。
+
+- **目录名** 保留了项目原有拼写。`AliveStageVisuals` 目录名末尾有一个空格，链接中的 `%20` 需要保留。
+- **片头与导出** 《开场 + OAOA》的[分文件版](./OAOASatgeVisulas/index.html)和导出工具使用仓库中的 [opening.mp4](./OAOASatgeVisulas/media/opening.mp4)。首页使用内嵌片头的单文件版。[Git 忽略规则](./.gitignore) 仍排除其他 MP4 和隐藏目录。
+- **开发环境** 各作品独立维护。视频导出、音轨处理和重新打包所需的工具各不相同，请查阅对应的制作资料。部分脚本依赖本机字体、原始素材或未纳入版本管理的工作目录。
+
+本仓库为非官方个人舞台视觉作品集。音乐、影像、摄影、字标和字体等素材的来源及授权说明见各作品资料。公开放映、转载或商用前请确认相应授权。

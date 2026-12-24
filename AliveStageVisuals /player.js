@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const player = $('player'), music = $('music'), slider = $('scrub'), vol = $('vol');
-  const lyrics = $('lyrics');
+  const lyrics = $('lyrics'), caption = $('caption');
   let showLyrics = new URLSearchParams(location.search).get('lyrics') !== '0';
   const format = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   let cover = true, dragging = false, resume = false, hideTimer, previous = -1, raf;
@@ -13,7 +13,12 @@
     const t = music.currentTime;
     if ((cover && Math.abs(now - previous) > 32) || (!cover && t !== previous)) {
       previous = cover ? now : t;
-      draw(cover ? now / 1000 : t, cover, showLyrics);
+      // Web captions follow the shared player layout. Keep the canvas clean.
+      draw(cover ? now / 1000 : t, cover);
+      const cue = showLyrics && !cover ? AliveLyrics.at(t) : null;
+      const line = cue?.line || '';
+      if (caption.textContent !== line) caption.textContent = line;
+      caption.style.opacity = cue?.opacity ?? 0;
       if(!cover && !dragging) {
         slider.value = t;
         slider.style.setProperty('--level', (t / +slider.max * 100) + '%');
@@ -72,7 +77,6 @@
   }
   setLyrics(showLyrics);
   lyrics.onclick=()=>{setLyrics(!showLyrics);show()};
-  AliveLyrics.ready.then(refresh,()=>report('歌词字体加载失败，请检查 fonts 目录下的思源黑体。'));
   $('mute').onclick=()=>{music.muted=!music.muted;if(!music.volume)music.volume=1};
   player.onpointermove=()=>{ if(!cover)show() };
   player.onpointerleave=()=>{ if(!dragging)player.classList.remove('show') };

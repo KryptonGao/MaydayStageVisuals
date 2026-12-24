@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080a10">
+  <title>五月天舞台视觉 · Mayday Stage Visuals</title>
+  <meta name="description" content="五月天舞台视觉作品集。浏览单曲、组曲、5525 演唱会开场与电影预告，在浏览器中观看实时绘制的舞台画面。">
+  <link rel="icon" href="gallery/mark.svg">
+  <link rel="stylesheet" href="gallery/style.css">
+  <script defer src="gallery/navigation.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="M5 4.5q0-2.6 2.35-1.27l13 7.5q2.2 1.27 0 2.54l-13 7.5Q5 22.1 5 19.5Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24">
+      <rect x="1.5" y="4.5" width="21" height="15" rx="3"/>
+      <path d="M5.5 9h.1M10 9h.1m3.8 0h.1m4.4 0h.1M5.5 12h.1M10 12h.1m3.8 0h.1m4.4 0h.1M8 15.5h8"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap masthead">
+      <h1>
+        <a class="brand" href="#top" aria-label="五月天舞台视觉 · Mayday Stage Visuals">
+          <img src="gallery/mark.svg" width="37" height="32" alt="">
+          <b>MAYDAY</b><span>STAGE VISUALS</span>
+        </a>
+      </h1>
+      <nav aria-label="项目相关">
+        <button id="guide-open" aria-haspopup="dialog" hidden>
+          <svg aria-hidden="true"><use href="#keyboard"/></svg>播放指南
+        </button>
+        <a href="https://github.com/KryptonGao/MaydayStageVisuals" aria-label="在 GitHub 查看项目" target="_blank" rel="noopener noreferrer">
+          <svg class="github" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+            <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.71 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="feature" aria-label="精选作品" aria-roledescription="轮播">
+      <div aria-live="polite">
+        <article class="slide movie">
+          <img class="scene" src="5525MovieAD/制作资料/舞台预览.jpg" fetchpriority="high" alt="">
+          <div class="wrap feature-copy">
+            <p class="eyebrow">MAYDAY 5525 <span>电影预告</span></p>
+            <h2><img src="gallery/yesterday.webp" width="1080" height="360" alt="昨日重现"></h2>
+            <p class="intro">从巡演倒计时到影院大合唱，重回五月天的蓝色灯海。</p>
+            <a class="watch" href="5525MovieAD/index.html">
+              <svg aria-hidden="true"><use href="#play"/></svg>观看预告<span>03:00</span>
+            </a>
+          </div>
+        </article>
+        <article class="slide flight" hidden>
+          <img class="scene" src="OAOASatgeVisulas/机库开门后预览.jpg" loading="lazy" alt="">
+          <div class="wrap feature-copy">
+            <p class="eyebrow">MAYDAY 5525 <span>演唱会开场</span></p>
+            <h2>OAOA</h2>
+            <p class="intro">机库门缓缓打开，跟着五月天从台北飞到威尼斯。</p>
+            <a class="watch" href="OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html">
+              <svg aria-hidden="true"><use href="#play"/></svg>观看开场<span>06:36</span>
+            </a>
+          </div>
+        </article>
+        <article class="slide ark" hidden>
+          <img class="scene" src="gallery/ark.webp" loading="lazy" alt="">
+          <div class="wrap feature-copy">
+            <p class="eyebrow">NOAH’S ARK <span>单曲</span></p>
+            <h2>诺亚方舟</h2>
+            <p class="intro">方舟从海面驶向星河，熔岩与星尘在鼓点中交替涌现。</p>
+            <a class="watch" href="诺亚方舟StageVisulas/index.html">
+              <svg aria-hidden="true"><use href="#play"/></svg>观看单曲<span>05:44</span>
+            </a>
+          </div>
+        </article>
+      </div>
+      <div class="wrap pager" hidden>
+        <div class="position" aria-hidden="true"><b>01</b><span></span>03</div>
+        <button aria-label="上一个精选作品" id="previous"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button aria-label="下一个精选作品" id="next"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      </div>
+    </section>
+
+    <section id="works" class="wrap" aria-labelledby="works-heading">
+      <div class="toolbar">
+        <h2 id="works-heading">作品集</h2>
+        <div class="filters" role="group" aria-label="作品类别" hidden>
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="single" aria-pressed="false">单曲</button>
+          <button data-filter="medley" aria-pressed="false">组曲</button>
+          <button data-filter="special" aria-pressed="false">开场与预告</button>
+        </div>
+        <div class="tools" hidden>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="search" type="search" aria-label="搜索作品或歌手" placeholder="搜索作品" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <div class="views" role="group" aria-label="展示方式">
+            <button aria-label="网格视图" title="网格视图" data-view="grid" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>
+              </svg>
+            </button>
+            <button aria-label="列表视图" title="列表视图" data-view="list" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11" stroke-width="2.1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="results" role="status"></p>
+
+      <ul class="works" data-view="grid">
+        <li data-type="special">
+          <a href="OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html">
+            <img src="gallery/covers/oaoa.webp" alt="">
+            <h3>开场 + OAOA</h3>
+            <p>五月天 5525 <span>开场</span></p>
+            <time datetime="PT6M36S">06:36</time>
+          </a>
+        </li>
+        <li data-type="single">
+          <a href="罗密欧与茱丽叶StageVisuals/index.html">
+            <img src="gallery/covers/romeo.webp" alt="">
+            <h3>罗密欧与茱丽叶</h3>
+            <p>五月天 <span>单曲</span></p>
+            <time datetime="PT3M20S">03:20</time>
+          </a>
+        </li>
+        <li data-type="single">
+          <a href="少年他的奇幻漂流StageVisuals/index.html">
+            <img src="gallery/covers/boy.webp" alt="">
+            <h3>少年他的奇幻漂流</h3>
+            <p>五月天 <span>单曲</span></p>
+            <time datetime="PT4M35S">04:35</time>
+          </a>
+        </li>
+        <li data-type="single">
+          <a href="诺亚方舟StageVisulas/index.html">
+            <img src="gallery/covers/ark.webp" alt="">
+            <h3>诺亚方舟</h3>
+            <p>五月天 <span>单曲</span></p>
+            <time datetime="PT5M44S">05:44</time>
+          </a>
+        </li>
+        <li data-type="single">
+          <a href="仓颉StageVisuals/index.html">
+            <img src="gallery/covers/cangjie.webp" alt="">
+            <h3>仓颉</h3>
+            <p>五月天 <span>单曲</span></p>
+            <time datetime="PT5M1S">05:01</time>
+          </a>
+        </li>
+        <li data-type="single">
+          <a href="AliveStageVisuals%20/index.html">
+            <img src="gallery/covers/alive.webp" loading="lazy" alt="">
+            <h3>ALIVE</h3>
+            <p>王嘉尔 × 五月天 阿信 <span>单曲</span></p>
+            <time datetime="PT3M58S">03:58</time>
+          </a>
+        </li>
+        <li data-type="medley">
+          <a href="九号球恒星的恒心时光机StageVisulas/index.html">
+            <img src="gallery/covers/time-machine.webp" loading="lazy" alt="">
+            <h3>九号球 / 恒星的恒心 / <span>时光机</span></h3>
+            <p>五月天 <span>组曲</span></p>
+            <time datetime="PT3M19S">03:19</time>
+          </a>
+        </li>
+        <li data-type="medley">
+          <a href="有些事%2B约翰蓝侬StageVisuals/index.html" title="有些事现在不做 一辈子都不会做了 + 约翰蓝侬">
+            <img src="gallery/covers/lennon.webp" loading="lazy" alt="">
+            <h3>有些事 + 约翰蓝侬</h3>
+            <p>五月天 <span>组曲</span></p>
+            <time datetime="PT2M51S">02:51</time>
+          </a>
+        </li>
+        <li data-type="single">
+          <a href="忘词StageVisulas/index.html">
+            <img src="gallery/covers/forgotten.webp" loading="lazy" alt="">
+            <h3>忘词</h3>
+            <p>五月天 <span>单曲</span></p>
+            <time datetime="PT4M12S">04:12</time>
+          </a>
+        </li>
+        <li data-type="special">
+          <a href="5525MovieAD/index.html">
+            <img src="gallery/covers/5525.webp" loading="lazy" alt="">
+            <h3>5525 · 昨日重现</h3>
+            <p>五月天 <span>电影预告</span></p>
+            <time datetime="PT3M">03:00</time>
+          </a>
+        </li>
+      </ul>
+      <div id="empty" hidden>
+        <p>没有找到匹配的作品</p>
+        <button>查看全部作品</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Mayday Stage Visuals <span>非官方作品集</span></span>
+    <a href="#top">回到顶部<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <h2 id="guide-title">播放指南</h2>
+      <button aria-label="关闭播放指南"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <p>选择作品后点击播放。移动鼠标可唤出控制栏，点击左上角的返回箭头回到作品集。</p>
+    <dl>
+      <div><dt>播放或暂停</dt><dd><kbd>空格</kbd></dd></div>
+      <div><dt>后退或前进 5 秒</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+      <div><dt>切换全屏</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>静音或恢复声音</dt><dd><kbd>M</kbd></dd></div>
+    </dl>
+    <p>建议使用开启硬件加速的桌面版 Chrome。部分作品含快速闪烁和扫光，《罗密欧与茱丽叶》可按 R 减弱闪烁。</p>
+  </dialog>
+</body>
+</html>

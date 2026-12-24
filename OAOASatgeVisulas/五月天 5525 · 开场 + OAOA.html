@@ -74,6 +74,373 @@ time{margin-left:.82em;color:#cfced6;font-size:.93em}
 #error{position:absolute;left:10%;right:10%;top:45%;text-align:center;padding:1.2em;background:#080c24dd;border-radius:1em}
 @media(max-width:560px){#volume,#nextChapter{display:none}.actions button{padding:0 13px}.actions{gap:9px}.eyebrow{font-size:1.55cqw}.controls{gap:4px}.caption{margin-top:8px}#launch{bottom:4.5%}}
 </style>
+<style data-player="oaoa">
+/* The selected work controls visibility and playback. Only the shared layout,
+   colours and affordances belong here. All dimensions refer to the 16:9 frame. */
+#sv-player {
+  --sv-accent: #72cfff;
+  --sv-font: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sv-width: min(100vw, 177.777778vh);
+  --sv-width: min(100vw, 177.777778dvh);
+  --sv-pad: clamp(12px, var(--sv-width) * .026, 62px);
+  --sv-foot: clamp(5px, var(--sv-width) * .0135, 32px);
+  --sv-button: clamp(32px, var(--sv-width) * .031, 54px);
+  --sv-icon: clamp(18px, var(--sv-width) * .0165, 28px);
+  --sv-gap: clamp(2px, var(--sv-width) * .005, 10px);
+  --sv-size: clamp(12px, var(--sv-width) * .0105, 18px);
+  --sv-clearance: calc(var(--sv-foot) + var(--sv-button) + 30px);
+}
+#sv-player [data-sv-stage] { width: var(--sv-width); }
+#sv-player :is(.sv-controls, .sv-launch, .sv-corner) {
+  font: 500 var(--sv-size)/1 var(--sv-font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: auto;
+  color: #fff;
+  letter-spacing: .02em;
+  text-indent: 0;
+  text-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#sv-player :is(.sv-controls, .sv-corner) button,
+#sv-player button.sv-launch {
+  display: inline-flex;
+  position: static;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: auto;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  opacity: 1;
+  visibility: inherit;
+  filter: none;
+  transform: none;
+  transition: background .18s, color .18s, opacity .18s;
+  cursor: pointer;
+}
+#sv-player :is(.sv-row, .sv-corner) button {
+  flex: none;
+  width: var(--sv-button);
+  min-width: 0;
+  height: var(--sv-button);
+  border-radius: 50%;
+  font: inherit;
+  line-height: 1;
+}
+#sv-player :is(.sv-row, .sv-corner) button:is(:hover, :focus-visible) { background: #ffffff20; }
+#sv-player body :is(button, input, .sv-home):focus,
+#sv-player .sv-controls .sv-rail:focus-within { outline: none; }
+#sv-player .sv-rail:has(:focus-visible) { filter: brightness(1.2); }
+#sv-player :is(.sv-row, .sv-corner, .sv-home, .sv-launch) svg {
+  display: block;
+  pointer-events: none;
+  margin: 0;
+  width: var(--sv-icon);
+  height: var(--sv-icon);
+  filter: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sv-player .sv-row button > :not(.sv-icon) { display: none; }
+
+/* Both hosts sit at the bottom of the 16:9 frame. */
+#sv-player .sv-home {
+  position: absolute;
+  top: calc(100% - var(--sv-width) * .5625 + var(--sv-pad));
+  left: var(--sv-pad);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  height: var(--sv-button);
+  padding: 0 1em 0 .75em;
+  border-radius: 99px;
+  font: inherit;
+  color: white;
+  text-decoration: none;
+  background: #080d1899;
+  backdrop-filter: blur(12px);
+  transition: background .18s, color .18s;
+}
+#sv-player .sv-home:is(:hover, :focus-visible) { background: #080d18d9; color: var(--sv-accent); }
+
+/* Title screens */
+#sv-player [data-sv-stage] .sv-launch {
+  --height: clamp(35px, var(--sv-width) * .0375, 64px);
+  min-width: 0;
+  height: var(--height);
+  width: auto;
+  border-radius: 100px;
+  padding: 0 1.45em 0 1.25em;
+  gap: .64em;
+  font-size: clamp(12px, var(--sv-width) * .0116, 20px);
+  font-weight: 600;
+  letter-spacing: .035em;
+  color: #080d18;
+  background: #f7f9ff;
+  box-shadow: 0 3px 24px #0003;
+  white-space: nowrap;
+}
+#sv-player [data-sv-stage] .sv-launch:is(:hover, :focus-visible) { color: #060e18; background: #c3eaff; }
+#sv-player [data-sv-stage] .sv-launch svg { order: -1; width: 1.15em; height: 1.15em; stroke: none; }
+#sv-player .sv-launch > :not(svg) { display: inline; font: inherit; }
+#sv-player [data-sv-stage] .sv-launch .sv-length {
+  color: #495364;
+  width: auto;
+  height: auto;
+  margin-left: .3em;
+  padding-left: .93em;
+  border-radius: 0;
+  border-left: 1px solid #0b152540;
+  font-size: .94em;
+  font-weight: 500;
+  background: none;
+  box-shadow: none;
+}
+#sv-player [data-sv-stage] .sv-launch:disabled { opacity: .55; cursor: wait; }
+#sv-player [data-sv-stage] .sv-launch:where(#start, [data-sv-stage] > button) {
+  position: absolute;
+  inset: 82% auto auto 50%;
+  transform: translate(-50%,-50%);
+}
+#sv-player[data-player="time"] #poster .titles .sv-launch { position: static; transform: none; }
+#sv-player[data-player="lennon"] #duration,
+#sv-player[data-player="time"] .posterTools,
+#sv-player[data-player="oaoa"] #launch .caption { display: none; }
+#sv-player[data-player="oaoa"] #launch { bottom: 18%; transform: translateY(50%); }
+#sv-player[data-player="boy"] [data-sv-stage] .sv-launch { left: 7.45%; transform: translateY(-50%); }
+#sv-player[data-player="romeo"] [data-sv-stage] .sv-launch { top: 90%; }
+#sv-player[data-player="movie"] main:not(.ready) :is(.sv-launch,.sv-corner),
+#sv-player[data-player="boy"] .waiting :is(.sv-launch,.sv-corner) { visibility: hidden; }
+#sv-player .sv-corner {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sv-gap);
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 var(--sv-pad) var(--sv-foot);
+  pointer-events: none;
+  z-index: 4;
+}
+#sv-player .sv-corner > * { pointer-events: auto; }
+#sv-player :is(.cover,.intro,.ready,.start,.poster,.sv-intro) .sv-corner { display: flex; }
+#sv-player[data-player="movie"] main:not(.idle) :is(.sv-corner, .sv-launch),
+#sv-player[data-player="boy"] body:not(.poster) .sv-launch,
+#sv-player[data-player="romeo"] #theater:not(.poster) .sv-launch,
+#sv-player[data-player="forget"] #stage:not(.sv-intro) .sv-launch { display: none; }
+#sv-player .sv-corner button { color: #f5f8ff; background: #080d1866; backdrop-filter: blur(12px); }
+
+/* Transport */
+#sv-player .sv-controls {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  width: 100%;
+  padding: 0 var(--sv-pad) var(--sv-foot);
+  margin: 0;
+  background: linear-gradient(transparent, #03060dc9);
+  cursor: default;
+  transition: opacity .23s, visibility .23s;
+}
+#sv-player .sv-controls.sv-outside {
+  width: var(--sv-width);
+  margin-inline: auto;
+  bottom: max(0px, 50% - 28.125vw);
+}
+#sv-player .sv-controls::before {
+  content: "";
+  position: absolute;
+  inset: -28px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent, #03060d69 54%, #03060da8);
+}
+#sv-player :is(.sv-controls.sv-outside, #bar.sv-controls, #transport, .controls.sv-controls) {
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+}
+#sv-player :is(.cover, .sv-intro, .intro, .start, .poster) .sv-controls,
+#sv-player[data-player="forget"] #player:has(.sv-intro) .sv-controls,
+#sv-player[data-player="alive"] #player.ready .sv-controls { display: none; }
+#sv-player .sv-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sv-gap);
+  margin-inline: calc((var(--sv-icon) - var(--sv-button)) * .5);
+}
+#sv-player .sv-space { flex: 1; }
+#sv-player .sv-controls .sv-row button { color: white; background: none; }
+#sv-player .sv-controls .sv-row button:is(:hover, :focus-visible) { background: #ffffff20; }
+#sv-player .sv-row .sv-play svg { width: calc(var(--sv-icon) * 1.1); height: calc(var(--sv-icon) * 1.1); }
+#sv-player .sv-clock {
+  display: flex;
+  gap: .6em;
+  margin: 0 0 0 .75em;
+  align-items: center;
+  font: inherit;
+  white-space: nowrap;
+}
+#sv-player .sv-clock > * { font: inherit; color: white; margin: 0; letter-spacing: .02em; }
+#sv-player .sv-clock .sv-divider { color: #ffffff73; }
+#sv-player .sv-clock .sv-duration { color: #c8ccd4; }
+#sv-player .sv-clock .sv-short::before { content: "0"; }
+#sv-player .sv-clock [hidden] { display: none; }
+
+/* Use one native range track and time preview for every renderer. */
+#sv-player .sv-controls .sv-rail {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  flex: none;
+}
+#sv-player .sv-controls :is(input.sv-range, input.sv-volume) {
+  --fill: var(--level, var(--filled, var(--pos, var(--part, var(--pct, var(--played, var(--p, 0%)))))));
+  --ink: var(--sv-accent);
+  --track: linear-gradient(to right, var(--ink) var(--fill), #ffffff52 var(--fill));
+  --thumb: 11px;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: none;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  touch-action: none;
+  transition: none;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  opacity: 1;
+}
+#sv-player .sv-controls .sv-row input.sv-volume {
+  --ink: #fff;
+  --thumb: 9px;
+  --fill: var(--level, var(--filled, var(--pos, var(--part, var(--pct, var(--volume, var(--vol, var(--p, 100%))))))));
+  width: clamp(60px, var(--sv-width) * .058, 105px);
+  flex: none;
+  border-radius: 0;
+  margin-right: .5em;
+}
+#sv-player .sv-controls .sv-row input.sv-volume:focus-visible { --ink: var(--sv-accent); }
+#sv-player .sv-controls input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 6px;
+  background: var(--track);
+}
+#sv-player .sv-controls input::-moz-range-track {
+  height: 3px;
+  border-radius: 6px;
+  background: var(--track);
+}
+#sv-player .sv-controls input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((3px - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: white;
+  border: 0;
+  box-shadow: 0 1px 5px #0006;
+  transform: none;
+}
+#sv-player .sv-controls input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  background: white;
+  border-radius: 50%;
+}
+#sv-player .sv-controls input.sv-range { position: static; height: 100%; }
+#sv-player .sv-rail .sv-hint {
+  position: absolute;
+  top: auto;
+  bottom: 100%;
+  transform: translateX(-50%);
+  translate: none;
+  pointer-events: none;
+  font: 500 12px/1.25 var(--sv-font);
+  font-variant-numeric: tabular-nums;
+  color: white;
+  border-radius: 6px;
+  background: #090e1ced;
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+#sv-player .sv-rail:not(:hover) .sv-hint,
+#sv-player .sv-rail .sv-hint:empty { display: none; }
+
+/* Renderers own the cue text, visibility and fades. Position it inside the
+   picture, using the same safe area for all three legacy caption IDs. */
+#sv-player [data-sv-stage] > :is(#caption, #lyric, #line) {
+  position: absolute;
+  inset: auto 5% var(--sv-caption-bottom, 7.5%);
+  width: auto;
+  margin: 0;
+  transform: none;
+  pointer-events: none;
+  font: 600 max(14px, var(--sv-width) * .0225)/1.4 var(--sv-font);
+  letter-spacing: .065em;
+  word-spacing: normal;
+  text-align: center;
+  white-space: pre-wrap;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #fff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .085em #000a;
+  text-shadow: 0 .05em .12em #000, 0 .06em .38em #000b;
+  transition: bottom .23s;
+}
+#sv-player #player:is(.visible, .paused),
+#sv-player[data-player="alive"] #player:is(.show, :not(.playing), :has(.sv-controls:focus-within)),
+#sv-player[data-player="boy"] body:not(.idle),
+#sv-player #theatre.controls,
+#sv-player #view:not(.idle),
+#sv-player #theater:not(.clean) {
+  /* Keep the seek preview and the controls' gradient below the last line. */
+  --sv-caption-bottom: max(14.5%, var(--sv-clearance) + 22px);
+}
+
+@media (max-width: 640px), (max-height: 350px), (pointer: coarse) {
+  #sv-player .sv-controls .sv-row input.sv-volume { display: none; }
+}
+@media (max-width: 640px), (max-height: 350px) {
+  #sv-player .sv-home { width: var(--sv-button); padding: 0; }
+  #sv-player .sv-home span { display: none; }
+  #sv-player .sv-clock { gap: .37em; margin-left: .4em; font-size: 11px; }
+  #sv-player .sv-controls .sv-rail { height: 21px; }
+  #sv-player [data-sv-stage] .sv-launch { gap: .5em; }
+}
+@container (max-width: 480px) {
+  /* Leave space for the arrow beside the artist name on both medley covers. */
+  #sv-player[data-player="time"] .kicker,
+  #sv-player[data-player="lennon"] .mast { margin-left: 28px; }
+}
+@media (max-width: 430px) {
+  #sv-player[data-player="romeo"] [data-sv-stage] .sv-launch { top: 89%; left: 45%; }
+  #sv-player[data-player="romeo"] #title { top: 61%; }
+  #sv-player[data-player="alive"] .artists { top: 63%; }
+  #sv-player [data-sv-stage] .sv-launch { height: 32px; padding-inline: 1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sv-player [data-sv-stage] > :is(#caption, #lyric, #line),
+  #sv-player :is(.sv-controls,.sv-corner,.sv-launch) { transition: none; }
+}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -4350,6 +4717,244 @@ void main(){
   }
   gl_FragColor=vec4(finalLight,1.);
 }`});var eg=We(()=>{qc();w_();var $i=o=>document.getElementById(o),He=$i("player"),K_=$i("screen"),Ke=$i("intro"),ji=$i("live"),Ue=$i("scrub"),CI=Ue.parentElement,ss=$i("volume"),yn=$i("chapters"),It,_o=!0,Rt=!1,vc=!1,lc,Qx=0,Kn=-1,bx=-1,fc=[2560,1920,1440,1120],Cx=fc[0],ns=0,$o=0,Ax=0,Px=o=>[Math.floor(o/60),Math.floor(o%60)].map(i=>String(i).padStart(2,"0")).join(":"),jc=o=>so.findLastIndex(([i])=>i<=o),hn=()=>Se(Rt?+Ue.value:ji.currentTime,0,Zt);function h_(o,i){$i(o).querySelector("use").setAttribute("href","#"+i)}function _s(o){$i("error").hidden=!1,$i("error").textContent=o}function ks(){let o=ji.ended||hn()>=Zt;h_("toggle",o?"again":ji.paused?"play":"pause");let i=o?"\u91CD\u65B0\u64AD\u653E":ji.paused?"\u64AD\u653E":"\u6682\u505C";$i("toggle").title=i+" (\u7A7A\u683C)",$i("toggle").setAttribute("aria-label",i)}function Lx(){let o=ji.muted||ji.volume===0;h_("sound",o?"muted":"vol"),$i("sound").setAttribute("aria-label",o?"\u53D6\u6D88\u9759\u97F3":"\u9759\u97F3"),$i("sound").title=(o?"\u53D6\u6D88\u9759\u97F3":"\u9759\u97F3")+" (M)",ss.value=o?0:ji.volume,ss.style.setProperty("--vol",+ss.value*100+"%")}function De(){clearTimeout(lc),He.classList.remove("quiet"),!ji.paused&&!_o&&!Rt&&yn.hidden&&(lc=setTimeout(()=>{(!$i("bottom").matches(":hover")||matchMedia("(hover: none)").matches)&&He.classList.add("quiet")},2e3))}function dc(o){h_("feedback",o),$i("feedback").classList.remove("pop"),$i("feedback").offsetHeight,$i("feedback").classList.add("pop")}function G_(){It&&(It.size(Cx),Kn=-1,_o?It.render(0,!0):gt())}function AI(o){Rt||(Ue.value=o),CI.style.setProperty("--p",o/Zt*100+"%");let i=Px(o);$i("elapsed").textContent!==i&&($i("elapsed").textContent=i);let e=jc(o);bx!==e&&(bx=e,$i("chapterName").textContent=so[e][1],Array.from(yn.children).forEach((t,n)=>t.classList.toggle("current",n===e)))}function BI(o){let i=o-Ke.currentTime;if(Math.abs(i)>(ji.paused?.024:.15)&&(!Ke.seeking||ji.paused)&&(Ke.currentTime=o),!ji.paused&&!Rt){Ke.paused&&Ke.play().catch(()=>{});let e=Se(1+i*.36,.97,1.03);Math.abs(e-Ke.playbackRate)>.007&&(Ke.playbackRate=e)}else Ke.paused||Ke.pause()}function gt(){Qx||(Qx=requestAnimationFrame(PI))}function PI(o){if(Qx=0,_o||!It)return;let i=hn();if(i<zt?(Ke.style.visibility="visible",BI(i)):(Ke.paused||Ke.pause(),i!==Kn&&It.render(i),Ke.style.visibility="hidden"),AI(i),i>=Zt&&!ji.paused&&ji.pause(),!ji.paused&&i>=zt&&i<395.9){if($o||($o=o),ns++,o-$o>=2500){if(!document.hidden&&ns*1e3/(o-$o)<30){let e=fc.find(t=>t<K_.width);e&&(Cx=e,It.size(Cx))}ns=0,$o=o}}else $o=0,ns=0;Kn=i,ji.paused||gt()}function $c(){_o&&(_o=!1,He.classList.remove("start"),$i("fromStart").blur(),$i("fromSong").blur())}function Gn(o){o=Se(o,0,Zt),It&&($c(),Ax=o,ji.currentTime=o,o<zt&&(Ke.currentTime=o),Kn=-1,gt(),De(),ks())}function pt(o){It&&($c(),o!==void 0?Gn(o):(ji.ended||hn()>=Zt)&&Gn(0),hn()<zt&&Ke.play().catch(()=>{}),ji.play().then(()=>{De(),gt()}).catch(i=>{i.name!=="AbortError"&&_s("\u65E0\u6CD5\u64AD\u653E Live \u97F3\u8F68\u3002\u8BF7\u5728 Chrome \u6216 Safari \u4E2D\u6253\u5F00\u5B8C\u6574\u7684 HTML \u6587\u4EF6\u3002")}))}function Dx(){if(_o){pt(0);return}ji.paused?(pt(),dc("play")):(ji.pause(),dc("pause"))}function Fc(){+ji.volume==0?(ji.volume=1,ji.muted=!1):ji.muted=!ji.muted,Lx(),De()}function wn(o=yn.hidden){yn.hidden=!o,$i("chapter").setAttribute("aria-expanded",String(o)),De()}function im(){document.fullscreenElement?document.exitFullscreen().catch(()=>{}):He.requestFullscreen?He.requestFullscreen().catch(()=>{}):He.webkitRequestFullscreen&&He.webkitRequestFullscreen()}function LI(){Rt||(vc=!ji.paused,Rt=!0,ji.pause(),De())}function DI(){Rt&&(Rt=!1,Gn(+Ue.value),vc&&hn()<Zt&&pt())}function zc(o){let i=Ue.getBoundingClientRect(),e=Se((o.clientX-i.left)/i.width),t=Zt*e;$i("hint").style.display="block",$i("hint").value=Px(t)+"\u3000"+so[jc(t)][1];let n=$i("hint").offsetWidth/2;$i("hint").style.left=Se(e*i.width,n,i.width-n)+"px"}for(let[o,i]of so){let e=document.createElement("button");e.textContent=i;let t=document.createElement("span");if(t.textContent=Px(o),e.append(t),e.onclick=()=>{wn(!1),pt(o)},yn.append(e),o){let n=document.createElement("i");n.style.left=o/Zt*100+"%",$i("marks").append(n)}}$i("fromStart").onclick=()=>pt(0);$i("fromSong").onclick=()=>pt(128.72);$i("toggle").onclick=Dx;$i("nextChapter").onclick=()=>pt(so[(bx+1)%so.length][0]);$i("sound").onclick=Fc;$i("fullscreen").onclick=im;$i("chapter").onclick=()=>wn();ss.oninput=()=>{ji.volume=+ss.value,ji.muted=!1,Lx()};ji.onvolumechange=Lx;ji.onplay=()=>{gt(),De(),ks()};ji.onpause=()=>{Ke.pause(),gt(),De(),ks()};ji.onended=()=>{ks(),gt(),De()};ji.onseeked=()=>{gt(),ks()};ji.onloadedmetadata=()=>{Ax>0&&ji.currentTime<.001&&(ji.currentTime=Ax)};ji.onerror=()=>_s("\u672A\u80FD\u8F7D\u5165 Live \u97F3\u8F68\uFF0C\u8BF7\u6253\u5F00\u5B8C\u6574\u7684\u5355\u6587\u4EF6 HTML\u3002");Ke.onerror=()=>_s("\u672A\u80FD\u52A0\u8F7D\u5F00\u573A VCR\uFF0C\u8BF7\u6253\u5F00\u5B8C\u6574\u7684\u5355\u6587\u4EF6 HTML\u3002");Ue.onpointerdown=o=>{Ue.setPointerCapture(o.pointerId),LI(),zc(o)};Ue.oninput=()=>{Rt?(Kn=-1,gt()):Gn(+Ue.value)};Ue.onpointerup=Ue.onpointercancel=Ue.onlostpointercapture=DI;Ue.onpointermove=zc;Ue.onpointerleave=()=>{$i("hint").style.display="none"};var Bx=0;He.addEventListener("click",o=>{if(!o.target.closest("button,input,#bottom,#chapters")){if(!yn.hidden){wn(!1);return}if(!o.target.closest("#launch")){if(_o){pt(0);return}if(o.detail>1){clearTimeout(Bx);return}if(matchMedia("(hover: none)").matches&&He.classList.contains("quiet")){De();return}Bx=setTimeout(Dx,200)}}});He.addEventListener("dblclick",o=>{o.target.closest("button,input,#bottom,#chapters")||(clearTimeout(Bx),im())});He.addEventListener("pointermove",o=>{o.pointerType!=="touch"&&De()});He.addEventListener("focusin",De);window.addEventListener("resize",G_);document.addEventListener("fullscreenchange",()=>{let o=!!document.fullscreenElement;h_("fullscreen",o?"exit":"full"),$i("fullscreen").title=(o?"\u9000\u51FA\u5168\u5C4F":"\u5168\u5C4F")+" (F)",$i("fullscreen").setAttribute("aria-label",o?"\u9000\u51FA\u5168\u5C4F":"\u5168\u5C4F"),G_()});document.addEventListener("visibilitychange",()=>{$o=0,ns=0,document.hidden||(Kn=-1,gt())});window.addEventListener("keydown",o=>{if(o.altKey||o.metaKey||o.ctrlKey||!It)return;let i=o.key.toLowerCase();if(i===" "||i==="k")Dx();else if(i==="f")im();else if(i==="m")Fc();else if(i==="escape")wn(!1);else if(i==="c"&&!_o)wn();else if(/^[1-9]$/.test(i))wn(!1),pt(so[+i-1][0]);else if(i==="arrowright"||i==="arrowleft")Gn(hn()+(i==="arrowright"?5:-5));else if(i==="arrowup"||i==="arrowdown")ji.muted=!1,ji.volume=Se(ji.volume+(i==="arrowup"?.05:-.05)),De();else if(i==="home")Gn(0);else return;o.preventDefault()});K_.addEventListener("webglcontextlost",o=>{o.preventDefault(),ji.pause(),_s("\u56FE\u5F62\u8BBE\u5907\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u6B63\u5728\u7B49\u5F85\u6D4F\u89C8\u5668\u6062\u590D\u3002")});K_.addEventListener("webglcontextrestored",()=>{$i("error").hidden=!0,G_()});async function ig(){try{It=await Vc(K_),G_(),He.classList.remove("loading"),$i("fromStart").disabled=$i("fromSong").disabled=!1}catch(o){console.error(o),_s("\u65E0\u6CD5\u542F\u52A8 3D \u56FE\u5F62\u3002\u8BF7\u4F7F\u7528\u652F\u6301 WebGL 2 \u4E14\u5DF2\u5F00\u542F\u786C\u4EF6\u52A0\u901F\u7684\u6D4F\u89C8\u5668\u6253\u5F00\u3002")}}ig()});eg();})();
+</script>
+<script data-player="oaoa">
+// Keep the original inputs and event handlers so each renderer owns its timeline.
+// The shared transport exposes only playback, sound and fullscreen controls.
+(() => {
+  'use strict';
+  const name = document.currentScript.dataset.player;
+  const layouts = {
+    movie:   { stage:'main', bar:'#bar', play:'#go', now:'output', end:'#bar > span', launch:'#start', label:'#start b' },
+    alive:   { stage:'#screen', play:'#toggle', now:'#pos', volume:'#vol', launch:'#start', short:true },
+    oaoa:    { stage:'.stage', bar:'#bottom', play:'#toggle', now:'#elapsed', end:'.controls time', mute:'#sound', full:'#fullscreen', launch:'#fromStart', label:'#fromStart span' },
+    time:    { stage:'#viewport', bar:'#hud', play:'#toggle', now:'#now', end:'.total', full:'#hud .fullscreen', launch:'#start', label:'#start strong' },
+    cangjie: { stage:'#screen', now:'#elapsed', launch:'#start' },
+    boy:     { stage:'#screen', bar:'.controls', now:'#elapsed', end:'#length', short:true },
+    forget:  { stage:'#stage', now:'#current', end:'#total', short:true },
+    lennon:  { stage:'#view', bar:'#transport', play:'#toggle', now:'#elapsed', end:'#total', mute:'#speaker', full:'#fs', launch:'#go', label:'#startLabel', short:true },
+    romeo:   { stage:'#stage', bar:'#bar', now:'#now', end:'#total', short:true },
+    ark:     { stage:'#screen', play:'#toggle', now:'#elapsed', launch:'#start' }
+  };
+  const config = layouts[name];
+  const $ = selector => document.querySelector(selector);
+  const make = (tag, className) => {
+    const element = document.createElement(tag);
+    element.className = className;
+    return element;
+  };
+  const stage = $(config.stage);
+  const bar = $(config.bar || '#controls');
+  const audio = $('audio');
+  const seek = bar.querySelector('input[type=range]');
+  const play = $(config.play || '#play');
+  const mute = $(config.mute || '#mute');
+  const full = $(config.full || '#full');
+  const volume = $(config.volume || '#volume') || make('input', '');
+  const now = $(config.now);
+  const end = $(config.end || '#duration');
+  const total = end.textContent.match(/\d+:\d\d/g)?.pop() || '00:00';
+  const time = seconds => [Math.floor(seconds/60), Math.floor(seconds%60)]
+    .map(n => String(n).padStart(2, '0')).join(':');
+
+  const icons = {
+    back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
+    play: '<path fill="currentColor" stroke="none" d="M5 4.6Q5 2 7.4 3.3l12.8 7.4q2.3 1.3 0 2.6L7.4 20.7Q5 22 5 19.4Z"/>',
+    pause: '<path stroke-width="4" stroke-linecap="butt" d="M7.5 4v16m9-16v16"/>',
+    replay: '<path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 6"/>',
+    speaker: '<path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke-width="1.2"/>',
+    sound: '<path d="M15.5 8.4a5 5 0 0 1 0 7.2m3-10.2a9 9 0 0 1 0 13.2"/>',
+    silent: '<path d="m16 9 6 6m0-6-6 6"/>',
+    full: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+    exit: '<path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>'
+  };
+  function icon(button, path) {
+    let svg = button.querySelector('.sv-icon');
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('class','sv-icon');
+      svg.setAttribute('viewBox','0 0 24 24');
+      svg.setAttribute('aria-hidden','true');
+      button.append(svg);
+    }
+    svg.innerHTML = path;
+  }
+
+  document.documentElement.id = 'sv-player';
+  document.documentElement.dataset.player = name;
+  stage.dataset.svStage = '';
+  bar.classList.add('sv-controls');
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','播放控制');
+  // An icon can change while its click is still bubbling to the stage.
+  // Treat gestures on the transport separately from clicks on the artwork.
+  bar.addEventListener('click', event => event.stopPropagation());
+  bar.addEventListener('dblclick', event => event.stopPropagation());
+  if (!stage.contains(bar)) bar.classList.add('sv-outside');
+
+  // Some controllers still look up secondary controls and markers by ID,
+  // including after a seek or keyboard shortcut. Keep them outside the toolbar.
+  const bindings = document.createElement('div');
+  bindings.hidden = true;
+  bindings.inert = true;
+
+  const rail = seek.parentElement === bar ? make('div','sv-rail') : seek.parentElement;
+  rail.classList.add('sv-rail');
+  seek.classList.add('sv-range');
+  seek.setAttribute('aria-label','播放进度');
+  // This medley updates the width of a custom fill instead of a CSS variable.
+  const fill = rail.querySelector('#elapsed');
+  if (fill) {
+    const progress = () => seek.style.setProperty('--p',fill.style.width || '0%');
+    new MutationObserver(progress).observe(fill,{attributeFilter:['style']});
+    progress();
+  }
+  const tip = make('span','sv-hint');
+  tip.setAttribute('aria-hidden','true');
+  bindings.append(...rail.children);
+  rail.append(seek,tip);
+  function preview(event) {
+    const rect = seek.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    tip.style.left = 'clamp(28px, ' + ratio * 100 + '%, 100% - 28px)';
+    tip.textContent = time(ratio * seek.max);
+  }
+  seek.addEventListener('pointerdown',preview);
+  seek.addEventListener('pointermove',preview);
+
+  const row = make('div','sv-row');
+  const clock = make('div','sv-clock');
+  const duration = make('span','sv-duration');
+  const separator = make('span','sv-divider');
+  separator.textContent = '/';
+  duration.textContent = total.padStart(5,'0');
+  if (config.short) now.classList.add('sv-short');
+  clock.append(now, separator, duration);
+  // Some controllers update their original duration node after metadata loads.
+  end.hidden = true;
+  clock.append(end);
+  function showDuration() {
+    if (Number.isFinite(audio.duration)) duration.textContent = time(audio.duration);
+  }
+  audio.addEventListener('loadedmetadata', showDuration);
+  showDuration();
+
+  play.classList.add('sv-play');
+  mute.classList.add('sv-mute');
+  full.classList.add('sv-full');
+  if (!volume.isConnected) {
+    // The trailer provides a mute button but has no volume slider.
+    volume.type = 'range';
+    volume.min = '0';
+    volume.max = '1';
+    volume.step = '.01';
+    volume.setAttribute('aria-label','音量');
+    const update = () => {
+      volume.value = audio.muted ? 0 : audio.volume;
+      volume.style.setProperty('--level', volume.value * 100 + '%');
+    };
+    volume.oninput = () => {
+      audio.muted = Number(volume.value) === 0;
+      if (!audio.muted) audio.volume = Number(volume.value);
+    };
+    audio.addEventListener('volumechange', update);
+    update();
+  }
+  volume.classList.add('sv-volume');
+  row.append(play, mute, volume, clock, make('div','sv-space'), full);
+  bindings.append(...bar.children);
+  bar.replaceChildren(rail, row);
+  if (name === 'oaoa') {
+    bindings.append($('#fromSong'), $('#chapters'));
+    // Opening the old menu would suspend auto-hide even when it is offscreen.
+    document.addEventListener('keydown',event => {
+      if (event.key.toLowerCase() === 'c' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.stopPropagation();
+      }
+    },true);
+  }
+  if (bindings.childElementCount) document.body.append(bindings);
+
+  // Use the same launch treatment on existing title art and on canvas-only covers.
+  let launch = config.launch && $(config.launch);
+  if (!launch) {
+    launch = make('button','');
+    stage.append(launch);
+    launch.onclick = event => { event.stopPropagation(); play.click(); };
+    const readiness = () => { launch.disabled = play.disabled; };
+    new MutationObserver(readiness).observe(play,{attributeFilter:['disabled']});
+    readiness();
+    if (name === 'forget') {
+      const poster = () => stage.classList.toggle('sv-intro', audio.paused && !audio.currentTime);
+      audio.addEventListener('play',poster);
+      audio.addEventListener('seeked',poster);
+      poster();
+    }
+  }
+  const label = config.label ? $(config.label) : make('span','');
+  if (!label.textContent) label.textContent = '播放';
+  const length = make('span','sv-length');
+  length.textContent = duration.textContent;
+  launch.classList.add('sv-launch');
+  launch.replaceChildren(label,length);
+  icon(launch, icons.play);
+
+  // The cover has a single fullscreen shortcut.
+  const corner = make('div','sv-corner');
+  corner.addEventListener('click',event => event.stopPropagation());
+  corner.addEventListener('dblclick',event => event.stopPropagation());
+  const coverFull = make('button','');
+  coverFull.onclick = () => full.click();
+  corner.append(coverFull);
+  stage.append(corner);
+
+  // Only one of the cover and transport is shown. Let each control its own link
+  // so the transport's fade, hit testing and keyboard access stay in sync.
+  const homeURL = new URL('../index.html', document.currentScript.src || location.href);
+  for (const host of [corner, bar]) {
+    const home = make('a','sv-home');
+    home.href = homeURL.href;
+    home.title = '返回首页';
+    home.setAttribute('aria-label',home.title);
+    icon(home,icons.back);
+    const text = make('span','');
+    text.textContent = home.title;
+    home.append(text);
+    home.addEventListener('keydown',event => {
+      if (event.key === 'Enter') event.stopPropagation();
+    });
+    host.prepend(home);
+  }
+
+  function playback() {
+    const title = audio.ended ? '重播' : audio.paused ? '播放' : '暂停';
+    icon(play, audio.ended ? icons.replay : audio.paused ? icons.play : icons.pause);
+    play.setAttribute('aria-label', title);
+    play.title = title + '（空格）';
+    if (!config.label) label.textContent = audio.ended ? '重新播放' : '播放';
+  }
+  function sound() {
+    const silent = audio.muted || audio.volume === 0;
+    icon(mute, icons.speaker + (silent ? icons.silent : icons.sound));
+    mute.setAttribute('aria-label',silent ? '取消静音' : '静音');
+    mute.title = mute.getAttribute('aria-label') + '（M）';
+  }
+  function fullscreen() {
+    const wide = document.fullscreenElement || document.webkitFullscreenElement;
+    for (const button of [full,coverFull]) {
+      icon(button,wide ? icons.exit : icons.full);
+      button.setAttribute('aria-label',wide ? '退出全屏' : '全屏');
+      button.title = button.getAttribute('aria-label') + '（F）';
+    }
+  }
+  for (const type of ['play','pause','ended']) audio.addEventListener(type, playback);
+  audio.addEventListener('volumechange',sound);
+  document.addEventListener('fullscreenchange',fullscreen);
+  document.addEventListener('webkitfullscreenchange',fullscreen);
+  playback();
+  sound();
+  fullscreen();
+})();
 </script>
 </body>
 </html>

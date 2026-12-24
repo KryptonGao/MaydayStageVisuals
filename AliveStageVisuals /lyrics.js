@@ -90,17 +90,32 @@ const AliveLyrics = (() => {
     [233.36, ""],
   ];
 
+  // Share the original cue timing between the web player and canvas renders.
+  function at(t) {
+    const i = cues.findLastIndex(([start]) => start <= t + .07);
+    if (i < 0 || !cues[i][1]) return null;
+    const [start, line] = cues[i], [end, next] = cues[i + 1];
+    const prev = cues[i - 1]?.[1];
+    const enter = prev === line ? 1 : ramp(-.07, prev ? .025 : .11, t - start);
+    const leave = next === line ? 1 : 1 - ramp(next ? -.135 : -.33, -.07, t - end);
+    return {line, opacity: enter * leave};
+  }
+
+  // Only the double-sided canvas layout needs the bundled display font.
   const font = '700 46px "Alive Lyrics"';
-  let loaded = false;
-  const ready = document.fonts.load(font, '词Alive').then(faces => {
-    if (!faces.length) throw Error('Missing Source Han Sans SC');
-    loaded = true;
-  });
+  let loaded = false, ready;
+  function loadFont() {
+    return ready ??= document.fonts.load(font, '词Alive').then(faces => {
+      if (!faces.length) throw Error('Missing Source Han Sans SC');
+      loaded = true;
+    });
+  }
   const top = 46;
   const inset = 66;
 
   // Draw one narrow strip and reuse it on both sides of the final composite.
   function createStrip() {
+    loadFont();
     const canvas = document.createElement('canvas');
     canvas.width = 112;
     canvas.height = 1080;
@@ -145,20 +160,17 @@ const AliveLyrics = (() => {
     }
 
     function update(t, upload) {
-      const i = cues.findLastIndex(([start]) => start <= t + .07);
-      if (i < 0 || !cues[i][1] || !loaded) return 0;
-      const [start, line] = cues[i], [end, next] = cues[i + 1];
+      const cue = at(t);
+      if (!cue || !loaded) return 0;
+      const {line, opacity} = cue;
       if (cached !== line) {
         paint(line);
         upload(canvas);
         cached = line;
       }
-      const prev = cues[i - 1]?.[1];
-      const enter = prev === line ? 1 : ramp(-.07, prev ? .025 : .11, t - start);
-      const leave = next === line ? 1 : 1 - ramp(next ? -.135 : -.33, -.07, t - end);
-      return enter * leave;
+      return opacity;
     }
     return {canvas, update, inset};
   }
-  return {ready, createStrip};
+  return {at, createStrip, get ready() { return loadFont(); }};
 })();

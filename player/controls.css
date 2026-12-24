@@ -1,0 +1,365 @@
+/* The selected work controls visibility and playback. Only the shared layout,
+   colours and affordances belong here. All dimensions refer to the 16:9 frame. */
+#sv-player {
+  --sv-accent: #72cfff;
+  --sv-font: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sv-width: min(100vw, 177.777778vh);
+  --sv-width: min(100vw, 177.777778dvh);
+  --sv-pad: clamp(12px, var(--sv-width) * .026, 62px);
+  --sv-foot: clamp(5px, var(--sv-width) * .0135, 32px);
+  --sv-button: clamp(32px, var(--sv-width) * .031, 54px);
+  --sv-icon: clamp(18px, var(--sv-width) * .0165, 28px);
+  --sv-gap: clamp(2px, var(--sv-width) * .005, 10px);
+  --sv-size: clamp(12px, var(--sv-width) * .0105, 18px);
+  --sv-clearance: calc(var(--sv-foot) + var(--sv-button) + 30px);
+}
+#sv-player [data-sv-stage] { width: var(--sv-width); }
+#sv-player :is(.sv-controls, .sv-launch, .sv-corner) {
+  font: 500 var(--sv-size)/1 var(--sv-font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: auto;
+  color: #fff;
+  letter-spacing: .02em;
+  text-indent: 0;
+  text-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#sv-player :is(.sv-controls, .sv-corner) button,
+#sv-player button.sv-launch {
+  display: inline-flex;
+  position: static;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: auto;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  opacity: 1;
+  visibility: inherit;
+  filter: none;
+  transform: none;
+  transition: background .18s, color .18s, opacity .18s;
+  cursor: pointer;
+}
+#sv-player :is(.sv-row, .sv-corner) button {
+  flex: none;
+  width: var(--sv-button);
+  min-width: 0;
+  height: var(--sv-button);
+  border-radius: 50%;
+  font: inherit;
+  line-height: 1;
+}
+#sv-player :is(.sv-row, .sv-corner) button:is(:hover, :focus-visible) { background: #ffffff20; }
+#sv-player body :is(button, input, .sv-home):focus,
+#sv-player .sv-controls .sv-rail:focus-within { outline: none; }
+#sv-player .sv-rail:has(:focus-visible) { filter: brightness(1.2); }
+#sv-player :is(.sv-row, .sv-corner, .sv-home, .sv-launch) svg {
+  display: block;
+  pointer-events: none;
+  margin: 0;
+  width: var(--sv-icon);
+  height: var(--sv-icon);
+  filter: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sv-player .sv-row button > :not(.sv-icon) { display: none; }
+
+/* Both hosts sit at the bottom of the 16:9 frame. */
+#sv-player .sv-home {
+  position: absolute;
+  top: calc(100% - var(--sv-width) * .5625 + var(--sv-pad));
+  left: var(--sv-pad);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  height: var(--sv-button);
+  padding: 0 1em 0 .75em;
+  border-radius: 99px;
+  font: inherit;
+  color: white;
+  text-decoration: none;
+  background: #080d1899;
+  backdrop-filter: blur(12px);
+  transition: background .18s, color .18s;
+}
+#sv-player .sv-home:is(:hover, :focus-visible) { background: #080d18d9; color: var(--sv-accent); }
+
+/* Title screens */
+#sv-player [data-sv-stage] .sv-launch {
+  --height: clamp(35px, var(--sv-width) * .0375, 64px);
+  min-width: 0;
+  height: var(--height);
+  width: auto;
+  border-radius: 100px;
+  padding: 0 1.45em 0 1.25em;
+  gap: .64em;
+  font-size: clamp(12px, var(--sv-width) * .0116, 20px);
+  font-weight: 600;
+  letter-spacing: .035em;
+  color: #080d18;
+  background: #f7f9ff;
+  box-shadow: 0 3px 24px #0003;
+  white-space: nowrap;
+}
+#sv-player [data-sv-stage] .sv-launch:is(:hover, :focus-visible) { color: #060e18; background: #c3eaff; }
+#sv-player [data-sv-stage] .sv-launch svg { order: -1; width: 1.15em; height: 1.15em; stroke: none; }
+#sv-player .sv-launch > :not(svg) { display: inline; font: inherit; }
+#sv-player [data-sv-stage] .sv-launch .sv-length {
+  color: #495364;
+  width: auto;
+  height: auto;
+  margin-left: .3em;
+  padding-left: .93em;
+  border-radius: 0;
+  border-left: 1px solid #0b152540;
+  font-size: .94em;
+  font-weight: 500;
+  background: none;
+  box-shadow: none;
+}
+#sv-player [data-sv-stage] .sv-launch:disabled { opacity: .55; cursor: wait; }
+#sv-player [data-sv-stage] .sv-launch:where(#start, [data-sv-stage] > button) {
+  position: absolute;
+  inset: 82% auto auto 50%;
+  transform: translate(-50%,-50%);
+}
+#sv-player[data-player="time"] #poster .titles .sv-launch { position: static; transform: none; }
+#sv-player[data-player="lennon"] #duration,
+#sv-player[data-player="time"] .posterTools,
+#sv-player[data-player="oaoa"] #launch .caption { display: none; }
+#sv-player[data-player="oaoa"] #launch { bottom: 18%; transform: translateY(50%); }
+#sv-player[data-player="boy"] [data-sv-stage] .sv-launch { left: 7.45%; transform: translateY(-50%); }
+#sv-player[data-player="romeo"] [data-sv-stage] .sv-launch { top: 90%; }
+#sv-player[data-player="movie"] main:not(.ready) :is(.sv-launch,.sv-corner),
+#sv-player[data-player="boy"] .waiting :is(.sv-launch,.sv-corner) { visibility: hidden; }
+#sv-player .sv-corner {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sv-gap);
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 var(--sv-pad) var(--sv-foot);
+  pointer-events: none;
+  z-index: 4;
+}
+#sv-player .sv-corner > * { pointer-events: auto; }
+#sv-player :is(.cover,.intro,.ready,.start,.poster,.sv-intro) .sv-corner { display: flex; }
+#sv-player[data-player="movie"] main:not(.idle) :is(.sv-corner, .sv-launch),
+#sv-player[data-player="boy"] body:not(.poster) .sv-launch,
+#sv-player[data-player="romeo"] #theater:not(.poster) .sv-launch,
+#sv-player[data-player="forget"] #stage:not(.sv-intro) .sv-launch { display: none; }
+#sv-player .sv-corner button { color: #f5f8ff; background: #080d1866; backdrop-filter: blur(12px); }
+
+/* Transport */
+#sv-player .sv-controls {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  width: 100%;
+  padding: 0 var(--sv-pad) var(--sv-foot);
+  margin: 0;
+  background: linear-gradient(transparent, #03060dc9);
+  cursor: default;
+  transition: opacity .23s, visibility .23s;
+}
+#sv-player .sv-controls.sv-outside {
+  width: var(--sv-width);
+  margin-inline: auto;
+  bottom: max(0px, 50% - 28.125vw);
+}
+#sv-player .sv-controls::before {
+  content: "";
+  position: absolute;
+  inset: -28px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent, #03060d69 54%, #03060da8);
+}
+#sv-player :is(.sv-controls.sv-outside, #bar.sv-controls, #transport, .controls.sv-controls) {
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+}
+#sv-player :is(.cover, .sv-intro, .intro, .start, .poster) .sv-controls,
+#sv-player[data-player="forget"] #player:has(.sv-intro) .sv-controls,
+#sv-player[data-player="alive"] #player.ready .sv-controls { display: none; }
+#sv-player .sv-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sv-gap);
+  margin-inline: calc((var(--sv-icon) - var(--sv-button)) * .5);
+}
+#sv-player .sv-space { flex: 1; }
+#sv-player .sv-controls .sv-row button { color: white; background: none; }
+#sv-player .sv-controls .sv-row button:is(:hover, :focus-visible) { background: #ffffff20; }
+#sv-player .sv-row .sv-play svg { width: calc(var(--sv-icon) * 1.1); height: calc(var(--sv-icon) * 1.1); }
+#sv-player .sv-clock {
+  display: flex;
+  gap: .6em;
+  margin: 0 0 0 .75em;
+  align-items: center;
+  font: inherit;
+  white-space: nowrap;
+}
+#sv-player .sv-clock > * { font: inherit; color: white; margin: 0; letter-spacing: .02em; }
+#sv-player .sv-clock .sv-divider { color: #ffffff73; }
+#sv-player .sv-clock .sv-duration { color: #c8ccd4; }
+#sv-player .sv-clock .sv-short::before { content: "0"; }
+#sv-player .sv-clock [hidden] { display: none; }
+
+/* Use one native range track and time preview for every renderer. */
+#sv-player .sv-controls .sv-rail {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  flex: none;
+}
+#sv-player .sv-controls :is(input.sv-range, input.sv-volume) {
+  --fill: var(--level, var(--filled, var(--pos, var(--part, var(--pct, var(--played, var(--p, 0%)))))));
+  --ink: var(--sv-accent);
+  --track: linear-gradient(to right, var(--ink) var(--fill), #ffffff52 var(--fill));
+  --thumb: 11px;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: none;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  touch-action: none;
+  transition: none;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  opacity: 1;
+}
+#sv-player .sv-controls .sv-row input.sv-volume {
+  --ink: #fff;
+  --thumb: 9px;
+  --fill: var(--level, var(--filled, var(--pos, var(--part, var(--pct, var(--volume, var(--vol, var(--p, 100%))))))));
+  width: clamp(60px, var(--sv-width) * .058, 105px);
+  flex: none;
+  border-radius: 0;
+  margin-right: .5em;
+}
+#sv-player .sv-controls .sv-row input.sv-volume:focus-visible { --ink: var(--sv-accent); }
+#sv-player .sv-controls input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 6px;
+  background: var(--track);
+}
+#sv-player .sv-controls input::-moz-range-track {
+  height: 3px;
+  border-radius: 6px;
+  background: var(--track);
+}
+#sv-player .sv-controls input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((3px - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: white;
+  border: 0;
+  box-shadow: 0 1px 5px #0006;
+  transform: none;
+}
+#sv-player .sv-controls input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  background: white;
+  border-radius: 50%;
+}
+#sv-player .sv-controls input.sv-range { position: static; height: 100%; }
+#sv-player .sv-rail .sv-hint {
+  position: absolute;
+  top: auto;
+  bottom: 100%;
+  transform: translateX(-50%);
+  translate: none;
+  pointer-events: none;
+  font: 500 12px/1.25 var(--sv-font);
+  font-variant-numeric: tabular-nums;
+  color: white;
+  border-radius: 6px;
+  background: #090e1ced;
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+#sv-player .sv-rail:not(:hover) .sv-hint,
+#sv-player .sv-rail .sv-hint:empty { display: none; }
+
+/* Renderers own the cue text, visibility and fades. Position it inside the
+   picture, using the same safe area for all three legacy caption IDs. */
+#sv-player [data-sv-stage] > :is(#caption, #lyric, #line) {
+  position: absolute;
+  inset: auto 5% var(--sv-caption-bottom, 7.5%);
+  width: auto;
+  margin: 0;
+  transform: none;
+  pointer-events: none;
+  font: 600 max(14px, var(--sv-width) * .0225)/1.4 var(--sv-font);
+  letter-spacing: .065em;
+  word-spacing: normal;
+  text-align: center;
+  white-space: pre-wrap;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #fff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .085em #000a;
+  text-shadow: 0 .05em .12em #000, 0 .06em .38em #000b;
+  transition: bottom .23s;
+}
+#sv-player #player:is(.visible, .paused),
+#sv-player[data-player="alive"] #player:is(.show, :not(.playing), :has(.sv-controls:focus-within)),
+#sv-player[data-player="boy"] body:not(.idle),
+#sv-player #theatre.controls,
+#sv-player #view:not(.idle),
+#sv-player #theater:not(.clean) {
+  /* Keep the seek preview and the controls' gradient below the last line. */
+  --sv-caption-bottom: max(14.5%, var(--sv-clearance) + 22px);
+}
+
+@media (max-width: 640px), (max-height: 350px), (pointer: coarse) {
+  #sv-player .sv-controls .sv-row input.sv-volume { display: none; }
+}
+@media (max-width: 640px), (max-height: 350px) {
+  #sv-player .sv-home { width: var(--sv-button); padding: 0; }
+  #sv-player .sv-home span { display: none; }
+  #sv-player .sv-clock { gap: .37em; margin-left: .4em; font-size: 11px; }
+  #sv-player .sv-controls .sv-rail { height: 21px; }
+  #sv-player [data-sv-stage] .sv-launch { gap: .5em; }
+}
+@container (max-width: 480px) {
+  /* Leave space for the arrow beside the artist name on both medley covers. */
+  #sv-player[data-player="time"] .kicker,
+  #sv-player[data-player="lennon"] .mast { margin-left: 28px; }
+}
+@media (max-width: 430px) {
+  #sv-player[data-player="romeo"] [data-sv-stage] .sv-launch { top: 89%; left: 45%; }
+  #sv-player[data-player="romeo"] #title { top: 61%; }
+  #sv-player[data-player="alive"] .artists { top: 63%; }
+  #sv-player [data-sv-stage] .sv-launch { height: 32px; padding-inline: 1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sv-player [data-sv-stage] > :is(#caption, #lyric, #line),
+  #sv-player :is(.sv-controls,.sv-corner,.sv-launch) { transition: none; }
+}

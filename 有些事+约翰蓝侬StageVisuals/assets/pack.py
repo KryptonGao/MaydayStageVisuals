@@ -4,6 +4,10 @@ from pathlib import Path
 import os
 os.chdir(Path(__file__).resolve().parents[1])
 source=Path('index.html').read_text()
+source=source.replace('<link rel="stylesheet" href="../player/controls.css">',
+                      '<style data-player="lennon">\n'+Path('../player/controls.css').read_text()+'</style>')
+source=source.replace('<script src="../player/controls.js" data-player="lennon"></script>',
+                      '<script data-player="lennon">\n'+Path('../player/controls.js').read_text()+'</script>')
 def inline(file, mime):
     return 'data:'+mime+';base64,'+base64.b64encode(Path(file).read_bytes()).decode('ascii')
 images={k:inline('assets/'+k+'.png','image/png') for k in ['den','paradise','road','forest']}
