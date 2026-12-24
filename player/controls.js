@@ -178,7 +178,7 @@
   launch.replaceChildren(label,length);
   icon(launch, icons.play);
 
-  // The cover has a single fullscreen shortcut.
+  // The cover has its own shortcuts while the transport is hidden.
   const corner = make('div','sv-corner');
   corner.addEventListener('click',event => event.stopPropagation());
   corner.addEventListener('dblclick',event => event.stopPropagation());
@@ -218,13 +218,15 @@
     mute.setAttribute('aria-label',silent ? '取消静音' : '静音');
     mute.title = mute.getAttribute('aria-label') + '（M）';
   }
-  function fullscreen() {
-    const wide = document.fullscreenElement || document.webkitFullscreenElement;
+  function showFullscreen(wide) {
     for (const button of [full,coverFull]) {
       icon(button,wide ? icons.exit : icons.full);
       button.setAttribute('aria-label',wide ? '退出全屏' : '全屏');
       button.title = button.getAttribute('aria-label') + '（F）';
     }
+  }
+  function fullscreen() {
+    showFullscreen(document.fullscreenElement || document.webkitFullscreenElement);
   }
   for (const type of ['play','pause','ended']) audio.addEventListener(type, playback);
   audio.addEventListener('volumechange',sound);
@@ -233,4 +235,117 @@
   playback();
   sound();
   fullscreen();
+
+  // Standalone files keep their original navigation and playback behavior.
+  if (window === parent || location.hash !== '#queue') return;
+  const local = location.protocol === 'file:';
+  const send = (type, data) => parent.postMessage({type:'sv:' + type, ...data}, local ? '*' : location.origin);
+
+  function queueButton(action, title, key, path) {
+    const button = make('button','sv-' + action);
+    button.setAttribute('aria-label',title);
+    button.setAttribute('aria-keyshortcuts',key);
+    button.onclick = () => send(action);
+    button.onkeydown = event => {
+      if (event.key === ' ' || event.key === 'Enter') event.stopPropagation();
+    };
+    icon(button,path);
+    return button;
+  }
+  const skip = '<path fill="currentColor" d="M5 5v14l11-7Z"/><path d="M19 5v14"/>';
+  const previous = queueButton('previous','上一首','Shift+P',skip);
+  const next = queueButton('next','下一首','Shift+N',skip);
+  const queueIcon = '<path d="M3 5h18M3 12h10M3 19h10"/><path d="M16 10.5v10l7-5Z" fill="currentColor" stroke="none"/>';
+  const queues = [full,coverFull].map(button => {
+    const queue = queueButton('queue','播放队列','Q',queueIcon);
+    queue.setAttribute('aria-haspopup','dialog');
+    button.before(queue);
+    return queue;
+  });
+  play.before(previous);
+  play.after(next);
+  previous.disabled = next.disabled = true;
+
+  for (const home of document.querySelectorAll('.sv-home')) {
+    home.onclick = event => { event.preventDefault(); send('home'); };
+  }
+  // Keep the parent (and its queue) in fullscreen across track changes.
+  full.addEventListener('click',event => {
+    event.stopImmediatePropagation();
+    send('fullscreen');
+  },true);
+  window.addEventListener('keydown',event => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const key = event.key.toLowerCase();
+    const button = key === 'q' ? queues[0] : key === 'f' ? full :
+      event.shiftKey && key === 'p' ? previous : event.shiftKey && key === 'n' ? next : null;
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) button.click();
+  },true);
+
+  // The renderers handle double clicks differently. Disambiguate mouse
+  // gestures here, leaving taps, keyboard activation and controls untouched.
+  let singleClick;
+  function artwork(event) {
+    if (!event.detail || event.pointerType === 'touch' ||
+        event.target.closest('button, a, .sv-controls, .sv-corner')) return;
+    event.stopPropagation();
+    clearTimeout(singleClick);
+    if (event.type === 'dblclick') send('fullscreen');
+    else if (event.detail === 1) singleClick = setTimeout(() => play.click(),220);
+  }
+  const main = $('main');
+  main.addEventListener('click',artwork,true);
+  main.addEventListener('dblclick',artwork,true);
+
+  const status = () => send('status',{paused:audio.paused, volume:audio.volume, muted:audio.muted});
+  for (const type of ['play','pause','volumechange']) audio.addEventListener(type,status);
+  let finished = false;
+  function finish() {
+    if (!finished) send('ended');
+    finished = true;
+  }
+  audio.addEventListener('play',() => { finished = false; });
+  audio.addEventListener('ended',finish);
+  if (name === 'oaoa') {
+    // The opening stops at the visual cut, just before the audio file ends.
+    audio.addEventListener('pause',() => {
+      if (audio.currentTime >= Number(seek.max)) finish();
+    });
+  }
+  window.addEventListener('message',event => {
+    if (event.source !== parent || event.origin !== window.origin) return;
+    const data = event.data;
+    if (data?.type === 'sv:toggle') return play.click();
+    if (data?.type !== 'sv:init' && data?.type !== 'sv:state') return;
+    for (const [button,track] of [[previous,data.previous],[next,data.next]]) {
+      button.disabled = !track;
+      button.title = button.getAttribute('aria-label') + (track ? ' · ' + track : '') +
+        '（' + button.getAttribute('aria-keyshortcuts') + '）';
+    }
+    for (const queue of queues) queue.title = '播放队列 · ' + data.count + ' 首（Q）';
+    showFullscreen(data.fullscreen);
+    if (data.type === 'sv:init') {
+      audio.muted = data.muted;
+      audio.volume = data.volume;
+      if (data.autoplay && audio.paused) launch.click();
+      status();
+    }
+  });
+
+  // Deferred player scripts bind their handlers before DOMContentLoaded.
+  // Others enable the launch button only after textures and shaders are ready.
+  document.addEventListener('DOMContentLoaded',() => {
+    function ready() {
+      if (launch.disabled || (name === 'movie' && !stage.classList.contains('ready'))) return;
+      observer.disconnect();
+      if (!$('[role="alert"]:not([hidden])')?.textContent) send('ready');
+    }
+    const observer = new MutationObserver(ready);
+    observer.observe(launch,{attributeFilter:['disabled']});
+    if (name === 'movie') observer.observe(stage,{attributeFilter:['class']});
+    ready();
+  },{once:true});
 })();

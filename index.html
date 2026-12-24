@@ -8,7 +8,9 @@
   <meta name="description" content="五月天舞台视觉作品集。浏览单曲、组曲、5525 演唱会开场与电影预告，在浏览器中观看实时绘制的舞台画面。">
   <link rel="icon" href="gallery/mark.svg">
   <link rel="stylesheet" href="gallery/style.css">
+  <link rel="stylesheet" href="gallery/queue.css">
   <script defer src="gallery/navigation.js"></script>
+  <script defer src="gallery/queue.js"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -18,6 +20,21 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="queue-icon" viewBox="0 0 24 24">
+      <path d="M3 5h18M3 12h10M3 19h10"/><path d="M16 10.5v10l7-5Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M7.5 4v16m9-16v16"/></symbol>
+    <symbol id="skip" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5v14l11-7Z"/><path d="M19 5v14"/></symbol>
+    <symbol id="play-next" viewBox="0 0 24 24">
+      <path d="M3 5h18M3 12h8M3 19h8m3-4 4-4 4 4m-4-4v9"/>
+    </symbol>
+    <symbol id="order" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M19 6H7a4 4 0 0 0-4 4v3m6 9-4-4 4-4m-4 4h12a4 4 0 0 0 4-4v-3"/></symbol>
+    <symbol id="repeat-one" viewBox="0 0 24 24"><use href="#repeat"/><path d="m11 10 1.5-1v6"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c1.5-2 3-3 5-3h2m-3-3 3 3-3 3"/></symbol>
+    <symbol id="grip" viewBox="0 0 24 24"><path stroke-width="3" d="M9 6h.1M15 6h.1M9 12h.1M15 12h.1M9 18h.1M15 18h.1"/></symbol>
     <symbol id="keyboard" viewBox="0 0 24 24">
       <rect x="1.5" y="4.5" width="21" height="15" rx="3"/>
       <path d="M5.5 9h.1M10 9h.1m3.8 0h.1m4.4 0h.1M5.5 12h.1M10 12h.1m3.8 0h.1m4.4 0h.1M8 15.5h8"/>
@@ -33,8 +50,11 @@
         </a>
       </h1>
       <nav aria-label="项目相关">
-        <button id="guide-open" aria-haspopup="dialog" hidden>
-          <svg aria-hidden="true"><use href="#keyboard"/></svg>播放指南
+        <button id="queue-open" aria-haspopup="dialog" aria-controls="queue" aria-keyshortcuts="Q" title="播放队列（Q）" hidden>
+          <svg aria-hidden="true"><use href="#queue-icon"/></svg>播放队列<span class="queue-count" hidden></span>
+        </button>
+        <button id="guide-open" aria-label="播放指南" aria-haspopup="dialog" hidden>
+          <svg aria-hidden="true"><use href="#keyboard"/></svg><span>播放指南</span>
         </button>
         <a href="https://github.com/KryptonGao/MaydayStageVisuals" aria-label="在 GitHub 查看项目" target="_blank" rel="noopener noreferrer">
           <svg class="github" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
@@ -92,7 +112,10 @@
 
     <section id="works" class="wrap" aria-labelledby="works-heading">
       <div class="toolbar">
-        <h2 id="works-heading">作品集</h2>
+        <div class="collection">
+          <h2 id="works-heading">作品集</h2>
+          <button id="play-all" hidden><svg aria-hidden="true"><use href="#play"/></svg>播放全部</button>
+        </div>
         <div class="filters" role="group" aria-label="作品类别" hidden>
           <button data-filter="all" aria-pressed="true">全部</button>
           <button data-filter="single" aria-pressed="false">单曲</button>
@@ -214,14 +237,85 @@
     <a href="#top">回到顶部<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 
+  <section id="viewer" aria-label="舞台播放器" inert>
+    <div id="loading-actions">
+      <button id="viewer-back"><svg aria-hidden="true"><use href="#arrow"/></svg>返回首页</button>
+      <button id="viewer-queue" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#queue-icon"/></svg>播放队列</button>
+    </div>
+  </section>
+
+  <section id="mini" aria-label="当前播放" hidden>
+    <div class="wrap">
+      <button id="expand" title="展开播放器">
+        <img alt=""><span class="track-text"><strong></strong><small></small></span>
+      </button>
+      <div class="mini-controls">
+        <button id="prev-track" aria-label="上一首"><svg aria-hidden="true"><use href="#skip"/></svg></button>
+        <button id="toggle-track" aria-label="播放"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <button id="next-track" aria-label="下一首"><svg aria-hidden="true"><use href="#skip"/></svg></button>
+      </div>
+      <button id="mini-queue" aria-label="播放队列" aria-haspopup="dialog" title="播放队列（Q）">
+        <svg aria-hidden="true"><use href="#queue-icon"/></svg><span class="queue-count"></span>
+      </button>
+      <button id="stop" aria-label="关闭播放器" title="关闭播放器"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+  </section>
+
+  <dialog id="queue" aria-labelledby="queue-title">
+    <div class="queue-heading">
+      <div>
+        <h2 id="queue-title">播放队列</h2>
+        <p id="queue-info"></p>
+      </div>
+      <button id="queue-close" aria-label="关闭播放队列" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="queue-actions">
+      <button id="queue-play"><svg aria-hidden="true"><use href="#play"/></svg><span>播放</span></button>
+      <button id="mode"><svg aria-hidden="true"><use href="#order"/></svg><span>顺序播放</span></button>
+      <button id="shuffle-queue" title="打乱顺序" aria-label="打乱顺序"><svg aria-hidden="true"><use href="#shuffle"/></svg></button>
+      <button id="clear">清空</button>
+    </div>
+    <ol id="queue-list"></ol>
+    <div id="queue-more">
+      <button id="add-more"><svg aria-hidden="true"><use href="#plus"/></svg>添加作品</button>
+      <span>拖动左侧手柄排序</span>
+    </div>
+    <template id="queue-item">
+      <li>
+        <button class="handle"><svg aria-hidden="true"><use href="#grip"/></svg></button>
+        <button class="track">
+          <img alt="" draggable="false">
+          <span class="track-text"><strong></strong><small></small></span>
+        </button>
+        <button class="move-next"><svg aria-hidden="true"><use href="#play-next"/></svg></button>
+        <button class="remove"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </li>
+    </template>
+    <div id="queue-empty">
+      <svg aria-hidden="true"><use href="#queue-icon"/></svg>
+      <h3>队列还是空的</h3>
+      <p>点击作品上的「＋」加入播放队列</p>
+      <button id="browse">浏览作品</button>
+    </div>
+    <span class="sr-only" role="status" id="queue-feedback"></span>
+  </dialog>
+  <div id="queue-toast" role="status" hidden>
+    <svg aria-hidden="true"><use href="#check"/></svg>
+    <span></span>
+    <button></button>
+  </div>
+
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog">
       <h2 id="guide-title">播放指南</h2>
       <button aria-label="关闭播放指南"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </form>
-    <p>选择作品后点击播放。移动鼠标可唤出控制栏，点击左上角的返回箭头回到作品集。</p>
+    <p>点击作品上的「＋」加入队列，或用「播放全部」连续观看当前筛选结果。拖动队列左侧的手柄可以排序。</p>
+    <p>移动鼠标唤出控制栏。点击左上角的返回箭头后，仍可在首页底部控制播放。</p>
     <dl>
       <div><dt>播放或暂停</dt><dd><kbd>空格</kbd></dd></div>
+      <div><dt>打开或关闭播放队列</dt><dd><kbd>Q</kbd></dd></div>
+      <div><dt>上一首 / 下一首</dt><dd><kbd>Shift</kbd> + <kbd>P</kbd> / <kbd>N</kbd></dd></div>
       <div><dt>后退或前进 5 秒</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
       <div><dt>切换全屏</dt><dd><kbd>F</kbd></dd></div>
       <div><dt>静音或恢复声音</dt><dd><kbd>M</kbd></dd></div>

@@ -204,6 +204,12 @@
 #sv-player .sv-controls .sv-row button { color: white; background: none; }
 #sv-player .sv-controls .sv-row button:is(:hover, :focus-visible) { background: #ffffff20; }
 #sv-player .sv-row .sv-play svg { width: calc(var(--sv-icon) * 1.1); height: calc(var(--sv-icon) * 1.1); }
+#sv-player .sv-row .sv-previous svg { transform: scaleX(-1); }
+#sv-player .sv-controls .sv-row button:is(.sv-previous, .sv-next):disabled {
+  opacity: .35;
+  cursor: default;
+  background: none;
+}
 #sv-player .sv-clock {
   display: flex;
   gap: .6em;
@@ -217,6 +223,13 @@
 #sv-player .sv-clock .sv-duration { color: #c8ccd4; }
 #sv-player .sv-clock .sv-short::before { content: "0"; }
 #sv-player .sv-clock [hidden] { display: none; }
+#sv-player .sv-row:has(.sv-queue) { container: sv-queue / inline-size; }
+@container sv-queue (max-width: 330px) {
+  #sv-player .sv-clock :is(.sv-divider, .sv-duration) { display: none; }
+}
+@container sv-queue (max-width: 285px) {
+  #sv-player .sv-clock { display: none; }
+}
 
 /* Use one native range track and time preview for every renderer. */
 #sv-player .sv-controls .sv-rail {

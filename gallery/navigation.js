@@ -41,6 +41,7 @@ function filterWorks() {
     if (!work.hidden) count++;
   }
   empty.hidden = count !== 0;
+  document.querySelector('#play-all').disabled = count === 0;
   document.querySelector('#results').textContent = '找到 ' + count + ' 部作品';
   for (const button of document.querySelectorAll('[data-filter]')) {
     button.setAttribute('aria-pressed', button.dataset.filter === state.filter);
@@ -79,7 +80,7 @@ empty.querySelector('button').onclick = () => {
 };
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey &&
-      !guide.open && event.target !== search) {
+      !document.querySelector('dialog[open]') && event.target !== search) {
     event.preventDefault();
     search.focus();
   }
