@@ -222,7 +222,7 @@
   seek.onpointerup=release;seek.onpointercancel=release;seek.onlostpointercapture=release;
   theatre.onpointermove=controls;
   theatre.onpointerdown=controls;
-  theatre.onpointerleave=hide;
+  theatre.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     const k=e.key.toLowerCase();

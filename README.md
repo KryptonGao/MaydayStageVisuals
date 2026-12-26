@@ -1,6 +1,6 @@
 # 五月天舞台视觉 · Mayday Stage Visuals
 
-收录 6 首单曲、2 套组曲、5525 演唱会开场和电影预告，共 10 部作品。播放器以本地音轨为时钟，用 WebGL 和 Canvas 实时绘制舞台画面。拖动进度条，可以直接查看某一拍的灯光、镜头和字幕。
+收录 8 首单曲、3 套组曲、5525 演唱会开场和电影预告，共 13 部作品。播放器以本地音轨为时钟，用 WebGL 和 Canvas 实时绘制舞台画面。拖动进度条，可以直接查看某一拍的灯光、镜头和字幕。
 
 ## 开始观看
 
@@ -26,11 +26,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 作品目录
 
-作品名链接到本地播放器，时长按播放器显示的整秒列出。在 GitHub 上点击 HTML 链接会打开源文件。
+作品名链接到本地播放器，时长按播放器显示的整秒列出。在 GitHub 上点击 HTML 链接会打开源文件。可从 [Releases](https://github.com/KryptonGao/MaydayStageVisuals/releases) 下载 1080p60 双侧字幕视频和横竖版封面。
 
 | 预览 | 作品 | 时长 | 舞台画面 | 制作资料 |
 | --- | --- | ---: | --- | --- |
 | <img src="gallery/covers/oaoa.webp" width="132" alt=""> | [5525 开场 + OAOA](./OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html) | 06:36 | 从机库滑向跑道，起飞后掠过城市上空 | [分镜](./OAOASatgeVisulas/README.md) · [导出](./OAOASatgeVisulas/tools/export/README.md) |
+| <img src="gallery/covers/second-life.webp" width="132" alt=""> | [第二人生 + 星空](./第二人生%2B星空StageVisuals/index.html) | 04:08 | 从霓虹招牌墙穿过荒漠和海港，越过云层飞向环形空间站 | [分镜](./第二人生%2B星空StageVisuals/README.md) · [导出](./第二人生%2B星空StageVisuals/tools/export/README.md) |
+| <img src="gallery/covers/eternal-summer.webp" width="132" alt=""> | [盛夏光年（绿版）](./盛夏光年绿版StageVisuals/index.html) | 02:42 | 绿色光环从日蚀边缘向两侧扩散，地球与机械球交替出现 | [制作说明](./盛夏光年绿版StageVisuals/README.md) · [导出](./盛夏光年绿版StageVisuals/tools/export/README.md) |
+| <img src="gallery/covers/ganbei.webp" width="132" alt=""> | [干杯](./干杯三好StageVisuals/index.html) | 04:49 | 光柱沿橙红光带升起，副歌时火花向外绽放，金色弧线扫过舞台 | [时间轴](./干杯三好StageVisuals/score.js) · [渲染](./干杯三好StageVisuals/renderer.js) · [导出](./干杯三好StageVisuals/tools/export/README.md) |
 | <img src="gallery/covers/romeo.webp" width="132" alt=""> | [罗密欧与茱丽叶](./罗密欧与茱丽叶StageVisuals/index.html) | 03:20 | 荆棘旋涡、红白波形和开合的灯幕 | [导出](./罗密欧与茱丽叶StageVisuals/tools/export/README.md) |
 | <img src="gallery/covers/boy.webp" width="132" alt=""> | [少年他的奇幻漂流](./少年他的奇幻漂流StageVisuals/index.html) | 04:35 | 风暴、海浪与远处的地球 | [渲染](./少年他的奇幻漂流StageVisuals/renderer.js) · [导出](./少年他的奇幻漂流StageVisuals/tools/export/render.mjs) |
 | <img src="gallery/covers/ark.webp" width="132" alt=""> | [诺亚方舟](./诺亚方舟StageVisulas/index.html) | 05:44 | 海上的方舟、星系与熔岩 | [时间轴](./诺亚方舟StageVisulas/timeline.js) · [导出](./诺亚方舟StageVisulas/tools/export/README.md) |
@@ -43,7 +46,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 播放控制
 
-封面的白色播放按钮标有作品时长，右下角可以切换全屏。播放时，左上角的返回按钮和底部控制栏会一起隐藏，移动鼠标即可唤出。底栏左侧控制播放、暂停和声音，右侧切换全屏。拖动进度条可定位到指定时间。窄屏下返回按钮只显示箭头，音量滑杆收起，仍可点击扬声器切换静音。
+封面的白色播放按钮标有作品时长，右下角可以切换全屏。播放时，左上角的返回按钮和底部控制栏会一起隐藏，移动鼠标即可唤出。底栏左侧控制播放、暂停和声音，右侧切换全屏。拖动进度条可定位到指定时间。
+
+当窗口比 16∶9 画面更高时，返回按钮移到上方黑边，进度条和整排控件移到下方黑边。黑边过窄时，画面会等比缩小并保持居中。窄屏下返回按钮只显示箭头，音量滑杆收起，仍可点击扬声器切换静音。
 
 | 按键 | 功能 |
 | --- | --- |
@@ -58,22 +63,23 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 支持字幕的作品在封面和播放栏都能切换字幕。开关紧挨全屏按钮左侧，蓝色实心图标表示已开启。字幕在画面底部居中显示，仅在控制栏覆盖画面时自动上移。按 `L` 切换字幕，《有些事》组曲使用 `C`。
 
-《开场 + OAOA》按 `3` 直达前奏。《九号球》组曲用 `1` 至 `4` 跳到三首歌和尾声。
+《开场 + OAOA》按 `3` 直达前奏。《九号球》组曲用 `1` 至 `4` 跳到三首歌和尾声。《第二人生 + 星空》用 `1`、`2`、`3` 分别跳到招牌墙全景、《星空》主歌前和升空段。
 
-部分画面包含快速扫光和闪烁。《罗密欧与茱丽叶》可按 `R` 减弱闪烁。
+部分画面包含快速扫光和闪烁。观看《盛夏光年（绿版）》《第二人生 + 星空》和《罗密欧与茱丽叶》时，可按 `R` 减弱闪烁。
 
 ## 离线拷贝与项目维护
 
-拷贝分文件版时，请保留整个作品目录，并把根目录的 [player/](./player/) 放在作品目录旁边，以便加载统一的播放器界面。以下四个文件已内嵌播放资源和控件，可以单独复制到另一台电脑。
+拷贝分文件版时，请保留整个作品目录，并把根目录的 [player/](./player/) 放在作品目录旁边，以便加载统一的播放器界面。以下五个文件已内嵌播放资源和控件，可以单独复制到另一台电脑。
 
 - [5525 开场 + OAOA](./OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html)
+- [第二人生 + 星空](./第二人生%2B星空StageVisuals/第二人生＋星空.html)
 - [九号球 / 恒星的恒心 / 时光机](./九号球恒星的恒心时光机StageVisulas/五月天组曲-16x9.html)
 - [有些事 + 约翰蓝侬](./有些事%2B约翰蓝侬StageVisuals/五月天组曲_16x9.html)
 - [忘词](./忘词StageVisulas/index.html)
 
 首页的作品链接在 [index.html](./index.html) 中，样式、筛选逻辑和封面缩略图放在 [gallery/](./gallery/)。[播放队列](./gallery/queue.js) 从作品列表读取信息，只加载当前作品的播放器。新增作品时，复制作品列表中的一个 `<li>`，更新链接、封面、名称、时长和 `data-type`，并同步更新上表。
 
-播放器样式在 [controls.css](./player/controls.css)，各作品的控件对应关系在 [controls.js](./player/controls.js)。修改后，在仓库根目录运行 `node player/sync.mjs` 可将界面同步到现有四个单文件版，无需重新打包音视频。各作品的打包脚本也会自动嵌入这两个文件。
+播放器样式在 [controls.css](./player/controls.css)，各作品的控件对应关系在 [controls.js](./player/controls.js)。修改后，在仓库根目录运行 `node player/sync.mjs` 可将界面同步到上述单文件版，无需重新打包音视频。各作品的打包脚本也会自动嵌入这两个文件。
 
 - **目录名** 保留了项目原有拼写。`AliveStageVisuals` 目录名末尾有一个空格，链接中的 `%20` 需要保留。
 - **片头与导出** 《开场 + OAOA》的[分文件版](./OAOASatgeVisulas/index.html)和导出工具使用仓库中的 [opening.mp4](./OAOASatgeVisulas/media/opening.mp4)。首页使用内嵌片头的单文件版。[Git 忽略规则](./.gitignore) 仍排除其他 MP4 和隐藏目录。

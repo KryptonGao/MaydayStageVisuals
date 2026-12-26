@@ -24,7 +24,7 @@ document.querySelector('#previous').onclick = () => { showSlide(state.slide - 1)
 document.querySelector('#next').onclick = () => { showSlide(state.slide + 1); save(); };
 
 function normalize(text) {
-  return text.toLowerCase().replace(/[\s+＋·/]/g, '').replaceAll('mayday', '五月天');
+  return text.toLowerCase().replace(/[\s+＋·/()（）]/g, '').replaceAll('mayday', '五月天');
 }
 
 // Include full titles when the card shows an abbreviated medley name.

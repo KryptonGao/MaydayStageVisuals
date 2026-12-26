@@ -186,7 +186,7 @@
   };
   stage.ondblclick=()=>{clearTimeout(click);full()};
   screen.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&!cover)ui()});
-  screen.addEventListener('pointerleave',()=>{if(!drag)player.classList.remove('visible')});
+  screen.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!drag)player.classList.remove('visible')});
   $('controls').addEventListener('pointerleave',ui);
   document.addEventListener('fullscreenchange',fullscreen);
   document.addEventListener('webkitfullscreenchange',fullscreen);

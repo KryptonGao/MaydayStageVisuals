@@ -31,6 +31,7 @@ export function embedControls(html, name) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const files = {
     oaoa: 'OAOASatgeVisulas/五月天 5525 · 开场 + OAOA.html',
+    cangjie: '第二人生+星空StageVisuals/第二人生＋星空.html',
     time: '九号球恒星的恒心时光机StageVisulas/五月天组曲-16x9.html',
     lennon: '有些事+约翰蓝侬StageVisuals/五月天组曲_16x9.html',
     forget: '忘词StageVisulas/index.html'

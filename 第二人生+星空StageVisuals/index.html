@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a15">
+  <link rel="icon" href="data:,">
+  <title>第二人生 ＋ 星空 · 五月天｜16:9 舞台视讯</title>
+  <link rel="stylesheet" href="../player/controls.css">
+  <style>
+    * {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body {margin:0;background:#000;color:#fff;font-family:var(--sv-font)}
+    #player {position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;
+      background:black;user-select:none;-webkit-user-select:none}
+    #screen {position:relative;aspect-ratio:16/9;width:min(100vw,177.77778vh);container-type:inline-size}
+    #stage {position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+    .cover #stage {cursor:pointer}
+    #sv-player {--sv-accent:#79e1ff}
+    #sv-player [data-sv-stage] #start.sv-launch {top:84%;left:50%;font-size:clamp(12px,1.27cqw,23px)}
+    #sv-player .finish [data-sv-stage] #start.sv-launch {top:87%;left:88%}
+    @media(max-width:680px) {
+      #sv-player [data-sv-stage] #start.sv-launch {top:79%;left:50%;font-size:11px;padding-inline:1em}
+      #sv-player .finish [data-sv-stage] #start.sv-launch {top:88%;left:50%}
+    }
+    #player:not(.cover) #start, #start:not(.sv-launch), #controls:not(.sv-controls) {display:none}
+    #player:not(.cover,.paused,.visible) {cursor:none}
+    #player:not(.visible,.paused) #controls {opacity:0;visibility:hidden;pointer-events:none}
+    #notice {position:absolute;inset:auto 8% 12%;text-align:center;background:#090d19e8;
+      padding:1em;border-radius:8px;font-size:clamp(13px,1.2cqw,22px);z-index:6}
+  </style>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="station.js"></script>
+  <script defer src="artwork.js"></script>
+  <script defer src="scenery.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="../player/controls.js" data-player="cangjie"></script>
+</head>
+<body>
+  <main id="player" class="cover paused" aria-label="五月天《第二人生 ＋ 星空》舞台视讯">
+    <div id="screen">
+      <canvas id="stage" width="1920" height="1080" aria-label="从霓虹招牌、红沙漠和未来城市穿行至星空"></canvas>
+      <div id="caption"></div>
+      <button id="start" title="播放（空格）" disabled>播放</button>
+      <div id="controls">
+        <input type="range" id="progress" min="0" max="248.467" step="0.01" value="0" aria-label="播放进度">
+        <button id="play"></button>
+        <button id="mute"></button>
+        <time id="elapsed">00:00</time>
+        <time id="duration">04:08</time>
+        <button id="lyrics" aria-pressed="true"></button>
+        <button id="full"></button>
+      </div>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+    <audio id="song" src="assets/medley.m4a" preload="auto"></audio>
+  </main>
+</body>
+</html>

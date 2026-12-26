@@ -75,8 +75,8 @@ time{margin-left:.82em;color:#cfced6;font-size:.93em}
 @media(max-width:560px){#volume,#nextChapter{display:none}.actions button{padding:0 13px}.actions{gap:9px}.eyebrow{font-size:1.55cqw}.controls{gap:4px}.caption{margin-top:8px}#launch{bottom:4.5%}}
 </style>
 <style data-player="oaoa">
-/* The selected work controls visibility and playback. Only the shared layout,
-   colours and affordances belong here. All dimensions refer to the 16:9 frame. */
+/* The selected work controls visibility and playback. The shared layout
+   keeps the picture at 16:9 and uses the space around it for controls. */
 #sv-player {
   --sv-accent: #72cfff;
   --sv-font: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -458,6 +458,62 @@ time{margin-left:.82em;color:#cfced6;font-size:.93em}
   /* Reserve room for queue, captions and fullscreen beside a centered play button. */
   #sv-player [data-sv-stage]:has(.sv-queue + .sv-lyrics) #start.sv-launch {
     left: min(50%, 100% - 180px);
+  }
+}
+
+/* Letterbox layout. Leave room for a 12px seek area and a 28px button row
+   even when the viewport is only slightly taller than the picture. */
+@media (aspect-ratio < 16/9) {
+  #sv-player {
+    --sv-screen: 100dvh;
+    --sv-top: env(safe-area-inset-top, 0px);
+    --sv-bottom: env(safe-area-inset-bottom, 0px);
+    --sv-min-band: max(40px + var(--sv-top), 40px + var(--sv-bottom));
+    --sv-width: min(100vw, (var(--sv-screen) - 2 * var(--sv-min-band)) * 16 / 9);
+    --sv-band: calc((var(--sv-screen) - var(--sv-width) * 9 / 16) / 2);
+    --sv-room: calc(var(--sv-band) - var(--sv-bottom));
+    --sv-row-height: clamp(28px, var(--sv-room) * .65, var(--sv-button));
+    --sv-rail-height: min(24px, var(--sv-room) * .3);
+    --sv-icon: min(clamp(18px, var(--sv-width) * .0165, 28px), var(--sv-row-height) * .72);
+    height: var(--sv-screen);
+  }
+  #sv-player [data-sv-stage] { overflow: visible; }
+  #sv-player :is(.sv-controls, .sv-corner) {
+    bottom: calc(-1 * var(--sv-band));
+    padding-bottom: calc(var(--sv-bottom) + min(var(--sv-foot), var(--sv-room) - var(--sv-rail-height) - var(--sv-row-height)));
+    background: none;
+  }
+  /* These hosts are already positioned against the viewport. */
+  #sv-player .sv-controls.sv-outside,
+  #sv-player [data-sv-stage]:fullscreen > :is(.sv-controls, .sv-corner) {
+    bottom: 0;
+    width: var(--sv-width);
+    margin-inline: auto;
+  }
+  #sv-player [data-sv-stage]:fullscreen > canvas {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--sv-width);
+    height: calc(var(--sv-width) * 9 / 16);
+  }
+  #sv-player [data-sv-stage]:fullscreen > .sv-launch { top: calc(50% + var(--sv-width) * .18); }
+  #sv-player .sv-controls::before { display: none; }
+  #sv-player .sv-controls .sv-rail { height: var(--sv-rail-height); }
+  #sv-player :is(.sv-row, .sv-corner) button { height: var(--sv-row-height); }
+  #sv-player .sv-home {
+    --height: min(var(--sv-button), var(--sv-band) - var(--sv-top) - 8px);
+    height: var(--height);
+    top: calc(100% - var(--sv-screen) + var(--sv-top) + min(var(--sv-pad), (var(--sv-band) - var(--sv-top) - var(--height)) / 2));
+  }
+  #sv-player [data-sv-stage] > :is(#caption, #lyric, #line) { bottom: 7.5%; }
+
+  /* These two renderers hide the controls on pointerleave from the stage.
+     Keep both black bands in its pointer area, even while controls are hidden. */
+  #sv-player:is([data-player="cangjie"], [data-player="lennon"]) [data-sv-stage]::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--sv-band)) 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

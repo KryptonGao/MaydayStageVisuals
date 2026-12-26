@@ -243,7 +243,7 @@ window.addEventListener("pointerup",release);
 window.addEventListener("pointercancel",release);
 bar.addEventListener("focusin",reveal);
 theater.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")reveal();});
-theater.addEventListener("pointerleave",hide);
+theater.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hide();});
 document.addEventListener("keydown",e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;
   const k=e.key.toLowerCase();

@@ -79,7 +79,7 @@
   lyrics.onclick=()=>{setLyrics(!showLyrics);show()};
   $('mute').onclick=()=>{music.muted=!music.muted;if(!music.volume)music.volume=1};
   player.onpointermove=()=>{ if(!cover)show() };
-  player.onpointerleave=()=>{ if(!dragging)player.classList.remove('show') };
+  player.onpointerleave=e=>{ if(e.pointerType==='mouse'&&!dragging)player.classList.remove('show') };
   // A local link ending in #t=48.4 cues the first chorus without starting sound.
   const offset = Number(location.hash.match(/^#t=(\d+(?:\.\d+)?)$/)?.[1]);
   music.onloadedmetadata=()=>{

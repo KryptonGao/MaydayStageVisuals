@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:,">
+  <title>盛夏光年 · 五月天｜绿版舞台视讯</title>
+  <link rel="stylesheet" href="../player/controls.css">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; color: #fff; background: #000; font-family: var(--sv-font); }
+    #player {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      overflow: hidden; background: #000; user-select: none; -webkit-user-select: none;
+    }
+    #screen { position: relative; width: min(100vw, 177.777778vh); aspect-ratio: 16/9; }
+    #stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+    .cover #stage { cursor: pointer; }
+    #cover-art {
+      display:none; position:absolute; inset:0; pointer-events:none; color:#fffef2;
+      text-align:center; text-shadow:0 1px 9px #000; container-type:inline-size;
+    }
+    .cover #cover-art { display:block; }
+    #lettering {
+      width:53%; position:absolute; left:23.5%; top:32.5%;
+      filter:drop-shadow(0 3px 3px #091300bd) drop-shadow(0 1px 12px #001305b8);
+    }
+    #artist {
+      position:absolute; top:25.5%; width:100%; font-size:1.18cqw; line-height:1;
+      font-weight:650; letter-spacing:.64em; padding-left:.64em; transform:skew(-10deg);
+    }
+    #sv-player [data-sv-stage] #start.sv-launch { top:82%; }
+    #sv-player { --sv-accent:#c4f669; }
+    #sv-player [data-sv-stage] .sv-launch:is(:hover,:focus-visible) { background:#e4ff9a; }
+    #player:not(.cover) #start, #start:not(.sv-launch), #controls:not(.sv-controls) { display: none; }
+    #player:not(.cover, .paused, .visible) { cursor: none; }
+    #player:not(.paused, .visible) #controls { opacity: 0; visibility: hidden; pointer-events: none; }
+    #flash-status:not(:empty) {
+      position:absolute; left:50%; top:8%; transform:translateX(-50%); padding:.7em 1em;
+      border-radius:3em; color:white; background:#05070bad; font-size:var(--sv-size);
+      pointer-events:none;
+    }
+    #notice {
+      position: absolute; inset: auto 5% 35%; padding: .8em;
+      background: #05070bcc; font-size: clamp(13px, 1.2vw, 22px); text-align: center;
+    }
+  </style>
+  <script defer src="lyrics.js"></script>
+  <script defer src="envelopes.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="earth.js"></script>
+  <script defer src="feed.js"></script>
+  <script defer src="shaders.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="title.js"></script>
+  <script defer src="player.js"></script>
+  <!-- Reuse the shared #screen / #start / #play control layout. -->
+  <script defer src="../player/controls.js" data-player="cangjie"></script>
+</head>
+<body>
+  <main id="player" class="cover paused" aria-label="五月天《盛夏光年》舞台视讯">
+    <div id="screen">
+      <canvas id="stage" width="1920" height="1080" aria-hidden="true"></canvas>
+      <div id="cover-art" aria-hidden="true">
+        <div id="artist">MAYDAY</div>
+        <canvas id="lettering" width="2400" height="800"></canvas>
+      </div>
+      <div id="caption"></div>
+      <button id="start" title="播放（空格）">播放</button>
+      <div id="controls">
+        <input type="range" id="progress" min="0" max="162.676" step="0.01" value="0" aria-label="播放进度">
+        <button id="play"></button>
+        <button id="mute"></button>
+        <time id="elapsed">00:00</time>
+        <time id="duration">02:42</time>
+        <button id="lyrics" aria-pressed="true"></button>
+        <button id="full"></button>
+      </div>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+    <audio id="song" src="盛夏光年-舞台版.flac" preload="auto"></audio>
+  </main>
+</body>
+</html>

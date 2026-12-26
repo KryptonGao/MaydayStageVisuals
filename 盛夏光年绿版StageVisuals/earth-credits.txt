@@ -1,0 +1,13 @@
+Earth Day Map by Solar System Scope (INOVE)
+https://www.solarsystemscope.com/textures/
+Based on NASA imagery including Blue Marble.
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Original texture
+https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg
+
+This production uses the local map from 少年他的奇幻漂流StageVisuals.
+It is resized to 2048 × 1024 and encoded as a JPEG data URL in earth.js.
+The shader recolors the map and adds geographic grid lines, particles
+and atmospheric lighting to the rotating globe.
