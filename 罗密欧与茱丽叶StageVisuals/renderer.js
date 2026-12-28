@@ -13,11 +13,13 @@
   precision highp float;
   layout(location=0) in vec3 p;
   layout(location=1) in vec4 props;
+  uniform float invAspect;
+  uniform float perspective;
   out vec3 P;
   out vec4 a;
   void main(){
-    float w=1.-.19*p.z;
-    gl_Position=vec4(p.x*.5625,p.y,-.18*p.z,w);
+    float w=1.-perspective*p.z;
+    gl_Position=vec4(p.x*invAspect,p.y,-.18*p.z,w);
     P=p; a=props;
   }`;
   const surface = `#version 300 es
@@ -119,9 +121,9 @@
 
   const {sin,cos,sqrt}=Math, tau=Math.PI*2;
   const stride=7;
-  const maxVerts=150000;
   class Geometry {
-    constructor(){
+    constructor(maxVerts){
+      this.maxVerts=maxVerts;
       this.v=new Float32Array(maxVerts*stride);
       this.indices=new Uint32Array(maxVerts*6);
       this.path=new Float32Array(2048*5);
@@ -218,8 +220,10 @@
   }
 
   class Renderer extends Geometry {
-    constructor(canvas,background){
-      super();
+    constructor(canvas,background,wide=false){
+      super(wide?240000:150000);
+      this.wide=wide;
+      this.aspect=wide?8:16/9;
       this.canvas=canvas;
       let gl=this.gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',depth:false});
       if(!gl)throw new Error('请使用支持 WebGL 2 的浏览器，并开启图形加速。');
@@ -272,7 +276,7 @@
     }
     resize(width){
       const gl=this.gl;
-      const w=Math.max(320,Math.round(width/16)*16), h=w/16*9;
+      const w=Math.max(320,Math.round(width/16)*16), h=Math.round(w/this.aspect);
       if(this.w===w)return;
       this.w=this.canvas.width=w;this.h=this.canvas.height=h;
       if(this.msaa){
@@ -309,11 +313,12 @@
       gl.viewport(0,0,w,h);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.disable(gl.DEPTH_TEST);
-      this.bg(panels);gl.drawArrays(gl.TRIANGLES,0,3);
+      this.bg({...panels,aspect:this.aspect});gl.drawArrays(gl.TRIANGLES,0,3);
       if(this.n>0){
-        if(this.n>maxVerts)throw new Error('Too many vertices');
+        if(this.n>this.maxVerts)throw new Error('Too many vertices');
         gl.enable(gl.DEPTH_TEST);
-        this.material({time,light,cover,whiteGain,redGain,warmth});
+        // A shallow projection keeps the thorns on the far wings from shearing.
+        this.material({time,light,cover,whiteGain,redGain,warmth,invAspect:h/w,perspective:this.wide?.035:.19});
         gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,this.vbo);
         gl.bufferSubData(gl.ARRAY_BUFFER,0,this.v,0,this.n*stride);
         gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,this.indices,0,this.ix);

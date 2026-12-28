@@ -53,3 +53,32 @@ input[type=range]::-moz-range-thumb { background:var(--active); width:12px; heig
   #line { font-size:3.15cqw; }
 }
 @media (pointer:coarse) { #level { visibility:hidden; } }
+
+/* The shared player sizes its picture and control offsets for 16:9. */
+#sv-player.panorama, html.panorama {
+  --sv-width:min(100vw,800dvh);
+  --sv-band:calc((100dvh - var(--sv-width) / 8) / 2);
+}
+.panorama #stage { width:var(--sv-width); aspect-ratio:8; overflow:visible; }
+#sv-player.panorama #bar { bottom:0; }
+#sv-player.panorama .sv-corner { bottom:calc(-1 * var(--sv-band)); }
+#sv-player.panorama .sv-home { top:calc(100% - 100dvh + max(min(var(--sv-pad),7dvh),env(safe-area-inset-top))); }
+#sv-player.panorama #stage #line {
+  font-size:clamp(14px,1.25cqw,48px);
+  bottom:clamp(7.5%,var(--sv-caption-bottom, 0px) - var(--sv-band),min(72%,100% - 1.5em));
+}
+#sv-player.panorama #stage #title { top:80%; width:86%; transform:translateY(-50%); }
+.panorama h1 { font-size:2.1cqw; }
+.panorama .artist { font-size:max(.65cqw,9px); margin-top:.25cqw; }
+#sv-player.panorama #stage .sv-launch { top:80%; left:max(61%,50% + 96px); }
+
+/* Use the bars above and below the LED strip on ordinary preview displays. */
+@media (max-aspect-ratio:3/1) and (min-height:200px) {
+  #sv-player.panorama #stage #title { top:calc(-.42 * var(--sv-band)); width:100%; }
+  .panorama h1 { font-size:clamp(24px,min(4.06cqw,12dvh),96px); }
+  .panorama .artist { font-size:clamp(10px,1.13cqw,24px); margin-top:1.1cqw; }
+  #sv-player.panorama #stage .sv-launch { top:calc(100% + var(--sv-band) * .42); left:50%; }
+  #sv-player.panorama #stage #line { bottom:7.5%; }
+  #sv-player.panorama #bar { background:none; }
+  #sv-player.panorama #bar::before { display:none; }
+}

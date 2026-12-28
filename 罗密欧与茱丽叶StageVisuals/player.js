@@ -61,6 +61,12 @@ const $=id=>document.getElementById(id);
 const theater=$("theater"),stage=$("stage"),bar=$("bar"),song=$("song"),canvas=$("visual");
 const play=$("play"),seek=$("seek"),now=$("now"),total=$("total"),captions=$("lyrics");
 const volume=$("volume"),mute=$("mute"),full=$("full"),line=$("line"),message=$("message");
+const panorama=new URLSearchParams(location.search).get("screen")==="3840x480";
+if(panorama){
+  document.documentElement.classList.add("panorama");
+  document.title+=" · 3840 × 480";
+  canvas.setAttribute("aria-label","罗密欧与茱丽叶 · 8:1 舞台视讯");
+}
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 const limit=t=>Math.max(0,Math.min(duration,t));
 let show, raf=0, idle=0, duration=SONG_SYNC.duration;
@@ -72,12 +78,12 @@ const fail=error=>{
 };
 function fit(){
   const target=Math.min(innerWidth,innerHeight*16/9)*(devicePixelRatio||1);
-  show.resize(Math.min(2560,Math.max(960,target))*quality);
+  show.resize(panorama?3840:Math.min(2560,Math.max(960,target))*quality);
   requestFrame();
 }
 function startRenderer(){
   try{
-    show=new Concert(canvas);
+    show=new Concert(canvas,{wide:panorama});
     show.reducedFlashes=$("flash").getAttribute("aria-pressed")==="true";
     message.hidden=true;
     fit();
@@ -95,7 +101,7 @@ function draw(stamp){
     if(lastStamp && stamp-lastStamp>27 && stamp-lastStamp<230)slow++;
     else slow=Math.max(0,slow-.35);
     lastStamp=stamp;
-    if(slow>18&&show.g.w>1200){
+    if(!panorama&&slow>18&&show.g.w>1200){
       slow=0;quality*=.8;fit();
     }
     requestFrame();

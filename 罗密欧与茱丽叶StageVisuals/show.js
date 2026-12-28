@@ -18,6 +18,12 @@
     let scale=hero?1:breath+beatLift;
     if(early)scale*=1-.25*smooth((beat-92)*.19);
     const stems=hero||early?10:8;
+    let start=g.wide?-8.55:-2.55, stop=-start;
+    if(g.wide&&prologue){
+      const fold=smooth((t-15.10)/.36);
+      start=mix(mix(2.52,start,smooth((t-4.57)/.28)),-.31,fold);
+      stop=mix(mix(5.46,stop,smooth((t-4.62)/.23)),.31,fold);
+    }
     for(let i=0;i<stems;i++){
       const half=i%2,group=i>>1,sign=half?1:-1;
       let material=half===0?CHALK:CRIMSON;
@@ -29,8 +35,9 @@
       const drift=hero?0:sin(.64*move+i*.86);
       const phase=3.69*group+half*.66;
       const pass=((move*.52+i*.19)%3)*2-3;
-      g.stem(288,group<2?16:10,material,u=>{
-        const x=(u*2-1)*2.55;
+      g.stem(g.wide?640:288,group<2?16:10,material,u=>{
+        const worldX=g.wide?mix(start,stop,u):(u*2-1)*2.55;
+        const x=g.wide?worldX*(hero?.77:prologue?.171:.262):worldX;
         const flow=x-.18*speed;
         const turn=flow*5.03+phase+.86*sin(2.7*x+move*.83)+move*2.35;
         const w=x*(2.98+.28*open)+.32*sin(3.2*x+.18+move)+sign*.14;
@@ -45,15 +52,134 @@
         let z=mix(sign*.24*cos(w)+.14*sin(3.3*x),front+sign*(.21*cos(x*3.41+speed)+.12*sin(x*2.25-move)),open)+off*cos(turn)*1.45;
         let thick=rad*(1+.24*sin(x*3.3+speed+phase)+.1*cos(x*5.71-move+phase));
         let l=hero?1:(.88+.15*energy+.08*pulse+.042*snare);
-        if(hero){thick*=1.02+.22*cos(x*2.1);l*=1-.52*smooth((abs(x)-.92)*1.1);}
+        if(hero){thick*=1.02+.22*cos(x*2.1);l*=1-.52*smooth((abs(x)*(g.wide?.29:1)-.92)*1.1);}
         if(prologue&&!hero)l*=.12+.88*smooth((t-.04)*.87-abs(x)*.13);
         if(early&&material===CRIMSON)l*=1.12;
         if(!hero){
           thick*=1+.085*sin(34*x+phase+move*6.2)+.052*cos(87*x+move);
           y+=.0036*sin(88*x+move*7+phase);
         }
-        return [x,y,z,thick,l];
-      },(hero?[28,17,8,0,0]:[42,26,16,4,0])[group],i+1.48,group===0?1.16:1.44);
+        if(g.wide&&!hero){
+          // Gentle long waves with short, dense rough patches on live accents.
+          const patch=bump((x-pass)*1.86);
+          y*=early?.89:1.11;
+          const ripple=sin(worldX*41+move*7+phase+1.1*sin(worldX*15+move*4));
+          y+=patch*(.012+.036*snare)*(ripple+.42*sin(worldX*92+phase));
+          if(prologue)l*=smooth(min(worldX-start,stop-worldX)*3.5);
+          if(early&&group===0&&half)thick*=1.17;
+        }
+        return [worldX,y,z,thick,l];
+      },(hero?[28,17,8,0,0]:[42,26,16,4,0])[group]*(g.wide?(hero?3:2):1),i+1.48,group===0?1.16:1.44);
+    }
+  }
+
+  // The filmed opening unwinds from a knot on the right. At the first vocal
+  // entrance the same strands reach the left edge, then gather at centre.
+  function opening(g,time,a,frame,reduced,opts){
+    const {panels}=opts;
+    if(time<4.49){
+      opts.fade=smooth((time-1.55)/.52);
+      opts.whiteGain=.66+.22*sin(2.4*time)+.13*sin(15.6*time);
+      opts.warmth=.02;
+      for(let i=0;i<7;i++){
+        const phase=i*1.23+time*3.2;
+        g.stem(280,10,CHALK,u=>{
+          const h=(u-.5)*1.72;
+          const x=4+1.46*sin(22*h+phase+.7*sin(13*h+time*4))+.35*cos(33*h+phase*.5);
+          return [x,h+.032*sin(29*h+phase),.21*sin(11*h+phase),i<2?.023:.011,.94];
+        },14,1.52+i,.84);
+      }
+    }else if(time<15.46){
+      duet(g,time,a,false,true,false);
+    }else if(time<17.7){
+      const straight=smooth((time-17.54)/.09);
+      const rise=.31+.69*smooth((time-15.44)/.45);
+      for(let i=0;i<6;i++){
+        const sign=i%2?1:-1, bundle=i>>1;
+        g.stem(200,12,CHALK,u=>{
+          const y=u*2.32*rise-1.16;
+          const arc=.24*sign*sin(y*2.25-time*3.16)+.081*sin(y*4.84-time*1.75+i*.77);
+          const x=mix(arc+.043*bundle*cos(y*5.7+i+time*4),(i-2.5)*.044,straight);
+          return [x,y,.16*sign*cos(y*2.25-time*3.16),mix(.044/(1+bundle),.008,straight),.93];
+        },straight>.8?0:18,i+6,.85);
+      }
+    }else{
+      // At 30 Hz, 0 is dark, 1 dim and 2 full. The studio downbeat cuts
+      // this short hold to the wall. Reduced mode holds a steady red bar.
+      const flicker='210020002100210222012220200122';
+      const gain=reduced?.68:[0,.43,1][Number(flicker[frame-531]||0)];
+      Object.assign(panels,{code:3,width:.037,count:1,height:gain?1:0,accent:0});
+      if(time>=18.24){
+        spiral(g,1,a.beat-32,a);
+        opts.redGain*=.12*smooth((time-18.24)*2.9);
+      }
+      opts.fade=gain||.14;
+    }
+  }
+
+  // Bursts originate on the centre LED. At the edges the rings have already
+  // grown several screen heights, so only the curved sides are visible.
+  function wideRings(g,b){
+    if(b<0||b>2.25)return;
+    for(const [i,start] of [0,.22,.46,.73,1.02,1.36,1.62].entries()){
+      const age=b-start;
+      if(age<0||age>.61)continue;
+      const r=.045+age*(14.8+1.9*sin(i*2.7));
+      const gain=min(1,age*30,(.61-age)*9);
+      for(let j=0;j<3;j++){
+        g.stem(208,8,NEON,u=>{
+          const angle=tau*u, w=angle*8+i*2.1+j*1.25;
+          const radius=r*(1+j*.026)+min(1,r)*(.041*sin(w)+.033*cos(w*2+b*5));
+          const size=(j===0?.031:.015)*(1+r*.095);
+          return [radius*cos(angle),radius*sin(angle),-.38+.16*cos(w),size,gain];
+        },20,7+i+j,.95);
+      }
+    }
+  }
+
+  // Fixed pulse positions on the panoramic wall. A moving light reveals the
+  // traces in opposite directions, while both centre beats stay in register.
+  const sweep=[[0,-.28],[.6,0],[4.8,1.25],[7,-.28],[10.8,1],[14.2,-.2],
+    [15.5,-.2],[17.2,.88],[20,-.18],[23.7,-.2],[25.6,1],[27.8,-.25],
+    [30.6,1.13],[33.4,0],[36.2,1.2],[39.8,1.14],[43,0],[45.8,1],
+    [48.6,-.25],[50,-.22],[54,1.24],[58.2,-.24],[62,1.15],[64,1.4]];
+  function wallPulse(g,b,a,lights){
+    let k=1;
+    while(k<sweep.length-1&&b>sweep[k][0])k++;
+    const [t0,x0]=sweep[k-1], [t1,x1]=sweep[k];
+    const cursor=mix(x0,x1,clamp((b-t0)/(t1-t0)));
+    const swell=.92+.06*sin(1.59*b)+.055*a.kick+.045*a.pulse;
+    for(let i=0;i<8;i++){
+      const red=i<3, j=red?i:i-3, echo=j===4;
+      const gain=red?lights.redGain:lights.whiteGain;
+      if(gain<.018)continue;
+      g.stem(1200,10,red?NEON:CHALK,u=>{
+        const x=(u-.5)*16.5;
+        const q=x/16+.5+.0024*j*sin(31*u+b*1.8+j*1.94);
+        const pulse=(c,w)=>{
+          const v=(q-c)/w;
+          return -sin(3.48*v)*bump(v*1.72)*1.55;
+        };
+        let wave;
+        if(red){
+          wave=.28*pulse(.106,.028)-.86*pulse(.508,.057)+.36*pulse(.561,.023)
+              +.32*pulse(.831,.027)+.11*pulse(.852,.017);
+        }else{
+          wave=.34*pulse(.164,.031)-.8*pulse(.276,.05)+.91*pulse(.49,.06)
+              +.41*pulse(.554,.024)+.66*pulse(.78,.037)+.31*pulse(.837,.025);
+        }
+        const d=q-cursor;
+        const scan=1-smooth((abs(d)-.19)/.22);
+        let strength=red?.81+.17*cos(q*6.2-b*1.25):(.025+.975*scan);
+        const curl=41*q+b*2.28+j*2.09;
+        let y=wave*swell*(1+.064*sin(curl))+.011*j*cos(curl);
+        if(echo){
+          y=.45*wave-.47+.015*cos(curl);
+          strength*=.5*bump((d+.23)*5);
+        }
+        const width=(red?.023:.014)*(j===0?1:.54)*(1+.48*abs(wave))*min(1,gain*3);
+        return [x,y,(red?-.17:.13)+.046*cos(curl),width*min(1,strength*3),strength];
+      },j<2?48:0,i*1.73+16,1.15);
     }
   }
 
@@ -72,6 +198,7 @@
   }
 
   function rings(g,b,factor=1){
+    if(g.wide)return wideRings(g,b);
     if(b<0||b>3.3)return;
     for(let i=0;i<4;i++){
       const t=b-i*.325;
@@ -104,7 +231,7 @@
       if(!ink&&detail===2)material=shot===12&&arm===0?CHALK:CRIMSON;
       let thick=[.091,.032,.012][detail]*(1+.34*sin(arm*3.81+.94));
       if(ink)thick*=.59;
-      g.stem(247,detail===0?16:10,material,u=>{
+      g.stem(g.wide?366:247,detail===0?16:10,material,u=>{
         let log=-3.75+u*5.22;
         let r=exp(log);
         let spiral=log*(1.56+.12*sin(t*.213+phase))-.81*r/(.86+r);
@@ -117,9 +244,18 @@
         let swell=ink?0:.072*bump((log+.93)*.91);
         let radius=(.023+swell+r*.9)*thick*(1+.25*sin(log*2+t*.83+i)+.15*cos(curl));
         let x=dist*cos(angle)*(ink?1.06:1.25), y=dist*sin(angle)*tilt;
+        if(g.wide){
+          // Keep a single eye in the centre. The outside arms reach the
+          // wings in long, shallow arcs without widening their cross section.
+          const reach=smooth((r-.48)/2.8);
+          x*=ink?2.42:1.49+.98*reach;
+          y*=ink?1.23:1-.32*reach;
+          radius*=(1.22-.45*reach)*(1-smooth((u-.93)/.07));
+          if(ink)radius*=.75;
+        }
         if(ink){
           x+=.14*sin(3.13*y+b*.73)*dist;
-          y+=.17*sin(3.1*x-b*.9)*dist;
+          y+=.17*sin((g.wide?1.3:3.1)*x-b*.9)*dist;
         }
         return [cx+x*zoom,cy+y*zoom,depth,radius*zoom,detail===2?1.02:1.08];
       },detail===0?36:detail===1?16:0,2.32+i,detail===0?.88:1.02);
@@ -129,6 +265,7 @@
   // Two superposed, travelling traces. The narrow secondary crest is offset
   // from the first, so that the two colours can slip in and out of phase.
   function pulseLine(g,b,a,lights){
+    if(g.wide)return wallPulse(g,b,a,lights);
     for(let i=0;i<7;i++){
       let red=i<3,j=red?i:i-3;
       const gain=red?lights.redGain:lights.whiteGain;
@@ -163,11 +300,11 @@
   function cuts(g,b){
     if(b<3.6||b>29.8)return;
     for(let i=0;i<5;i++){
-      let x0=sin(i*2.81+b*.33)*1.93, slope=.64*sin(i*3.87+b*.417);
+      let x0=sin(i*2.81+b*.33)*(g.wide?7.56:1.93), slope=(g.wide?1.51:.64)*sin(i*3.87+b*.417);
       if(b>16 && i<2)continue;
       g.stem(14,10,NEON,u=>{
         let y=(u-.5)*3;
-        return [x0+y*slope,y,-1.28,.034+.018*sin(b+.99*i),1.12];
+        return [x0+y*slope,y,-1.28,(.034+.018*sin(b+.99*i))*(g.wide?1.53:1),1.12];
       });
     }
   }
@@ -175,11 +312,11 @@
   function coda(g,b,a){
     const converge=smooth((b-21.35)/2.65);
     const release=smooth((b-24.3)/5.1);
-    const xList=[-1.224,-.809,0,.809,1.224];
+    const xList=g.wide?[-4.65,-3.05,0,3.05,4.65]:[-1.224,-.809,0,.809,1.224];
     const live=.51+.32*a.energy+.38*a.snare+.16*a.pulse;
     for(let i=0;i<5;i++){
       let home=xList[i], r=1-converge, sign=home<0?-1:1;
-      if(r<.001&&i!==2)continue;
+      if(!g.wide&&r<.001&&i!==2)continue;
       for(let j=0;j<4;j++){
         g.stem(228,12,NEON,u=>{
           const y=(u-.5)*3.47;
@@ -187,6 +324,13 @@
           const wave=sin(p)*.71+sin(p*3.94+b)*.27+.38*cos(p*7.51+b*4.2);
           const coarse=sin(p*.94+j*1.62)+.44*cos(p*6+b*3.2);
           let width=(.056*wave+.036*coarse)*live;
+          if(g.wide){
+            const delay=(1-y)*.39+j*.14;
+            const pull=smooth((b-21.38-delay)/1.82);
+            const x=home*(1-pull)+width*1.85+.042*sin(p*10+j+b*2);
+            const size=(.03-.0038*j)*(i===2?1:1-pull);
+            return [x*(1-.95*release),y,.11*cos(p+j),size*(1-.86*release),1];
+          }
           let x=home*r+width;
           if(i!==2){
             x+=sign*(.485*abs(home)+.036*j)*sin(y*(4+7*converge)+PI*.5)*sin(converge*PI);
@@ -292,8 +436,8 @@
     return {whiteGain,redGain,warmth};
   }
   window.Concert=class{
-    constructor(canvas){
-      this.g=new window.ThornRenderer(canvas,window.wallShader);
+    constructor(canvas,{wide=false}={}){
+      this.g=new window.ThornRenderer(canvas,window.wallShader,wide);
       this.reducedFlashes=false;
     }
     resize(w){this.g.resize(w);}
@@ -311,7 +455,7 @@
       const {kick,snare,pulse}=live;
       const impact=.49*kick+.32*snare+.40*pulse;
       const lights=exposure(beat,lightFrame,cover);
-      const panels={...window.wallCues(shot,b,live),time,b,impact,air:.18,warmth:.56,cover:+cover,tail:0};
+      const panels={...window.wallCues(shot,b,live,g.wide),time,b,impact,air:.18,warmth:.56,cover:+cover,tail:0};
       if(this.reducedFlashes&&!cover){
         // Smooth short dips without bringing back a trace that's been cut.
         for(const key of ["whiteGain","redGain","warmth"]) lights[key]=0;
@@ -327,6 +471,10 @@
         duet(g,0,a,true,false,false);
         panels.air=.62;panels.warmth=.92;
         opts.glow=.28;
+      }else if(g.wide&&beat<32){
+        panels.warmth=.07;panels.air=.055;
+        opts.glow=.31+.14*opts.whiteGain;
+        opening(g,time,a,lightFrame,this.reducedFlashes,opts);
       }else if(beat<32){
         panels.warmth=.07;panels.air=.21;
         if(beat<24.8)duet(g,time,a,false,true,false);
@@ -339,15 +487,23 @@
         opts.glow=.31+.14*opts.whiteGain;
       }else if(shot===2||shot===3){
         duet(g,time,a,false,false,true);
-        rings(g,beat-93.1);
+        rings(g,beat-(g.wide?93.26:93.1));
         opts.glow=.32;
         if(beat>126.82){
-          Object.assign(panels,{code:9,width:.78,height:.33,count:10,accent:.75});
+          if(g.wide){
+            const close=smooth((beat-126.82)/1.18);
+            Object.assign(panels,{code:3,width:1-.94*close,height:.32,count:1,accent:.02});
+          }else Object.assign(panels,{code:9,width:.78,height:.33,count:10,accent:.75});
           opts.light=1-smooth((beat-126.82)*2.5);
         }
       }else if(shot===5||shot===6){
-        pulseLine(g,a.beat-160,a,lights);
-        rings(g,beat-189.3);
+        if(g.wide&&beat>=221.9){
+          const p=smooth((beat-221.9)/1.94);
+          Object.assign(panels,{code:3,count:1,height:.025+.19*p,width:1-.91*p,accent:0});
+        }else{
+          pulseLine(g,a.beat-160,a,lights);
+          rings(g,beat-(g.wide?189.72:189.3));
+        }
         panels.warmth=.91;panels.air=.12;
         opts.glow=.74;
       }else if(shot===9||shot===10){
