@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 422">
+  <title>五月天 · 任意门</title>
+  <defs>
+    <linearGradient id="foil" x1=".25" y1="0" x2=".4" y2="1">
+      <stop stop-color="#ffe3ac"/>
+      <stop offset=".26" stop-color="#fffce5"/>
+      <stop offset=".49" stop-color="#ffeca7"/>
+      <stop offset=".7" stop-color="#ffcc79"/>
+      <stop offset=".9" stop-color="#fff1bb"/>
+      <stop offset="1" stop-color="#efad57"/>
+    </linearGradient>
+    <radialGradient id="shine">
+      <stop stop-color="#fffacc"/>
+      <stop offset=".12" stop-color="#ffdc91" stop-opacity=".96"/>
+      <stop offset=".42" stop-color="#ff9133" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#f76a22" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="46" fill="url(#shine)"/>
+      <path d="M-49 0C-5 -2 -3 -2 0 -40Q3 -2 49 0Q3 1 0 40Q-2 2 -49 0" fill="#ffffdb"/>
+    </g>
+    <g id="type" fill-rule="evenodd">
+      <!-- 任 -->
+      <path d="M35 256Q95 183 109 100L153 114L139 121Q122 159 107 182L122 187L113 193L112 342Q103 351 82 354L85 215Q64 239 37 259ZM124 179Q234 146 277 104L315 128Q263 146 232 154L247 160L239 165V223H294L318 196L356 229L238 230L238 319L281 318L306 290L343 325Q244 324 138 330L129 320L207 319L208 230L103 233L96 224L208 223L208 159Q177 169 124 182Z"/>
+      <!-- 意 -->
+      <path d="M464 93Q523 97 514 123Q505 140 488 131Q483 110 464 93Z
+      M383 135H571L590 112L624 141H536L564 151L551 155L524 183H600L622 157L662 189Q538 187 346 191L337 181L444 183Q426 172 419 143L392 145Z M434 142Q489 160 460 183L513 183Q524 159 526 141Z
+      M405 195L440 206H551L565 191L600 211L588 218L589 267L558 274V262H436V268L405 275Z M436 212V230H558V212Z M436 236V256H558V236Z
+      M398 281Q407 326 383 339Q361 347 361 327Q362 319 373 313Q388 304 398 281Z
+      M423 275L466 282L454 290V315Q454 326 469 326L528 326Q552 325 559 282Q562 318 572 324Q585 339 554 346Q513 352 462 349Q422 349 423 324Z
+      M471 269Q519 271 522 293Q523 312 502 309Q496 308 491 292Q484 279 471 269Z M578 274Q639 287 640 315Q637 339 612 328Q601 292 578 274Z"/>
+      <!-- 门 -->
+      <path d="M694 149L739 163L727 170L726 344Q714 352 693 354Q698 239 694 149Z M716 96Q789 108 785 137Q777 160 753 148Q745 122 716 96Z M800 131L893 130L910 109L952 135L936 147L936 318Q936 351 893 355Q891 331 854 323L854 320Q903 326 903 313V137L809 141Z"/>
+    </g>
+  </defs>
+  <g fill="#ffe7b1">
+    <text x="509" y="50" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="31" letter-spacing="17">MAYDAY</text>
+    <path d="M151 40L334 38L344 40L334 42ZM849 40L666 38L656 40L666 42Z"/>
+    <path d="M361 32L366 40L361 48L356 40ZM639 32L644 40L639 48L634 40Z"/>
+  </g>
+  <use xlink:href="#type" fill="#7f341b" transform="translate(1 4)" stroke="#803b19" stroke-width="3"/>
+  <use xlink:href="#type" fill="url(#foil)" stroke="#fff4bd" stroke-width="1"/>
+  <g transform="translate(814 249)">
+    <circle r="79" fill="none" stroke="#ffd786" stroke-width=".9" stroke-dasharray="1 5.2"/>
+    <circle r="68" fill="none" stroke="#ffeb9a" stroke-width="1"/>
+    <path d="M0 -84L7 -9L49 0L7 9L0 84L-7 9L-49 0L-7 -9Z" fill="url(#foil)"/>
+    <path d="M-26 -33L26 33M-26 33L26 -33" stroke="#ffde82" stroke-width="2"/>
+    <use xlink:href="#spark"/>
+  </g>
+  <use xlink:href="#spark" transform="translate(239 224) scale(1.15)"/>
+  <use xlink:href="#spark" transform="translate(549 185) scale(.58)"/>
+  <use xlink:href="#spark" transform="translate(910 132) scale(.7)"/>
+</svg>

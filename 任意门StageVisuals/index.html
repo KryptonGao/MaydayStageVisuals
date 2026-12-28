@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>任意门 · 五月天｜舞台视讯</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e0c12'/%3E%3Cpath d='M16 1Q17 15 30 16Q17 17 16 31Q15 17 2 16Q15 15 16 1' fill='%23ffda8f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../player/controls.css">
+  <style>
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+    body { margin:0; background:#000; color:white; font-family:var(--sv-font) }
+    #player {
+      position:fixed; inset:0; display:grid; place-items:center; overflow:hidden;
+      background:black; user-select:none; -webkit-user-select:none;
+    }
+    #screen { position:relative; width:min(100vw,177.777778vh); aspect-ratio:16/9 }
+    #stage { position:absolute; inset:0; width:100%; height:100%; touch-action:manipulation }
+    .cover #stage { cursor:pointer }
+    #title { display:none; position:absolute; inset:0; pointer-events:none; container-type:inline-size }
+    .cover #title { display:block }
+    #lettering {
+      position:absolute; left:26%; width:48%; top:40%; transform:translateY(-50%);
+      filter:drop-shadow(0 .22cqw .15cqw #230801ce) drop-shadow(0 0 1.05cqw #eb732054);
+    }
+    #sv-player { --sv-accent:#ffbf73 }
+    #sv-player [data-sv-stage] #start.sv-launch { top:78.5%; background:#fff8e9; color:#311708; box-shadow:0 .3em 1.7em #200704cc }
+    #sv-player [data-sv-stage] #start.sv-launch:is(:hover,:focus-visible) { background:#ffda96 }
+    #player:not(.cover) #start, #start:not(.sv-launch), #controls:not(.sv-controls) { display:none }
+    #player:not(.cover,.paused,.visible) { cursor:none }
+    #player:not(.paused,.visible) #controls { opacity:0; visibility:hidden; pointer-events:none }
+    #status:not(:empty), #notice {
+      position:absolute; left:50%; transform:translateX(-50%); padding:.65em 1.2em;
+      border-radius:1.6em; color:#fff; background:#080608cb; font-size:var(--sv-size);
+      text-align:center; pointer-events:none; z-index:5;
+    }
+    #status { top:8% }
+    #notice { bottom:18%; width:max-content; max-width:85% }
+    /* The two sets of credits share the side wings of the miniature stage. */
+    #credits {
+      position:absolute; inset:0; pointer-events:none; text-align:center;
+      container-type:inline-size; color:#ffdbb2;
+      font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+      text-shadow:0 0 .44cqw #dc4a2366, 0 .07cqw .24cqw #160711;
+    }
+    #presentation, #band { position:absolute; inset:0; opacity:0 }
+    #presentation > div, #band > div {
+      position:absolute; top:43%; transform:translate(-50%,-50%);
+      display:grid; justify-items:center; line-height:1.2; gap:.32cqw;
+      white-space:nowrap;
+    }
+    #presentation > div:first-child { left:13% }
+    #presentation > div:last-child { left:87% }
+    #presentation b, #presentation span { font-weight:500; font-size:2.20cqw }
+    #presentation > div:last-child span { font-size:1.67cqw }
+    #band > div:nth-child(1) { left:4.95% }
+    #band > div:nth-child(2) { left:11.85% }
+    #band > div:nth-child(3) { left:18.75% }
+    #band > div:nth-child(4) { left:83.85% }
+    #band > div:nth-child(5) { left:92.9% }
+    #band span { font-weight:400; font-size:1.25cqw }
+    #band b { font-size:2.14cqw; font-weight:500 }
+    #player.finished #title { display:none }
+    #sv-player #player.finished #screen #start.sv-launch { top:89.3% }
+    @media(max-width:640px) {
+      #sv-player #player.finished #screen #start.sv-launch { height:26px; font-size:11px }
+    }
+  </style>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="art/plates.js"></script>
+  <script defer src="rhythm.js"></script>
+  <script defer src="lyrics.js"></script>
+  <script defer src="atmosphere.js"></script>
+  <script defer src="architecture.js"></script>
+  <script defer src="palm.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="clock.js"></script>
+  <script defer src="kids.js"></script>
+  <script defer src="ribbons.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="../player/controls.js" data-player="cangjie"></script>
+</head>
+<body>
+  <main id="player" class="cover paused" aria-label="五月天《任意门》舞台视讯">
+    <div id="screen">
+      <canvas id="stage" width="1920" height="1080" aria-hidden="true"></canvas>
+      <div id="title">
+        <img id="lettering" src="title.svg" alt="任意门 · 五月天">
+      </div>
+      <div id="credits" hidden>
+        <div id="presentation">
+          <div><b>相信音乐</b><span>呈现</span></div>
+          <div><b>必应创造</b><span>制作</span></div>
+        </div>
+        <div id="band">
+          <div><span>主唱</span><b>阿信</b></div>
+          <div><span>吉他</span><b>怪兽</b></div>
+          <div><span>吉他</span><b>石头</b></div>
+          <div><span>贝斯</span><b>玛莎</b></div>
+          <div><span>鼓</span><b>冠佑</b></div>
+        </div>
+      </div>
+      <div id="caption"></div>
+      <button id="start" title="播放（空格）">播放</button>
+      <div id="controls">
+        <input type="range" id="progress" min="0" max="266.835" step=".01" value="0" aria-label="播放进度">
+        <button id="play"></button>
+        <button id="mute"></button>
+        <time id="elapsed">00:00</time>
+        <time id="duration">04:26</time>
+        <button id="lyrics" aria-pressed="true"></button>
+        <button id="full"></button>
+      </div>
+      <div id="status" role="status"></div>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+    <audio id="song" src="任意门.mp3" preload="auto"></audio>
+  </main>
+</body>
+</html>
