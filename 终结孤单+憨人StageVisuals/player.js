@@ -1,0 +1,193 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const player = $('player'), song = $('song'), progress = $('progress');
+  song.volume=.8;
+  const clock = t => [Math.floor(t / 60), Math.floor(t % 60)]
+    .map(n => String(n).padStart(2, '0')).join(':');
+  let cover = true, dragging = false, resume = false;
+  let idleTimer, clickTimer, animation, lastSecond = -1;
+
+  let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let statusTimer;
+  function reduceFlash() {
+    reduced = !reduced;
+    $('status').textContent = reduced ? '已减弱闪光' : '已恢复闪光';
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => $('status').textContent = '', 1500);
+    schedule();
+  }
+
+  function notice(message) {
+    $('notice').textContent = message;
+    $('notice').hidden = !message;
+  }
+  function controls() {
+    clearTimeout(idleTimer);
+    if (cover) return;
+    player.classList.add('visible');
+    idleTimer = setTimeout(() => {
+      if (!dragging && !$('controls').matches(':active')) {
+        player.classList.remove('visible');
+      }
+    }, 2100);
+  }
+  function setCover(value) {
+    cover = value;
+    player.classList.toggle('cover', value);
+    player.classList.remove('visible');
+    if (cover) { player.classList.add('paused'); }
+  }
+  function schedule() {
+    if (!animation) animation = requestAnimationFrame(draw);
+  }
+  function draw() {
+    animation = 0;
+    const t = dragging ? +progress.value : song.currentTime;
+    try {
+      window.stageVisuals.render(cover ? -1 : t, reduced);
+    } catch (error) {
+      console.error(error);
+      song.pause();
+      notice('画面加载失败，请使用支持 WebGL 2 的浏览器并开启硬件加速。');
+      return;
+    }
+    if (cover) return;
+    if (!dragging) progress.value = t;
+    progress.style.setProperty('--p', (100 * t / progress.max) + '%');
+    if (lastSecond !== Math.floor(t)) {
+      lastSecond = Math.floor(t);
+      $('elapsed').textContent = clock(t);
+      progress.setAttribute('aria-valuetext', clock(t));
+    }
+    if(!song.paused&&!dragging)window.stageVisuals.playing(performance.now());
+    if (!song.paused && !song.ended && !document.hidden) schedule();
+  }
+  function metadata() {
+    if (Number.isFinite(song.duration)) progress.max = song.duration;
+  }
+  async function toggle() {
+    if (dragging) return;
+    if (!song.paused) return song.pause();
+    try {
+      if (song.ended) song.currentTime = 0;
+      await song.play();
+      notice('');
+    } catch (error) {
+      // An embedded queue can request autoplay before the browser grants it.
+      // Keep the cover's play button available for the first user gesture.
+      if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
+        notice('无法播放，请确认「live.m4a」与网页在同一目录。');
+      }
+    }
+  }
+  function seek(t) {
+    if (cover) setCover(false);
+    song.currentTime = Math.max(0, Math.min(+progress.max, t));
+    controls();
+    schedule();
+  }
+  song.addEventListener('loadedmetadata', metadata);
+  song.addEventListener('play', () => {
+    player.classList.remove('paused');
+    if (cover) setCover(false);
+    else controls();
+    schedule();
+  });
+  song.addEventListener('seeking', () => {
+    if(cover&&song.currentTime>0&&!song.ended)setCover(false);
+    schedule();
+  });
+  song.addEventListener('pause', () => {
+    player.classList.add('paused');
+    schedule();
+  });
+  song.addEventListener('seeked', () => {
+    if (cover && song.currentTime > 0 && !song.ended) setCover(false);
+    schedule();
+  });
+  song.addEventListener('ended', () => {
+    setCover(true);
+    schedule();
+  });
+  song.addEventListener('error', () => notice('无法读取同目录的「live.m4a」。'));
+
+  // Preview the dragged frame without decoding a fresh audio position on every move.
+  progress.addEventListener('pointerdown', () => {
+    dragging = true;
+    resume = !song.paused;
+    song.pause();
+  });
+  progress.addEventListener('input', () => dragging ? schedule() : seek(+progress.value));
+  function commit() {
+    if (!dragging) return;
+    dragging = false;
+    seek(+progress.value);
+    if (resume) toggle();
+  }
+  window.addEventListener('pointerup', commit);
+  window.addEventListener('pointercancel', commit);
+  progress.addEventListener('change', commit);
+
+  $('start').onclick = $('play').onclick = toggle;
+  $('mute').onclick = () => {
+    if (song.volume === 0) { song.volume = .7; song.muted = false; }
+    else song.muted = !song.muted;
+    controls();
+  };
+  $('full').onclick = async () => {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        await (player.requestFullscreen || player.webkitRequestFullscreen).call(player);
+      }
+    } catch {
+      notice('当前浏览器不支持网页全屏。');
+      setTimeout(() => notice(''), 2200);
+    }
+  };
+  $('stage').onclick = event => {
+    if (cover) return toggle();
+    if (event.pointerType === 'touch' && !song.paused) return controls();
+    if (event.detail < 2) clickTimer = setTimeout(toggle, 220);
+  };
+  $('stage').ondblclick = () => {
+    clearTimeout(clickTimer);
+    $('full').click();
+  };
+  for (const type of ['pointermove', 'pointerdown', 'pointerup', 'focusin']) {
+    player.addEventListener(type, controls);
+  }
+  // Keep Space available for transport after a pointer click. Leave keyboard focus intact.
+  player.addEventListener('click', event => {
+    if (event.detail > 0) event.target.closest('button')?.blur();
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.code==='Enter' && event.target.closest('button, a')) return;
+    switch (event.code) {
+      case 'Enter': case 'Space': case 'KeyK': if (!event.repeat) toggle(); break;
+      case 'KeyR': if (!event.repeat) reduceFlash(); break;
+      case 'KeyF': if (!event.repeat) $('full').click(); break;
+      case 'Digit1': seek(0); break;
+      case 'Digit2': seek(104.84); break;
+      case 'Digit3': seek(145.29); break;
+      case 'KeyM': if (!event.repeat) $('mute').click(); break;
+      case 'ArrowRight': seek(song.currentTime + 5); break;
+      case 'ArrowLeft': seek(song.currentTime - 5); break;
+      case 'Home': seek(0); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  $('stage').addEventListener('webglcontextrestored',schedule);
+  metadata();
+  if (window.stageVisuals) schedule();
+  else {
+    $('start').disabled = true;
+    notice('请用支持 WebGL 2 的浏览器打开，并开启硬件加速。');
+  }
+})();

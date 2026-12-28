@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>终结孤单 + 憨人 · 五月天｜舞台视讯</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../player/controls.css">
+  <style>
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+    body { margin:0; background:#000; color:#fff; font-family:var(--sv-font) }
+    #player { position:fixed; inset:0; display:grid; place-items:center; overflow:hidden;
+      background:black; user-select:none; -webkit-user-select:none }
+    #screen { position:relative; width:min(100vw,177.777778vh); aspect-ratio:16/9 }
+    #stage, #artwork { position:absolute; inset:0; width:100%; height:100% }
+    #stage { touch-action:manipulation }
+    #artwork { display:none; pointer-events:none;
+      background:radial-gradient(ellipse at 50% 48%,#87031744 2%,transparent 70%),
+        linear-gradient(transparent 75%,#40032058) }
+    #artwork img { width:100%; height:100%; filter:drop-shadow(0 8px 14px #6e021f42) }
+    .cover #artwork { display:block }
+    .cover #stage { cursor:pointer }
+    #sv-player { --sv-accent:#ff724d }
+    #sv-player [data-sv-stage] #start.sv-launch { top:81%; background:#fff9f0; color:#310d0d }
+    #sv-player [data-sv-stage] #start.sv-launch:is(:hover,:focus-visible) { background:#ffe5bd }
+    #player:not(.cover) #start, #start:not(.sv-launch), #controls:not(.sv-controls) { display:none }
+    #player:not(.cover,.paused,.visible) { cursor:none }
+    #player:not(.paused,.visible) #controls { opacity:0; visibility:hidden; pointer-events:none }
+    #status:not(:empty),#notice {
+      position:absolute; left:50%; transform:translateX(-50%); padding:.65em 1.2em;
+      border-radius:1.6em; color:#fff; background:#140404d6; font-size:var(--sv-size);
+      text-align:center; pointer-events:none; z-index:5; width:max-content; max-width:86%
+    }
+    #status { top:8% }
+    #notice { bottom:12% }
+  </style>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="art/billboard.js"></script>
+  <script defer src="dynamics.js"></script>
+  <script defer src="stage-type.js"></script>
+  <script defer src="stage-kit.js"></script>
+  <script defer src="tunnels.js"></script>
+  <script defer src="garage.js"></script>
+  <script defer src="room.js"></script>
+  <script defer src="cell.js"></script>
+  <script defer src="city.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="../player/controls.js" data-player="cangjie"></script>
+</head>
+<body>
+  <main id="player" class="cover paused" aria-label="五月天《终结孤单 + 憨人》舞台视讯">
+    <div id="screen">
+      <canvas id="stage" width="1920" height="1080" aria-hidden="true"></canvas>
+      <div id="artwork"><img alt="五月天 · 终结孤单 + 憨人" src="art/lettering.svg"></div>
+      <button id="start" title="播放（空格）">播放</button>
+      <div id="controls">
+        <input type="range" id="progress" min="0" max="178.775625" step=".001" value="0" aria-label="播放进度">
+        <button id="play"></button>
+        <button id="mute"></button>
+        <time id="elapsed">00:00</time>
+        <time id="duration">02:58</time>
+        <button id="full"></button>
+      </div>
+      <div id="status" role="status"></div>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+    <audio id="song" src="live.m4a" preload="auto"></audio>
+  </main>
+</body>
+</html>
