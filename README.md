@@ -1,6 +1,6 @@
 # 五月天舞台视觉 · Mayday Stage Visuals
 
-收录 8 首单曲、3 套组曲、5525 演唱会开场和电影预告，共 13 部作品。播放器以本地音轨为时钟，用 WebGL 和 Canvas 实时绘制舞台画面。拖动进度条，可以直接查看某一拍的灯光、镜头和字幕。
+收录 12 首单曲、4 套组曲、5525 演唱会开场和电影预告，共 18 部作品。播放器以本地音轨为时钟，用 WebGL 和 Canvas 实时绘制舞台画面。拖动进度条，可以直接查看某一拍的灯光、镜头和字幕。
 
 ## 开始观看
 
@@ -31,10 +31,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | 预览 | 作品 | 时长 | 舞台画面 | 制作资料 |
 | --- | --- | ---: | --- | --- |
 | <img src="gallery/covers/oaoa.webp" width="132" alt=""> | [5525 开场 + OAOA](./OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html) | 06:36 | 从机库滑向跑道，起飞后掠过城市上空 | [分镜](./OAOASatgeVisulas/README.md) · [导出](./OAOASatgeVisulas/tools/export/README.md) |
+| <img src="gallery/covers/ren-yi-men.webp" width="132" alt=""> | [任意门](./任意门StageVisuals/index.html) | 04:26 | 盒子在不同场景间翻转，片尾红门打开，露出排练室 | [制作说明](./任意门StageVisuals/README.md) · [导出](./任意门StageVisuals/tools/export/README.md) |
+| <img src="gallery/covers/ni-shi-wei-yi.webp" width="132" alt=""> | [你是唯一](./你是唯一StageVisuals/index.html) | 03:36 | 光粒如瀑布落下，逐渐化为光斑和星群 | [时间轴](./你是唯一StageVisuals/score.js) · [导出](./你是唯一StageVisuals/tools/export/README.md) |
+| <img src="gallery/covers/ru-zhen-qu.webp" width="132" alt=""> | [入阵曲](./入阵曲StageVisuals/index.html) | 03:00 | 红色灯环点亮恒星，日冕后浮现机械眼和数据流 | [分镜](./入阵曲StageVisuals/README.md#编排) · [导出](./入阵曲StageVisuals/README.md#视频与封面) |
+| <img src="gallery/covers/tang-di-fu.webp" width="132" alt=""> | [棠棣赋](./棠棣赋StageVisuals/index.html) · 五月天 阿信 | 03:41 | 镜头沿长城穿过烽火与雷云，熔岩照亮山谷 | [分镜](./棠棣赋StageVisuals/README.md) · [导出](./棠棣赋StageVisuals/tools/export/README.md) |
+| <img src="gallery/covers/zhong-jie-gu-dan-han-ren.webp" width="132" alt=""> | [终结孤单 + 憨人](./终结孤单%2B憨人StageVisuals/index.html) | 02:58 | 穿过车库和排练室，拉远镜头看楼群拼出 DREAM | [分镜](./终结孤单%2B憨人StageVisuals/README.md#分镜) · [导出](./终结孤单%2B憨人StageVisuals/README.md#视频与封面) |
 | <img src="gallery/covers/second-life.webp" width="132" alt=""> | [第二人生 + 星空](./第二人生%2B星空StageVisuals/index.html) | 04:08 | 从霓虹招牌墙穿过荒漠和海港，越过云层飞向环形空间站 | [分镜](./第二人生%2B星空StageVisuals/README.md) · [导出](./第二人生%2B星空StageVisuals/tools/export/README.md) |
 | <img src="gallery/covers/eternal-summer.webp" width="132" alt=""> | [盛夏光年（绿版）](./盛夏光年绿版StageVisuals/index.html) | 02:42 | 绿色光环从日蚀边缘向两侧扩散，地球与机械球交替出现 | [制作说明](./盛夏光年绿版StageVisuals/README.md) · [导出](./盛夏光年绿版StageVisuals/tools/export/README.md) |
 | <img src="gallery/covers/ganbei.webp" width="132" alt=""> | [干杯](./干杯三好StageVisuals/index.html) | 04:49 | 光柱沿橙红光带升起，副歌时火花向外绽放，金色弧线扫过舞台 | [时间轴](./干杯三好StageVisuals/score.js) · [渲染](./干杯三好StageVisuals/renderer.js) · [导出](./干杯三好StageVisuals/tools/export/README.md) |
-| <img src="gallery/covers/romeo.webp" width="132" alt=""> | [罗密欧与茱丽叶](./罗密欧与茱丽叶StageVisuals/index.html) | 03:20 | 荆棘旋涡、红白波形和开合的灯幕 | [导出](./罗密欧与茱丽叶StageVisuals/tools/export/README.md) |
+| <img src="gallery/covers/romeo.webp" width="132" alt=""> | [罗密欧与茱丽叶](./罗密欧与茱丽叶StageVisuals/index.html) | 03:20 | 荆棘旋涡、红白波形和开合的灯幕 | [超宽版](./罗密欧与茱丽叶StageVisuals/3840x480.html) · [导出](./罗密欧与茱丽叶StageVisuals/tools/export/README.md) |
 | <img src="gallery/covers/boy.webp" width="132" alt=""> | [少年他的奇幻漂流](./少年他的奇幻漂流StageVisuals/index.html) | 04:35 | 风暴、海浪与远处的地球 | [渲染](./少年他的奇幻漂流StageVisuals/renderer.js) · [导出](./少年他的奇幻漂流StageVisuals/tools/export/render.mjs) |
 | <img src="gallery/covers/ark.webp" width="132" alt=""> | [诺亚方舟](./诺亚方舟StageVisulas/index.html) | 05:44 | 海上的方舟、星系与熔岩 | [时间轴](./诺亚方舟StageVisulas/timeline.js) · [导出](./诺亚方舟StageVisulas/tools/export/README.md) |
 | <img src="gallery/covers/cangjie.webp" width="132" alt=""> | [仓颉](./仓颉StageVisuals/index.html) | 05:01 | 笔画逐笔写上石碑，多种文字在星空中升降 | [书写动画](./仓颉StageVisuals/calligraphy.js) |
@@ -65,13 +70,17 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 《开场 + OAOA》按 `3` 直达前奏。《九号球》组曲用 `1` 至 `4` 跳到三首歌和尾声。《第二人生 + 星空》用 `1`、`2`、`3` 分别跳到招牌墙全景、《星空》主歌前和升空段。
 
-部分画面包含快速扫光和闪烁。观看《盛夏光年（绿版）》《第二人生 + 星空》和《罗密欧与茱丽叶》时，可按 `R` 减弱闪烁。
+部分画面包含快速扫光和闪烁。观看《任意门》《你是唯一》《入阵曲》《棠棣赋》《终结孤单 + 憨人》《盛夏光年（绿版）》《第二人生 + 星空》和《罗密欧与茱丽叶》时，可按 `R` 减弱闪烁。
 
 ## 离线拷贝与项目维护
 
-拷贝分文件版时，请保留整个作品目录，并把根目录的 [player/](./player/) 放在作品目录旁边，以便加载统一的播放器界面。以下五个文件已内嵌播放资源和控件，可以单独复制到另一台电脑。
+拷贝分文件版时，请保留整个作品目录，并把根目录的 [player/](./player/) 放在作品目录旁边，以便加载统一的播放器界面。以下九个文件已内嵌播放资源和控件，可以单独复制到另一台电脑。
 
 - [5525 开场 + OAOA](./OAOASatgeVisulas/五月天%205525%20·%20开场%20%2B%20OAOA.html)
+- [任意门](./任意门StageVisuals/任意门.html)
+- [入阵曲](./入阵曲StageVisuals/入阵曲.html)
+- [棠棣赋](./棠棣赋StageVisuals/棠棣赋.html)
+- [终结孤单 + 憨人](./终结孤单%2B憨人StageVisuals/终结孤单＋憨人.html)
 - [第二人生 + 星空](./第二人生%2B星空StageVisuals/第二人生＋星空.html)
 - [九号球 / 恒星的恒心 / 时光机](./九号球恒星的恒心时光机StageVisulas/五月天组曲-16x9.html)
 - [有些事 + 约翰蓝侬](./有些事%2B约翰蓝侬StageVisuals/五月天组曲_16x9.html)
@@ -79,7 +88,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 首页的作品链接在 [index.html](./index.html) 中，样式、筛选逻辑和封面缩略图放在 [gallery/](./gallery/)。[播放队列](./gallery/queue.js) 从作品列表读取信息，只加载当前作品的播放器。新增作品时，复制作品列表中的一个 `<li>`，更新链接、封面、名称、时长和 `data-type`，并同步更新上表。
 
-播放器样式在 [controls.css](./player/controls.css)，各作品的控件对应关系在 [controls.js](./player/controls.js)。修改后，在仓库根目录运行 `node player/sync.mjs` 可将界面同步到上述单文件版，无需重新打包音视频。各作品的打包脚本也会自动嵌入这两个文件。
+播放器样式在 [controls.css](./player/controls.css)，各作品的控件对应关系在 [controls.js](./player/controls.js)。修改后，在仓库根目录运行 `node player/sync.mjs` 可同步《开场 + OAOA》《第二人生 + 星空》《九号球》组曲、《有些事》组曲和《忘词》的单文件版。《任意门》《入阵曲》和《棠棣赋》在各自目录运行 `python3 tools/pack.py`，《终结孤单 + 憨人》运行 `node tools/bundle.mjs`。
 
 - **目录名** 保留了项目原有拼写。`AliveStageVisuals` 目录名末尾有一个空格，链接中的 `%20` 需要保留。
 - **片头与导出** 《开场 + OAOA》的[分文件版](./OAOASatgeVisulas/index.html)和导出工具使用仓库中的 [opening.mp4](./OAOASatgeVisulas/media/opening.mp4)。首页使用内嵌片头的单文件版。[Git 忽略规则](./.gitignore) 仍排除其他 MP4 和隐藏目录。
