@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>棠棣赋 · 五月天 阿信｜舞台视讯</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../player/controls.css">
+  <style>
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+    body { margin:0; background:#000; color:white; font-family:var(--sv-font) }
+    #player {
+      position:fixed; inset:0; display:grid; place-items:center; overflow:hidden;
+      background:black; user-select:none; -webkit-user-select:none;
+    }
+    #screen { position:relative; width:min(100vw,177.777778vh); aspect-ratio:16/9 }
+    #stage { position:absolute; inset:0; width:100%; height:100%; touch-action:manipulation }
+    #titles {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+    #caption { clip-path:inset(100%) }
+    .cover #stage { cursor:pointer }
+    #sv-player { --sv-accent:#ffd082 }
+    #sv-player [data-sv-stage] #start.sv-launch { top:81%; background:#fff8ec }
+    #sv-player [data-sv-stage] #start.sv-launch:is(:hover,:focus-visible) { background:#ffe1ab }
+    #player:not(.cover) #start, #start:not(.sv-launch), #controls:not(.sv-controls) { display:none }
+    #player:not(.cover,.paused,.visible) { cursor:none }
+    #player:not(.paused,.visible) #controls { opacity:0; visibility:hidden; pointer-events:none }
+    #status:not(:empty), #notice {
+      position:absolute; left:50%; transform:translateX(-50%); padding:.65em 1.2em;
+      border-radius:1.6em; color:#fff; background:#080608cb; font-size:var(--sv-size);
+      text-align:center; pointer-events:none; z-index:5;
+    }
+    #status { top:8% }
+    #notice { bottom:18%; width:max-content; max-width:85% }
+  </style>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="lyrics.js"></script>
+  <script defer src="soundmap.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="lettering.js"></script>
+  <script defer src="signs.js"></script>
+  <script defer src="wall.js"></script>
+  <script defer src="flames.js"></script>
+  <script defer src="prologue.js"></script>
+  <script defer src="bolts.js"></script>
+  <script defer src="shaders.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="../player/controls.js" data-player="cangjie"></script>
+</head>
+<body>
+  <main id="player" class="cover paused" aria-label="五月天 阿信《棠棣赋》舞台视讯">
+    <div id="screen">
+      <canvas id="stage" width="1920" height="1080" aria-hidden="true"></canvas>
+      <canvas id="titles" width="1920" height="1080" aria-hidden="true"></canvas>
+      <div id="caption"></div>
+      <button id="start" title="播放（空格）">播放</button>
+      <div id="controls">
+        <input type="range" id="progress" min="0" max="221" step=".01" value="0" aria-label="播放进度">
+        <button id="play"></button>
+        <button id="mute"></button>
+        <time id="elapsed">00:00</time>
+        <time id="duration">03:41</time>
+        <button id="lyrics" aria-pressed="true"></button>
+        <button id="full"></button>
+      </div>
+      <div id="status" role="status"></div>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+    <audio id="song" src="棠棣赋.mp3" preload="auto"></audio>
+  </main>
+</body>
+</html>
