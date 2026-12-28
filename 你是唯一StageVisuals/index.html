@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>你是唯一 · 五月天｜舞台视讯</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23031230'/%3E%3Cpath d='M16 1Q17 15 30 16Q17 17 16 31Q15 17 2 16Q15 15 16 1' fill='%23befaff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../player/controls.css">
+  <style>
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+    body { margin:0; background:#000; color:white; font-family:var(--sv-font) }
+    #player {
+      position:fixed; inset:0; display:grid; place-items:center; overflow:hidden;
+      background:black; user-select:none; -webkit-user-select:none;
+    }
+    #screen { position:relative; width:min(100vw,177.777778vh); aspect-ratio:16/9 }
+    #stage { position:absolute; inset:0; width:100%; height:100%; touch-action:manipulation }
+    .cover #stage { cursor:pointer }
+    #title { display:none; position:absolute; inset:0; pointer-events:none; container-type:inline-size }
+    .cover #title { display:block }
+    #lettering {
+      position:absolute; left:27%; width:46%; top:43%; transform:translateY(-50%);
+      filter:drop-shadow(0 0 .32cqw #cfeaff69) drop-shadow(0 0 1.25cqw #5089d9a6);
+    }
+    #artist {
+      position:absolute; width:100%; top:62%; font:500 1.13cqw/1 "Helvetica Neue",Arial,sans-serif;
+      letter-spacing:.66em; text-indent:.66em; text-align:center; color:#e0f3ff;
+      text-shadow:0 0 .65cqw #67c9ff;
+    }
+    #player:not(.cover) #start, #start:not(.sv-launch), #controls:not(.sv-controls) { display:none }
+    #player:not(.cover,.paused,.visible) { cursor:none }
+    #player:not(.paused,.visible) #controls { opacity:0; visibility:hidden; pointer-events:none }
+    #status:not(:empty), #notice {
+      position:absolute; left:50%; transform:translateX(-50%); padding:.65em 1.2em;
+      border-radius:1.6em; color:#fff; background:#080608cb; font-size:var(--sv-size);
+      text-align:center; pointer-events:none; z-index:5;
+    }
+    #status { top:8% }
+    #notice { bottom:18%; width:max-content; max-width:85% }
+  </style>
+  <script defer src="cues.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="shaders.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="../player/controls.js" data-player="cangjie"></script>
+</head>
+<body>
+  <main id="player" class="cover paused" aria-label="五月天《你是唯一》舞台视讯">
+    <div id="screen">
+      <canvas id="stage" width="1920" height="1080" aria-hidden="true"></canvas>
+      <div id="title">
+        <img id="lettering" src="title.svg" alt="你是唯一">
+        <div id="artist" lang="en">MAYDAY</div>
+      </div>
+      <div id="caption"></div>
+      <button id="start" title="播放（空格）">播放</button>
+      <div id="controls">
+        <input type="range" id="progress" min="0" max="216.31" step=".01" value="0" aria-label="播放进度">
+        <button id="play"></button>
+        <button id="mute"></button>
+        <time id="elapsed">00:00</time>
+        <time id="duration">03:36</time>
+        <button id="lyrics" aria-pressed="true"></button>
+        <button id="full"></button>
+      </div>
+      <div id="status" role="status"></div>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+    <audio id="song" src="你是唯一.mp3" preload="auto"></audio>
+  </main>
+</body>
+</html>
